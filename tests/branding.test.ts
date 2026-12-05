@@ -1,10 +1,9 @@
 /**
- * TLI — Branding regression tests: the product is Truth Labs International (TLI).
+ * CloudE5 — Branding regression tests: the product is CloudE5.
  *
- * Technical identifiers that keep the former name on purpose, because renaming them would break
- * running installations: CLOUDE5_* environment variables, the .cloude5/ data directory and
- * cloude5.db file, MFA key-derivation labels (changing them would invalidate enrolled
- * authenticators), the "CloudE5-App" audit fallback user agent, and the cloude5.tech domain.
+ * Identifiers that keep the CloudE5 prefix on purpose, because renaming them would break stored data or
+ * server configuration: the TLI_* role names, the TLI_ASSESSOR_EMAIL setting and the "TLI" platform
+ * tenant type. The canonical questionnaire title comes from its source document and is not checked.
  */
 
 import { describe, it } from "node:test";
@@ -13,7 +12,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOTS = ["app", "components", "lib"];
-const OLD_BRAND = /CloudE5(?!-App)/;
+// "TLI" as a word (not TLI_ROLE, isTliRole or the quoted "TLI" tenant type), or the former full name.
+const OLD_BRAND = /Truth Labs|(?<![\w"'])TLI(?![\w"'-])/;
 
 function sourceFiles(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -23,8 +23,8 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
-describe("Truth Labs International branding", () => {
-  it("leaves no CloudE5 brand text in the application source", () => {
+describe("CloudE5 branding", () => {
+  it("leaves no Truth Labs / TLI brand text in the application source", () => {
     const offenders = ROOTS.flatMap(sourceFiles).flatMap((file) =>
       fs
         .readFileSync(file, "utf8")
@@ -35,12 +35,10 @@ describe("Truth Labs International branding", () => {
     assert.deepEqual(offenders, [], offenders.map((o) => `${o.file}:${o.line}`).join("\n"));
   });
 
-  it("names Truth Labs International in page metadata, emails and the brand mark", () => {
-    assert.match(fs.readFileSync("app/layout.tsx", "utf8"), /Truth Labs International/);
-    assert.match(fs.readFileSync("lib/email/templates.ts", "utf8"), /const BRAND = "Truth Labs International"/);
-    const mark = fs.readFileSync("components/ui/brand-mark.tsx", "utf8");
-    assert.match(mark, /aria-label="Truth Labs International"/);
-    assert.match(mark, />TLI</);
+  it("names CloudE5 in page metadata, emails and the brand mark", () => {
+    assert.match(fs.readFileSync("app/layout.tsx", "utf8"), /CloudE5/);
+    assert.match(fs.readFileSync("lib/email/templates.ts", "utf8"), /const BRAND = "CloudE5"/);
+    assert.match(fs.readFileSync("components/ui/brand-mark.tsx", "utf8"), /CloudE5/);
   });
 
   it("keeps the MFA key-derivation labels unchanged so enrolled authenticators keep working", () => {

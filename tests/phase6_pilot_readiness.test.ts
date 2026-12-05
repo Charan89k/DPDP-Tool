@@ -1,5 +1,5 @@
 /**
- * TLI DPDP Compliance Gap Analysis Tool — Phase 6: Pilot Validation & Production Acceptance
+ * CloudE5 DPDP Compliance Gap Analysis Tool — Phase 6: Pilot Validation & Production Acceptance
  *
  * Comprehensive end-to-end acceptance and security verification test suite covering:
  * 1. Persona authentication and workspace access across all 7 roles.
@@ -10,7 +10,7 @@
  * 6. Assessor review findings and role-based internal note redaction.
  * 7. Deterministic scoring engine (4 metrics, provisional status, unmapped question isolation).
  * 8. Professional Word (.docx) report generation and OpenXML validation.
- * 9. Authorized approval and final-issuance flows (gated to TLI Lead Consultant).
+ * 9. Authorized approval and final-issuance flows (gated to CloudE5 Lead Consultant).
  * 10. CAPA remediation tracking and assessor-gated closure validation.
  * 11. Database kernel immutability triggers (report_snapshots, audit_logs) and non-compensatory response preservation.
  * 12. PostgreSQL Row-Level Security (RLS) tenant isolation and assignment boundaries.
@@ -487,7 +487,7 @@ describe("Phase 6: End-to-End Pilot Validation & Production Acceptance", () => {
       (err: Error) => err.message.includes("Clients cannot validate or reject remediation closures")
     );
 
-    // 4. Authorized TLI Consultant validates closure
+    // 4. Authorized CloudE5 Consultant validates closure
     const validated = await validateRemediationClosure(PILOT_LEAD_USER, task.id, {
       action: "VALIDATE_CLOSE",
       validationNotes: "Verified RADIUS/SAML MFA integration logs on Cisco gateway. Safeguard requirement satisfied.",

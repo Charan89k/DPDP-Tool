@@ -1,6 +1,6 @@
 /**
- * TLI — Appends an audit_logs row (append-only table). Rows carry the customer organisation's
- * tenant id, so the organisation and TLI staff can read their own history.
+ * CloudE5 — Appends an audit_logs row (append-only table). Rows carry the customer organisation's
+ * tenant id, so the organisation and CloudE5 staff can read their own history.
  */
 
 import type { PoolClient } from "../db/pool.ts";

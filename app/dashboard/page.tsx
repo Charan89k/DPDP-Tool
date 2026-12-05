@@ -672,7 +672,7 @@ export default async function DashboardPage() {
             </Link>
             )}
 
-            {/* 2. Manage Customers (TLI Roles) */}
+            {/* 2. Manage Customers (CloudE5 Roles) */}
             {isTliRole(sessionUser.role) && (
               <Link
                 href="/dashboard/customers"

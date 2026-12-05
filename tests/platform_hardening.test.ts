@@ -1,5 +1,5 @@
 /**
- * TLI DPDP Compliance Gap Analysis Tool — Platform Hardening Test Suite
+ * CloudE5 DPDP Compliance Gap Analysis Tool — Platform Hardening Test Suite
  *
  * Verifies:
  * 1. Production requires an explicit SQLite path; missing or unmigrated databases are refused.
@@ -259,7 +259,7 @@ describe("Platform hardening: evidence vault fails closed", () => {
 });
 
 describe("Platform hardening: security review regressions", () => {
-  const TLI = "018f3a5b-7c8d-7e90-8000-000000000001";
+  const CloudE5 = "018f3a5b-7c8d-7e90-8000-000000000001";
   const BETA = "018f3a5b-7c8d-7e90-8000-000000000003";
   const ALPHA_ADMIN: SessionUser = {
     userId: "018f3a5b-7c8d-7e90-8000-000000000192",
@@ -277,7 +277,7 @@ describe("Platform hardening: security review regressions", () => {
     email: "reviewer.privacy@truthlabs.in",
     fullName: "Privacy Reviewer",
     role: "TLI_REVIEWER",
-    tenantId: TLI,
+    tenantId: CloudE5,
     tenantName: "Truth Labs International",
     tenantSlug: "truth-labs-advisory",
     tenantType: "TLI",

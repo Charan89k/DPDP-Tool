@@ -1,5 +1,5 @@
 /**
- * TLI — Customer Organization API
+ * CloudE5 — Customer Organization API
  *
  * GET  /api/customers - List customer organizations accessible to authenticated user
  * POST /api/customers - Create a new customer organization (Platform Administrator only)

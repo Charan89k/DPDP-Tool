@@ -1,5 +1,5 @@
 /**
- * TLI — Payment-gated report delivery tests (Razorpay).
+ * CloudE5 — Payment-gated report delivery tests (Razorpay).
  *
  * The Razorpay network API is replaced by an in-memory gateway; everything else (signatures,
  * database, tenant policy layer, email outbox) is the real implementation.
@@ -126,7 +126,7 @@ async function createIssuedAssessment(code: string): Promise<string> {
       JSON.stringify({
         clientS3Key: key,
         clientFileSha256: crypto.createHash("sha256").update(content).digest("hex"),
-        fileName: `TLI_DPDP_Report_FINAL_${code}.docx`,
+        fileName: `CloudE5_DPDP_Report_FINAL_${code}.docx`,
       }),
     ]
   );
@@ -149,7 +149,7 @@ async function auditActions(assessmentId: string): Promise<string[]> {
 const gateway = new FakeGateway();
 const savedEnv = { ...process.env };
 
-describe("TLI payment-gated report delivery", () => {
+describe("CloudE5 payment-gated report delivery", () => {
   let checkoutAssessment: string;
   let webhookAssessment: string;
 
@@ -183,7 +183,7 @@ describe("TLI payment-gated report delivery", () => {
     assert.equal(await getReportPricePaise(), PRICE_PAISE);
   });
 
-  it("keeps the report locked for customers before payment while TLI staff keep access", async () => {
+  it("keeps the report locked for customers before payment while CloudE5 staff keep access", async () => {
     assert.equal(await isReportUnlocked(checkoutAssessment), false);
     assert.equal(await canAccessReportDocument(ALPHA_ADMIN, checkoutAssessment), false);
     assert.equal(await canAccessReportDocument(LEAD, checkoutAssessment), true);
@@ -290,7 +290,7 @@ describe("TLI payment-gated report delivery", () => {
     assert.equal(actions.filter((a) => a === "REPORT_PAYMENT_VERIFIED").length, 1);
   });
 
-  it("emails the report to the customer and the TLI assessor once, with the report attached", async () => {
+  it("emails the report to the customer and the CloudE5 assessor once, with the report attached", async () => {
     const [row] = await paymentRows(checkoutAssessment);
     const results = await dispatchReportDeliveries(row.id, []);
     assert.deepEqual(results.map((r) => r.outcome), ["SENT", "SENT"]);
@@ -305,9 +305,9 @@ describe("TLI payment-gated report delivery", () => {
     const forAssessor = outbox.filter((m) => m.includes("To: assessor@tli.example.com") && m.includes(`PAY-CHECKOUT-${RUN}`));
     assert.equal(forClient.length, 1);
     assert.equal(forAssessor.length, 1);
-    assert.match(forClient[0], new RegExp(`X-Attachment: TLI_DPDP_Report_FINAL_PAY-CHECKOUT-${RUN}\\.docx`));
-    assert.match(forClient[0], /Truth Labs International/);
-    assert.match(forAssessor[0], new RegExp(`X-Attachment: TLI_DPDP_Report_FINAL_PAY-CHECKOUT-${RUN}\\.docx`));
+    assert.match(forClient[0], new RegExp(`X-Attachment: CloudE5_DPDP_Report_FINAL_PAY-CHECKOUT-${RUN}\\.docx`));
+    assert.match(forClient[0], /CloudE5/);
+    assert.match(forAssessor[0], new RegExp(`X-Attachment: CloudE5_DPDP_Report_FINAL_PAY-CHECKOUT-${RUN}\\.docx`));
     assert.match(forAssessor[0], new RegExp(row.razorpay_order_id));
     assert.match(forAssessor[0], /₹15,000\.00/);
   });
@@ -343,7 +343,7 @@ describe("TLI payment-gated report delivery", () => {
     assert.equal((await deliveryRows(webhookAssessment)).length, 2);
   });
 
-  it("retries a failed email without touching the payment, and only TLI staff may resend", async () => {
+  it("retries a failed email without touching the payment, and only CloudE5 staff may resend", async () => {
     const [row] = await paymentRows(webhookAssessment);
     delete process.env.TLI_ASSESSOR_EMAIL;
     const results = await dispatchReportDeliveries(row.id, []);
@@ -354,7 +354,7 @@ describe("TLI payment-gated report delivery", () => {
     assert.ok(results.some((r) => r.outcome === "FAILED" && r.permanent));
 
     const failedView = await listPaymentsForStaff(LEAD, "DELIVERY_FAILED");
-    assert.ok(failedView.some((p) => p.id === row.id), "failed deliveries are listed for TLI staff");
+    assert.ok(failedView.some((p) => p.id === row.id), "failed deliveries are listed for CloudE5 staff");
 
     process.env.TLI_ASSESSOR_EMAIL = "assessor@tli.example.com";
     await assert.rejects(() => resendReportDelivery(ALPHA_ADMIN, byType.ASSESSOR.id), (e: unknown) => e instanceof PaymentError && e.status === 403);
@@ -393,7 +393,7 @@ describe("TLI payment-gated report delivery", () => {
     assert.equal(fs.readdirSync(devOutboxDir()).length, outboxBefore + 1, "exactly one email when confirmed");
   });
 
-  it("hides the TLI assessor mailbox and internal errors from customers", async () => {
+  it("hides the CloudE5 assessor mailbox and internal errors from customers", async () => {
     const view = await getReportAccessView(ALPHA_ADMIN, webhookAssessment);
     const assessor = view.payments[0].deliveries.find((d) => d.recipientType === "ASSESSOR");
     assert.equal(assessor?.recipientEmail, null);
@@ -457,7 +457,7 @@ describe("TLI payment-gated report delivery", () => {
   });
 });
 
-describe("TLI payment-link mode (Razorpay payment page, confirmed by TLI)", () => {
+describe("CloudE5 payment-link mode (Razorpay payment page, confirmed by CloudE5)", () => {
   const linkEnv = { ...process.env };
   let assessmentId: string;
   const receipt = () => `pay_${crypto.randomBytes(7).toString("hex")}`;
@@ -486,7 +486,7 @@ describe("TLI payment-link mode (Razorpay payment page, confirmed by TLI)", () =
     await assert.rejects(() => submitLinkPayment(ALPHA_ADMIN, assessmentId, { razorpayPaymentId: "order_123" }), status(400));
   });
 
-  it("keeps the report locked until TLI confirms, and only the super administrator may confirm", async () => {
+  it("keeps the report locked until CloudE5 confirms, and only the super administrator may confirm", async () => {
     const first = receipt();
     const { paymentId } = await submitLinkPayment(ALPHA_ADMIN, assessmentId, { razorpayPaymentId: first });
     assert.equal(await isReportUnlocked(assessmentId), false);

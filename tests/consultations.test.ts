@@ -1,5 +1,5 @@
 /**
- * TLI — Consultation booking, availability, calendar invitations and notifications.
+ * CloudE5 — Consultation booking, availability, calendar invitations and notifications.
  */
 
 import { describe, it, before } from "node:test";
@@ -29,15 +29,15 @@ import {
 import type { WeeklyHours } from "../lib/consultations/service.ts";
 import { attemptNotification, dispatchDueNotifications, retryNotification } from "../lib/notifications/dispatch.ts";
 
-const TLI = "018f3a5b-7c8d-7e90-8000-000000000001";
+const CloudE5 = "018f3a5b-7c8d-7e90-8000-000000000001";
 const ALPHA = "018f3a5b-7c8d-7e90-8000-000000000002";
 const BETA = "018f3a5b-7c8d-7e90-8000-000000000003";
 const s = (userId: string, tenantId: string, role: SessionUser["role"], email: string): SessionUser => ({
-  userId, tenantId, email, fullName: role, role, tenantType: tenantId === TLI ? "TLI" : "CLIENT", tenantName: "t", tenantSlug: "t", isSdf: false,
+  userId, tenantId, email, fullName: role, role, tenantType: tenantId === CloudE5 ? "TLI" : "CLIENT", tenantName: "t", tenantSlug: "t", isSdf: false,
 });
-const SUPER = s("018f3a5b-7c8d-7e90-8000-000000000101", TLI, "TLI_SUPER_ADMIN", "admin@truthlabs.in");
-const LEAD = s("018f3a5b-7c8d-7e90-8000-000000000102", TLI, "TLI_LEAD_CONSULTANT", "lead.consultant@truthlabs.in");
-const REVIEWER = s("018f3a5b-7c8d-7e90-8000-000000000103", TLI, "TLI_REVIEWER", "reviewer.privacy@truthlabs.in");
+const SUPER = s("018f3a5b-7c8d-7e90-8000-000000000101", CloudE5, "TLI_SUPER_ADMIN", "admin@truthlabs.in");
+const LEAD = s("018f3a5b-7c8d-7e90-8000-000000000102", CloudE5, "TLI_LEAD_CONSULTANT", "lead.consultant@truthlabs.in");
+const REVIEWER = s("018f3a5b-7c8d-7e90-8000-000000000103", CloudE5, "TLI_REVIEWER", "reviewer.privacy@truthlabs.in");
 const ALPHA_ADMIN = s("018f3a5b-7c8d-7e90-8000-000000000111", ALPHA, "CLIENT_ADMIN", "admin@alphahealth.example.com");
 const ALPHA_VIEWER = s("018f3a5b-7c8d-7e90-8000-000000000114", ALPHA, "CLIENT_VIEWER", "legal.viewer@alphahealth.example.com");
 const BETA_ADMIN = s("018f3a5b-7c8d-7e90-8000-000000000121", BETA, "CLIENT_ADMIN", "admin@betaexpress.example.com");
@@ -64,7 +64,7 @@ describe("Timezones and ICS", () => {
 
   it("builds RFC 5545 invitations with a stable UID, sequence, escaping and folding", () => {
     const ics = buildIcs({
-      uid: "appointment-x@truthlabs-dpdp",
+      uid: "appointment-x@cloude5-dpdp",
       sequence: 2,
       method: "REQUEST",
       start: new Date("2030-01-14T04:00:00Z"),
@@ -77,7 +77,7 @@ describe("Timezones and ICS", () => {
     });
     assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
     assert.match(ics, /METHOD:REQUEST\r\n/);
-    assert.match(ics, /UID:appointment-x@truthlabs-dpdp\r\n/);
+    assert.match(ics, /UID:appointment-x@cloude5-dpdp\r\n/);
     assert.match(ics, /SEQUENCE:2\r\n/);
     assert.match(ics, /DTSTART:20300114T040000Z\r\n/);
     assert.match(ics, /SUMMARY:Walkthrough\\; Alpha\\, Ltd/);
@@ -101,7 +101,7 @@ describe("Consultation booking", () => {
 
   before(async () => {
     await saveMyAvailability(LEAD, { timezone: "Asia/Kolkata", weeklyHours: ALL_DAYS, bufferMinutes: 15, slotStepMinutes: 30, minNoticeHours: 24, maxDaysAhead: 365, meetingUrl: "https://meet.example.com/tli", location: null, isAccepting: true });
-    await saveMyAvailability(REVIEWER, { timezone: "Europe/London", weeklyHours: { "1": [["10:00", "11:00"]] }, bufferMinutes: 0, slotStepMinutes: 60, minNoticeHours: 0, maxDaysAhead: 365, meetingUrl: null, location: "TLI office, Mumbai", isAccepting: true });
+    await saveMyAvailability(REVIEWER, { timezone: "Europe/London", weeklyHours: { "1": [["10:00", "11:00"]] }, bufferMinutes: 0, slotStepMinutes: 60, minNoticeHours: 0, maxDaysAhead: 365, meetingUrl: null, location: "CloudE5 office, Mumbai", isAccepting: true });
   });
 
   it("only assessors manage availability and only valid hours are accepted", async () => {
@@ -170,7 +170,7 @@ describe("Consultation booking", () => {
     assert.ok(results.filter((r) => r.outcome === "SENT").length >= 2);
     const again = await dispatchDueNotifications(NOW);
     assert.equal(again.filter((r) => r.outcome === "SENT").length, 0, "nothing sent twice");
-    const mails = outbox().slice(before).filter((m) => m.includes(`UID:appointment-${appointmentId}@truthlabs-dpdp`));
+    const mails = outbox().slice(before).filter((m) => m.includes(`UID:appointment-${appointmentId}@cloude5-dpdp`));
     const client = mails.find((m) => m.includes("To: admin@alphahealth.example.com"));
     const assessor = mails.find((m) => m.includes("To: lead.consultant@truthlabs.in"));
     assert.ok(client && assessor, "both received the invitation");
@@ -190,7 +190,7 @@ describe("Consultation booking", () => {
     assert.ok(rows.filter((r) => r.kind.startsWith("REMINDER_") && r.entity_sequence === 0).every((r) => r.status === "CANCELLED"));
     assert.equal(rows.filter((r) => r.kind.startsWith("REMINDER_") && r.entity_sequence === 1 && r.status === "QUEUED").length, 4);
     await dispatchDueNotifications(NOW);
-    const updates = outbox().slice(before).filter((m) => m.includes(`UID:appointment-${appointmentId}@truthlabs-dpdp`));
+    const updates = outbox().slice(before).filter((m) => m.includes(`UID:appointment-${appointmentId}@cloude5-dpdp`));
     assert.equal(updates.length, 2);
     assert.ok(updates.every((m) => /SEQUENCE:1/.test(m) && /Rescheduled/.test(m)));
     await assert.rejects(() => rescheduleAppointment(BETA_ADMIN, appointmentId, slotAt("10:30"), {}, NOW), isErr(404), "other organisation");
@@ -219,7 +219,7 @@ describe("Consultation booking", () => {
     assert.equal(rows.filter((r) => r.kind === "REMINDER_60" && r.status === "QUEUED").length, 2, "1-hour reminder still waiting");
   });
 
-  it("records failed emails, retries them automatically and lets TLI retry manually", async () => {
+  it("records failed emails, retries them automatically and lets CloudE5 retry manually", async () => {
     const booked = await bookAppointment(ALPHA_ADMIN, { typeId: FOLLOW_UP, assessorId: LEAD.userId, startsAt: zonedWallTimeToUtc(addDays(DAY, 7), "09:00", "Asia/Kolkata").toISOString(), agenda: "", clientTimezone: "Asia/Kolkata" }, {}, NOW);
     const env = { ...process.env };
     (process.env as Record<string, string>).NODE_ENV = "production"; // no SMTP configured in tests: production refuses to send
@@ -245,7 +245,7 @@ describe("Consultation booking", () => {
     assert.equal((await attemptNotification(failedId, { manual: true })).outcome, "SKIPPED", "a sent notification is never sent again");
   });
 
-  it("supports appointment types that need TLI confirmation and configurable reminders", async () => {
+  it("supports appointment types that need CloudE5 confirmation and configurable reminders", async () => {
     await assert.rejects(() => saveAppointmentType(LEAD, { name: "x", description: "", durationMinutes: 30, requiresApproval: true, isActive: true, sortOrder: 9 }), isErr(403));
     await saveAppointmentType(SUPER, { name: "Board briefing", description: "Executive briefing", durationMinutes: 30, requiresApproval: true, isActive: true, sortOrder: 9 });
     const type = (await pool.query("SELECT id FROM appointment_types WHERE name = 'Board briefing';")).rows[0].id;

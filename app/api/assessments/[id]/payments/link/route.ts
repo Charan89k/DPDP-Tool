@@ -12,7 +12,7 @@ interface RouteParams {
 
 const bodySchema = z.object({ razorpayPaymentId: z.string().max(40) });
 
-/** Records the Razorpay payment id from the payment-page receipt; TLI confirms it before release. */
+/** Records the Razorpay payment id from the payment-page receipt; CloudE5 confirms it before release. */
 export async function POST(req: NextRequest, { params }: RouteParams) {
   try {
     const session = await getCurrentSession();

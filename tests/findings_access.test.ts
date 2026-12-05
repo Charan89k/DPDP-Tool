@@ -1,6 +1,6 @@
 /**
- * TLI — Customer access to findings, scores and recommendations is locked until the final report
- * has a verified payment; TLI staff are never locked; organisations never see each other's data.
+ * CloudE5 — Customer access to findings, scores and recommendations is locked until the final report
+ * has a verified payment; CloudE5 staff are never locked; organisations never see each other's data.
  */
 
 import { describe, it } from "node:test";
@@ -81,7 +81,7 @@ describe("Findings are locked for customers until the report is paid for", () =>
     }
   });
 
-  it("TLI staff keep unrestricted access before payment", async () => {
+  it("CloudE5 staff keep unrestricted access before payment", async () => {
     for (const staff of [SUPER_ADMIN, LEAD, REVIEWER]) {
       await assertFindingsAccess(staff, ALPHA_ASSESSMENT);
       assert.equal(await customerFindingsLocked(staff, ALPHA_ASSESSMENT), false);
@@ -94,7 +94,7 @@ describe("Findings are locked for customers until the report is paid for", () =>
       assessmentId: ALPHA_ASSESSMENT,
       questionCode: "SEC-001",
       title: "Consultant task before payment",
-      description: "TLI staff can prepare remediation before the customer pays",
+      description: "CloudE5 staff can prepare remediation before the customer pays",
       priority: "MEDIUM",
       targetDate: "2027-02-28",
     });
@@ -142,7 +142,7 @@ describe("Findings are locked for customers until the report is paid for", () =>
     await pool.query("UPDATE report_payments SET status = 'REFUNDED', refunded_at = CURRENT_TIMESTAMP WHERE assessment_id = $1;", [ALPHA_ASSESSMENT]);
     await assert.rejects(() => getAssessmentGapAnalysis(ALPHA_ADMIN, ALPHA_ASSESSMENT), isLocked);
     await assert.rejects(() => getAssessmentScores(ALPHA_VIEWER, ALPHA_ASSESSMENT), isLocked);
-    // TLI staff are unaffected by the refund.
+    // CloudE5 staff are unaffected by the refund.
     assert.ok((await getAssessmentScores(LEAD, ALPHA_ASSESSMENT)).metrics);
   });
 });

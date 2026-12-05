@@ -9,7 +9,7 @@ interface RouteParams {
   params: Promise<{ deliveryId: string }>;
 }
 
-/** Manual resend of a paid report email by a TLI lead consultant or administrator. */
+/** Manual resend of a paid report email by a CloudE5 lead consultant or administrator. */
 export async function POST(req: NextRequest, { params }: RouteParams) {
   try {
     const session = await getCurrentSession();

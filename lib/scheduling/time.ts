@@ -1,5 +1,5 @@
 /**
- * TLI — Timezone helpers for scheduling (IANA zones via Intl; no external library).
+ * CloudE5 — Timezone helpers for scheduling (IANA zones via Intl; no external library).
  * Instants are stored and compared in UTC; wall-clock times are interpreted in a named zone.
  */
 

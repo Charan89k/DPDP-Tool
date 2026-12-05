@@ -1,5 +1,5 @@
 /**
- * TLI DPDP Compliance Gap Analysis Tool — Phase 5 Test Suite
+ * CloudE5 DPDP Compliance Gap Analysis Tool — Phase 5 Test Suite
  * Reporting, Approval, Document Validity & Remediation Management
  *
  * Verifies:
@@ -154,7 +154,7 @@ with zipfile.ZipFile('${tempFilePath}', 'r') as z:
     assert 'word/document.xml' in names, 'Missing word/document.xml'
     assert '[Content_Types].xml' in names, 'Missing [Content_Types].xml'
     doc_xml = z.read('word/document.xml').decode('utf-8')
-    assert 'Truth Labs International' in doc_xml, 'Missing brand header'
+    assert 'CloudE5' in doc_xml, 'Missing brand header'
     assert 'DRAFT ASSESSMENT REPORT' in doc_xml, 'Missing draft banner'
     assert 'Alpha Healthcare Technologies' in doc_xml, 'Missing client name'
     assert 'SEC-001' in doc_xml, 'Missing canonical question code'
@@ -283,7 +283,7 @@ print('VALID_OPENXML_DOCX')
     assert.ok(submittedTask.closureSubmittedAt);
   });
 
-  it("7. should prevent clients from self-validating closure and allow TLI assessor validation", async () => {
+  it("7. should prevent clients from self-validating closure and allow CloudE5 assessor validation", async () => {
     // Client creates a task
     const task = await createRemediationTask(CLIENT_ALPHA_SESSION, {
       assessmentId: ASSESSMENT_ALPHA_ID,
@@ -316,7 +316,7 @@ print('VALID_OPENXML_DOCX')
       closureSubmissionNotes: "Updated mobile app consent screen deployed to staging.",
     });
 
-    // Authorized TLI Consultant validates and closes the task
+    // Authorized CloudE5 Consultant validates and closes the task
     const validatedTask = await validateRemediationClosure(CONSULTANT_SESSION, task.id, {
       action: "VALIDATE_CLOSE",
       validationNotes: "Inspected mobile app staging build (v2.4.1). Notice itemization satisfies Section 5(1).",

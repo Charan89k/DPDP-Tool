@@ -42,7 +42,7 @@ export function StatusBadge({ status }: { status: string }) {
 
 export async function postJson<T extends object = Record<string, unknown>>(url: string, body: unknown, method = "POST") {
   const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
-  if (!res) return { data: null, error: "Unable to reach the TLI platform. Please try again." };
+  if (!res) return { data: null, error: "Unable to reach the CloudE5 platform. Please try again." };
   const { data, errorMessage } = await readJsonResponse<T>(res);
   return { data: errorMessage ? null : data, error: errorMessage };
 }
@@ -109,7 +109,7 @@ export function SlotPicker({ typeId, assessorId, selected, onSelect }: { typeId:
                     onClick={() => onSelect(s)}
                     aria-pressed={active}
                     title={s.assessorName}
-                    className={`px-2 py-1 text-xs rounded border ${active ? "bg-[#0B3B6F] text-white border-[#0B3B6F]" : "bg-white text-slate-700 border-slate-300 hover:border-[#0B3B6F]"}`}
+                    className={`px-2 py-1 text-xs rounded border ${active ? "bg-[#0066FF] text-white border-[#0066FF]" : "bg-white text-slate-700 border-slate-300 hover:border-[#0066FF]"}`}
                   >
                     {fmtTime(s.startsAt)}
                     {!assessorId && <span className="block text-[10px] opacity-75">{s.assessorName.split(" (")[0]}</span>}

@@ -1,5 +1,5 @@
 /**
- * TLI — Sends queued consultation and remediation notifications.
+ * CloudE5 — Sends queued consultation and remediation notifications.
  *
  * A row is claimed with a conditional update (QUEUED/FAILED → SENDING) before sending, so the
  * in-process scheduler, request handlers and manual retries never send the same row twice. The
@@ -85,11 +85,11 @@ export function appointmentIcs(ap: AppointmentDetails, method: "REQUEST" | "CANC
     method,
     start: new Date(ap.starts_at),
     end: new Date(ap.ends_at),
-    summary: `${ap.type_name}: ${ap.organisation} and Truth Labs International`,
+    summary: `${ap.type_name}: ${ap.organisation} and CloudE5`,
     description: appointmentDescription(ap),
     location: ap.meeting_url || ap.location,
     url: ap.meeting_url,
-    organizer: { name: "Truth Labs International", email: organizerEmail },
+    organizer: { name: "CloudE5", email: organizerEmail },
     attendees: [
       { name: ap.client_name, email: ap.client_email },
       { name: ap.assessor_name, email: ap.assessor_email },
@@ -99,12 +99,12 @@ export function appointmentIcs(ap: AppointmentDetails, method: "REQUEST" | "CANC
 
 function appointmentDescription(ap: AppointmentDetails): string {
   return [
-    `${ap.type_name} with Truth Labs International`,
+    `${ap.type_name} with CloudE5`,
     `Organisation: ${ap.organisation}`,
     ...(ap.engagement_code ? [`Assessment reference: ${ap.engagement_code}`] : []),
-    `TLI assessor: ${ap.assessor_name}`,
+    `CloudE5 assessor: ${ap.assessor_name}`,
     `Agenda: ${ap.agenda || "To be confirmed"}`,
-    `Join: ${ap.meeting_url || ap.location || "Details will be shared by your TLI assessor"}`,
+    `Join: ${ap.meeting_url || ap.location || "Details will be shared by your CloudE5 assessor"}`,
   ].join("\n");
 }
 
@@ -115,11 +115,11 @@ function organizerAddress(): string {
 
 const APPOINTMENT_SUBJECTS: Record<string, (ap: AppointmentDetails) => string> = {
   REQUESTED: (ap) => `Consultation request received: ${ap.type_name}`,
-  NEW_REQUEST: (ap) => `[TLI] New consultation request from ${ap.organisation}`,
-  INVITE: (ap) => `Confirmed: ${ap.type_name} with Truth Labs International`,
-  UPDATE: (ap) => `Rescheduled: ${ap.type_name} with Truth Labs International`,
-  CANCEL: (ap) => `Cancelled: ${ap.type_name} with Truth Labs International`,
-  REMINDER: (ap) => `Reminder: ${ap.type_name} with Truth Labs International`,
+  NEW_REQUEST: (ap) => `[CloudE5] New consultation request from ${ap.organisation}`,
+  INVITE: (ap) => `Confirmed: ${ap.type_name} with CloudE5`,
+  UPDATE: (ap) => `Rescheduled: ${ap.type_name} with CloudE5`,
+  CANCEL: (ap) => `Cancelled: ${ap.type_name} with CloudE5`,
+  REMINDER: (ap) => `Reminder: ${ap.type_name} with CloudE5`,
 };
 
 async function renderAppointment(row: DeliveryRow): Promise<Rendered> {
@@ -134,9 +134,9 @@ async function renderAppointment(row: DeliveryRow): Promise<Rendered> {
   const zone = row.recipient_role === "CLIENT" ? ap.client_timezone : ap.assessor_timezone;
   const when = `${formatInZone(ap.starts_at, zone)} (${Math.round((Date.parse(ap.ends_at) - Date.parse(ap.starts_at)) / 60000)} minutes; ${new Date(ap.starts_at).toISOString().replace("T", " ").slice(0, 16)} UTC)`;
   const link = row.recipient_role === "CLIENT" ? "/dashboard/consultations" : "/dashboard/appointments";
-  const event = { start: new Date(ap.starts_at), end: new Date(ap.ends_at), summary: `${ap.type_name}: Truth Labs International`, description: appointmentDescription(ap), location: ap.meeting_url || ap.location };
+  const event = { start: new Date(ap.starts_at), end: new Date(ap.ends_at), summary: `${ap.type_name}: CloudE5`, description: appointmentDescription(ap), location: ap.meeting_url || ap.location };
   const intro: Record<string, string> = {
-    REQUESTED: "We received your consultation request. Your TLI assessor will confirm it shortly; the calendar invitation follows on confirmation.",
+    REQUESTED: "We received your consultation request. Your CloudE5 assessor will confirm it shortly; the calendar invitation follows on confirmation.",
     NEW_REQUEST: "A customer requested a consultation that needs your confirmation.",
     INVITE: "Your consultation is confirmed. The calendar invitation is attached.",
     UPDATE: "Your consultation has been rescheduled. The updated calendar invitation is attached.",
@@ -149,9 +149,9 @@ async function renderAppointment(row: DeliveryRow): Promise<Rendered> {
     `Meeting: ${ap.type_name}`,
     `Organisation: ${ap.organisation}`,
     ...(ap.engagement_code ? [`Assessment reference: ${ap.engagement_code}`] : []),
-    `TLI assessor: ${ap.assessor_name}`,
+    `CloudE5 assessor: ${ap.assessor_name}`,
     `Agenda: ${ap.agenda || "To be confirmed"}`,
-    `Join: ${ap.meeting_url || ap.location || "Details will be shared by your TLI assessor"}`,
+    `Join: ${ap.meeting_url || ap.location || "Details will be shared by your CloudE5 assessor"}`,
     ...(kind === "INVITE" || kind === "UPDATE"
       ? [`Add to Google Calendar: ${googleCalendarUrl(event)}`, `Add to Outlook: ${outlookCalendarUrl(event)}`]
       : []),
@@ -167,15 +167,15 @@ async function renderAppointment(row: DeliveryRow): Promise<Rendered> {
 }
 
 const REMEDIATION_TEXT: Record<string, { subject: string; body: string }> = {
-  REQUEST_SUBMITTED: { subject: "[TLI] New remediation request", body: "A customer submitted a request for help with compliance gaps." },
-  CLARIFICATION_REQUESTED: { subject: "TLI needs more information about your remediation request", body: "Your TLI assessor asked a question about your request. Please reply in the platform." },
-  CLIENT_RESPONDED: { subject: "[TLI] Customer replied on a remediation request", body: "The customer replied to your question." },
-  PROPOSAL_SENT: { subject: "Your remediation proposal from Truth Labs International", body: "TLI has prepared a remediation proposal for you to review. You can accept it, decline it or ask a question." },
-  PROPOSAL_ACCEPTED: { subject: "[TLI] Remediation proposal accepted", body: "The customer accepted the remediation proposal. Start the engagement when ready." },
-  PROPOSAL_DECLINED: { subject: "[TLI] Remediation proposal declined", body: "The customer declined the remediation proposal." },
-  PROPOSAL_QUESTION: { subject: "[TLI] Question about a remediation proposal", body: "The customer asked a question about the proposal." },
-  ENGAGEMENT_STARTED: { subject: "Your remediation engagement with TLI has started", body: "Corrective actions are now tracked in the platform for each selected gap." },
-  REQUEST_COMPLETED: { subject: "Your remediation engagement is complete", body: "Every gap in this engagement has been verified and closed by a TLI assessor." },
+  REQUEST_SUBMITTED: { subject: "[CloudE5] New remediation request", body: "A customer submitted a request for help with compliance gaps." },
+  CLARIFICATION_REQUESTED: { subject: "CloudE5 needs more information about your remediation request", body: "Your CloudE5 assessor asked a question about your request. Please reply in the platform." },
+  CLIENT_RESPONDED: { subject: "[CloudE5] Customer replied on a remediation request", body: "The customer replied to your question." },
+  PROPOSAL_SENT: { subject: "Your remediation proposal from CloudE5", body: "CloudE5 has prepared a remediation proposal for you to review. You can accept it, decline it or ask a question." },
+  PROPOSAL_ACCEPTED: { subject: "[CloudE5] Remediation proposal accepted", body: "The customer accepted the remediation proposal. Start the engagement when ready." },
+  PROPOSAL_DECLINED: { subject: "[CloudE5] Remediation proposal declined", body: "The customer declined the remediation proposal." },
+  PROPOSAL_QUESTION: { subject: "[CloudE5] Question about a remediation proposal", body: "The customer asked a question about the proposal." },
+  ENGAGEMENT_STARTED: { subject: "Your remediation engagement with CloudE5 has started", body: "Corrective actions are now tracked in the platform for each selected gap." },
+  REQUEST_COMPLETED: { subject: "Your remediation engagement is complete", body: "Every gap in this engagement has been verified and closed by a CloudE5 assessor." },
 };
 
 async function renderRemediation(row: DeliveryRow): Promise<Rendered> {
@@ -200,7 +200,7 @@ export interface AttemptOutcome {
   outcome: "SENT" | "FAILED" | "CANCELLED" | "SKIPPED";
 }
 
-/** Claims and sends one notification. `manual` lets TLI staff retry beyond the automatic limit. */
+/** Claims and sends one notification. `manual` lets CloudE5 staff retry beyond the automatic limit. */
 export async function attemptNotification(id: string, options: { manual?: boolean; now?: Date } = {}): Promise<AttemptOutcome> {
   const now = options.now ?? new Date();
   const claimed = await pool.query<DeliveryRow>(
@@ -261,7 +261,7 @@ export function dispatchInBackground(): Promise<void> {
   );
 }
 
-/** Manual retry of a failed notification by TLI staff (lead consultant or super admin). */
+/** Manual retry of a failed notification by CloudE5 staff (lead consultant or super admin). */
 export async function retryNotification(session: SessionUser, id: string): Promise<AttemptOutcome> {
   if (session.role !== "TLI_SUPER_ADMIN" && session.role !== "TLI_LEAD_CONSULTANT") throw new Error("FORBIDDEN");
   const visible = await executeWithRls(session, async (client) =>

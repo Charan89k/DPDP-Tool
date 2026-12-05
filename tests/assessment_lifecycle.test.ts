@@ -1,5 +1,5 @@
 /**
- * TLI DPDP Compliance Gap Analysis Tool — Assessment Lifecycle Test Suite
+ * CloudE5 DPDP Compliance Gap Analysis Tool — Assessment Lifecycle Test Suite
  *
  * Verifies:
  * 1. Canonical 14-state lifecycle machine and role transition authority.
@@ -302,7 +302,7 @@ describe("Phase 3D.5: Assessment Lifecycle & Approval Controls Verification", ()
 
     // 4. Client Admin attempts withdrawal now that review has commenced (blocked by guard)
     // Note: In state machine, SUBMITTED_FOR_REVIEW -> DATA_GATHERING is defined, but from UNDER_REVIEW,
-    // only TLI Lead can return for rework. If someone forged an API call from UNDER_REVIEW, it's blocked:
+    // only CloudE5 Lead can return for rework. If someone forged an API call from UNDER_REVIEW, it's blocked:
     await assert.rejects(
       async () => {
         await executeAssessmentTransition(testClientAdminSession, testAssessmentId, {

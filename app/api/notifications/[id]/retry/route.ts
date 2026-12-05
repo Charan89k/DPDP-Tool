@@ -8,7 +8,7 @@ interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
-/** TLI lead consultants and the super administrator retry a failed email. */
+/** CloudE5 lead consultants and the super administrator retry a failed email. */
 export async function POST(_req: NextRequest, { params }: RouteParams) {
   const session = await getCurrentSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

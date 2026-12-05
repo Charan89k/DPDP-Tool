@@ -1,5 +1,5 @@
 /**
- * TLI — Razorpay gateway (server only).
+ * CloudE5 — Razorpay gateway (server only).
  *
  * Keys come from the environment and never leave the server, except the public key id that
  * Razorpay Checkout needs in the browser. Test or live mode follows the key id prefix
@@ -40,7 +40,7 @@ export function getRazorpayConfig(env: Env = process.env): RazorpayConfig | null
 
 /**
  * Razorpay payment page used instead of Checkout (RAZORPAY_PAYMENT_LINK). Takes precedence over the
- * API keys: the customer pays on the page and a TLI administrator confirms each payment by hand.
+ * API keys: the customer pays on the page and a CloudE5 administrator confirms each payment by hand.
  */
 export function getPaymentLinkUrl(env: Env = process.env): string | null {
   const raw = env.RAZORPAY_PAYMENT_LINK?.trim();

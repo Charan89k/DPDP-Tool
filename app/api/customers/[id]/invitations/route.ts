@@ -1,5 +1,5 @@
 /**
- * TLI — User Invitations API
+ * CloudE5 — User Invitations API
  *
  * POST /api/customers/[id]/invitations
  * Generates a cryptographically secure, single-use, time-limited invitation token.

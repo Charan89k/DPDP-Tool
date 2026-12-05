@@ -86,7 +86,7 @@ export function Sidebar({ user, mobileOpen = false, onNavigate }: SidebarProps) 
       <div className="p-6 pb-5">
         <Link
           href="/dashboard"
-          aria-label="TLI dashboard"
+          aria-label="CloudE5 dashboard"
           className="inline-block rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
         >
           <BrandMark variant="dark" size="sm" showTagline />

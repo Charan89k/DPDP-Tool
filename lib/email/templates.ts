@@ -1,10 +1,10 @@
 /**
- * TLI — Transactional email templates (plain text + minimal accessible HTML).
+ * CloudE5 — Transactional email templates (plain text + minimal accessible HTML).
  */
 
 import type { EmailAttachment, EmailMessage } from "./mailer.ts";
 
-const BRAND = "Truth Labs International";
+const BRAND = "CloudE5";
 
 function escapeHtml(value: string): string {
   return value
@@ -111,8 +111,8 @@ export interface ReportDeliveryDetails {
 
 function supportLine(supportEmail: string | null): string {
   return supportEmail
-    ? `Questions about this report? Contact the TLI team at ${supportEmail}.`
-    : "Questions about this report? Reply to your TLI engagement contact.";
+    ? `Questions about this report? Contact the CloudE5 team at ${supportEmail}.`
+    : "Questions about this report? Reply to your CloudE5 engagement contact.";
 }
 
 /** The final report for the customer, sent once their payment has been verified. */
@@ -135,14 +135,14 @@ export function reportDeliveryClientEmail(to: string, recipientName: string, d: 
   return { ...base, attachments: [d.attachment] };
 }
 
-/** An identical copy of the delivered report for the central TLI assessor mailbox. */
+/** An identical copy of the delivered report for the central CloudE5 assessor mailbox. */
 export function reportDeliveryAssessorEmail(
   to: string,
   d: ReportDeliveryDetails & { clientContact: string; clientDeliveryStatus: string }
 ): EmailMessage {
   const base = message(
     to,
-    `[TLI] Paid report delivered: ${d.organisation} ${d.engagementCode}`,
+    `[CloudE5] Paid report delivered: ${d.organisation} ${d.engagementCode}`,
     "A customer has paid for their final report",
     [
       `Organisation: ${d.organisation}`,
@@ -160,7 +160,7 @@ export function reportDeliveryAssessorEmail(
   return { ...base, attachments: [d.attachment] };
 }
 
-/** A Truth Labs International branded message for consultation and remediation notifications. */
+/** A CloudE5 branded message for consultation and remediation notifications. */
 export function brandedEmail(
   to: string,
   subject: string,

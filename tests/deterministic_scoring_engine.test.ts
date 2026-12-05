@@ -1,5 +1,5 @@
 /**
- * TLI DPDP Compliance Gap Analysis Tool — Deterministic Scoring Engine Test Suite
+ * CloudE5 DPDP Compliance Gap Analysis Tool — Deterministic Scoring Engine Test Suite
  *
  * Comprehensive verification of:
  * 1. Pure deterministic domain engine calculation logic and reproducibility.
@@ -38,7 +38,7 @@ import type {
 
 const DEMO_TENANT_ID = "018f3a5b-7c8d-7e90-8000-000000000002"; // Alpha Healthcare
 const DEMO_BETA_TENANT_ID = "018f3a5b-7c8d-7e90-8000-000000000003"; // Beta Express
-const DEMO_CONSULTANT_USER_ID = "018f3a5b-7c8d-7e90-8000-000000000191"; // TLI Lead Consultant Demo
+const DEMO_CONSULTANT_USER_ID = "018f3a5b-7c8d-7e90-8000-000000000191"; // CloudE5 Lead Consultant Demo
 const DEMO_CUSTOMER_USER_ID = "018f3a5b-7c8d-7e90-8000-000000000192"; // Alpha Customer Demo
 const DEMO_CONSULTANT_TENANT_ID = "018f3a5b-7c8d-7e90-8000-000000000001"; // Truth Labs Advisory
 
@@ -46,7 +46,7 @@ const consultantSession: SessionUser = {
   userId: DEMO_CONSULTANT_USER_ID,
   tenantId: DEMO_CONSULTANT_TENANT_ID,
   email: "consultant.demo@tli.local",
-  fullName: "TLI Consultant Demo",
+  fullName: "CloudE5 Consultant Demo",
   role: "TLI_LEAD_CONSULTANT",
   tenantType: "TLI",
   tenantName: "Test Organisation",

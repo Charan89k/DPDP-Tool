@@ -84,7 +84,7 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
     setNotice(null);
     try {
       const res = await fetch(`/api/assessments/${assessmentId}/payments`, { method: "POST" }).catch(() => null);
-      if (!res) throw new Error("Unable to reach the TLI platform. Please try again.");
+      if (!res) throw new Error("Unable to reach the CloudE5 platform. Please try again.");
       const { data: order, errorMessage } = await readJsonResponse<CheckoutOrder>(res);
       if (errorMessage) throw new Error(errorMessage);
       await loadCheckout();
@@ -94,11 +94,11 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
         order_id: order.orderId,
         amount: order.amountPaise,
         currency: order.currency,
-        name: "Truth Labs International",
+        name: "CloudE5",
         description: order.description,
         prefill: order.prefill,
         notes: { assessment_reference: engagementCode },
-        theme: { color: "#0B3B6F" },
+        theme: { color: "#0066FF" },
         handler: (response: RazorpayResponse) => void verify(response),
         modal: {
           ondismiss: () => {
@@ -123,7 +123,7 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
     const result = res ? await readJsonResponse<{ settledPaymentIds: string[] }>(res) : null;
     setBusy(false);
     if (!result || result.errorMessage) {
-      setNotice({ tone: "error", text: result?.errorMessage || "Unable to reach the TLI platform. Please try again." });
+      setNotice({ tone: "error", text: result?.errorMessage || "Unable to reach the CloudE5 platform. Please try again." });
       return;
     }
     const settled = result.data.settledPaymentIds.length > 0;
@@ -147,11 +147,11 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
     const result = res ? await readJsonResponse<{ status: string }>(res) : null;
     setBusy(false);
     if (!result || result.errorMessage) {
-      setNotice({ tone: "error", text: result?.errorMessage || "Unable to reach the TLI platform. Please try again." });
+      setNotice({ tone: "error", text: result?.errorMessage || "Unable to reach the CloudE5 platform. Please try again." });
       return;
     }
     setReceiptId("");
-    setNotice({ tone: "success", text: "Thank you. TLI will confirm your payment and email the report to you." });
+    setNotice({ tone: "success", text: "Thank you. CloudE5 will confirm your payment and email the report to you." });
     router.refresh();
   };
 
@@ -176,8 +176,8 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
               {view.unlocked
                 ? "Download it below. A copy was also emailed to the administrator who paid."
                 : view.reportReady
-                  ? "TLI has reviewed and issued your report. It is released once payment is confirmed."
-                  : "TLI is reviewing your assessment. You can request the report once it has been issued."}
+                  ? "CloudE5 has reviewed and issued your report. It is released once payment is confirmed."
+                  : "CloudE5 is reviewing your assessment. You can request the report once it has been issued."}
             </p>
           </div>
         </div>
@@ -188,7 +188,7 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
         <a
           href={`/api/assessments/${assessmentId}/reports/download?draft=false`}
           download
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-[#0B3B6F] hover:bg-[#0A3260] text-white rounded-md"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-md"
         >
           <Download className="w-4 h-4" /> Download final report (.docx)
         </a>
@@ -201,7 +201,7 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
           {view.canPay && view.paymentLink ? (
             pendingLink ? (
               <p className="text-sm text-slate-700">
-                Payment <span className="font-mono">{pendingLink.razorpayPaymentId}</span> is awaiting confirmation by TLI. The report unlocks and is emailed to you once it is confirmed.
+                Payment <span className="font-mono">{pendingLink.razorpayPaymentId}</span> is awaiting confirmation by CloudE5. The report unlocks and is emailed to you once it is confirmed.
               </p>
             ) : (
               <div className="space-y-3">
@@ -209,7 +209,7 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
                   href={view.paymentLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-[#0B3B6F] hover:bg-[#0A3260] text-white rounded-md"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-md"
                 >
                   <CreditCard className="w-4 h-4" /> Pay on Razorpay <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
@@ -236,7 +236,7 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
               type="button"
               onClick={pay}
               disabled={busy || !view.paymentsConfigured || !view.pricePaise}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-[#0B3B6F] hover:bg-[#0A3260] disabled:opacity-50 text-white rounded-md"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-[#0066FF] hover:bg-[#0052CC] disabled:opacity-50 text-white rounded-md"
             >
               <CreditCard className="w-4 h-4" />
               {view.payments.some((p) => p.status === "FAILED" || p.status === "PENDING") ? "Retry payment" : "Pay and get the report"}
@@ -254,7 +254,7 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
               <RefreshCw className="w-4 h-4" /> Check payment status
             </button>
           )}
-          {!view.paymentsConfigured && <p className="text-sm text-amber-800">Online payment is not available yet. Please contact TLI.</p>}
+          {!view.paymentsConfigured && <p className="text-sm text-amber-800">Online payment is not available yet. Please contact CloudE5.</p>}
         </div>
       ) : null}
 

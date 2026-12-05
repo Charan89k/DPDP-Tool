@@ -13,7 +13,7 @@ interface RouteParams {
 
 const bodySchema = z.object({ decision: z.enum(["CONFIRM", "REJECT"]), reason: z.string().max(500).optional() });
 
-/** A TLI administrator confirms or rejects a payment made on the Razorpay payment page. */
+/** A CloudE5 administrator confirms or rejects a payment made on the Razorpay payment page. */
 export async function POST(req: NextRequest, { params }: RouteParams) {
   try {
     const session = await getCurrentSession();

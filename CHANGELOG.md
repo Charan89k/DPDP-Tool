@@ -2,6 +2,14 @@
 
 Notable changes to CloudE5, newest first. Each entry links to the pull request that introduced it.
 
+## Unreleased — CloudE5 rebrand and Razorpay payment link
+
+- **Brand:** the product is CloudE5 again: name, cloud-and-cube logo, colours and typography in the app,
+  emails, calendar invitations, Word reports and docs. Internal identifiers (`TLI_*` roles, the
+  `TLI_ASSESSOR_EMAIL` setting, the platform tenant type) are unchanged so existing data keeps working.
+- **Payment link:** customers pay on the Razorpay payment page and submit the receipt's payment ID; a
+  super administrator confirms it before the report is released ([#14](https://github.com/Charan89k/DPDP-Tool/pull/14)).
+
 ## Unreleased — Consultations and remediation management
 
 - **Consultations:** customers book TLI assessors from real availability (each assessor's hours in their

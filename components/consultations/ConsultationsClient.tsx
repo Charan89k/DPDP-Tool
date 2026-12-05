@@ -20,8 +20,8 @@ interface ConsultationsClientProps {
 
 const icsLinks = (a: AppointmentView) => {
   const fmt = (iso: string) => iso.replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const text = `${a.typeName}: Truth Labs International`;
-  const details = `${a.typeName} with Truth Labs International\nAgenda: ${a.agenda || "To be confirmed"}\nJoin: ${a.meetingUrl || a.location || "Details from your TLI assessor"}`;
+  const text = `${a.typeName}: CloudE5`;
+  const details = `${a.typeName} with CloudE5\nAgenda: ${a.agenda || "To be confirmed"}\nJoin: ${a.meetingUrl || a.location || "Details from your CloudE5 assessor"}`;
   return {
     google: `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text, dates: `${fmt(a.startsAt)}/${fmt(a.endsAt)}`, details, location: a.meetingUrl || a.location || "" })}`,
     outlook: `https://outlook.office.com/calendar/0/deeplink/compose?${new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", subject: text, startdt: a.startsAt, enddt: a.endsAt, body: details, location: a.meetingUrl || a.location || "" })}`,
@@ -71,7 +71,7 @@ export function ConsultationsClient({ types, assessors, assessments, canBook, pr
     });
     setBusy(false);
     if (error) return setNotice({ ok: false, text: error });
-    setNotice({ ok: true, text: data?.status === "PENDING" ? "Request sent. TLI will confirm it and email you the calendar invitation." : "Booked. A calendar invitation is on its way to you and your TLI assessor." });
+    setNotice({ ok: true, text: data?.status === "PENDING" ? "Request sent. CloudE5 will confirm it and email you the calendar invitation." : "Booked. A calendar invitation is on its way to you and your CloudE5 assessor." });
     setSlot(null);
     setAgenda("");
     void load();
@@ -95,7 +95,7 @@ export function ConsultationsClient({ types, assessors, assessments, canBook, pr
     <div className="max-w-6xl mx-auto space-y-6 pb-12">
       <header>
         <h1 className="text-2xl font-bold text-slate-900">Consultations</h1>
-        <p className="text-sm text-slate-600 mt-1">Book time with a Truth Labs International assessor. Invitations arrive by email and work with Google Calendar, Outlook and Apple Calendar.</p>
+        <p className="text-sm text-slate-600 mt-1">Book time with a CloudE5 assessor. Invitations arrive by email and work with Google Calendar, Outlook and Apple Calendar.</p>
       </header>
 
       {notice && (
@@ -104,16 +104,16 @@ export function ConsultationsClient({ types, assessors, assessments, canBook, pr
 
       {canBook ? (
         <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-5" aria-labelledby="book-heading">
-          <h2 id="book-heading" className="text-lg font-semibold text-slate-900 flex items-center gap-2"><CalendarPlus className="w-5 h-5 text-[#0B3B6F]" /> Book a consultation</h2>
+          <h2 id="book-heading" className="text-lg font-semibold text-slate-900 flex items-center gap-2"><CalendarPlus className="w-5 h-5 text-[#0066FF]" /> Book a consultation</h2>
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">1. Consultation type</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {types.map((t) => (
                 <button key={t.id} type="button" onClick={() => { setTypeId(t.id); setSlot(null); }} aria-pressed={typeId === t.id}
-                  className={`text-left p-3 rounded-lg border ${typeId === t.id ? "border-[#0B3B6F] ring-2 ring-[#0B3B6F]/20 bg-blue-50/40" : "border-slate-200 hover:border-slate-400"}`}>
+                  className={`text-left p-3 rounded-lg border ${typeId === t.id ? "border-[#0066FF] ring-2 ring-[#0066FF]/20 bg-blue-50/40" : "border-slate-200 hover:border-slate-400"}`}>
                   <div className="font-semibold text-sm text-slate-900">{t.name}</div>
                   <div className="text-xs text-slate-600 mt-1">{t.description}</div>
-                  <div className="text-xs text-slate-500 mt-2 flex items-center gap-1"><Clock className="w-3 h-3" /> {t.durationMinutes} minutes{t.requiresApproval ? " · confirmed by TLI" : ""}</div>
+                  <div className="text-xs text-slate-500 mt-2 flex items-center gap-1"><Clock className="w-3 h-3" /> {t.durationMinutes} minutes{t.requiresApproval ? " · confirmed by CloudE5" : ""}</div>
                 </button>
               ))}
             </div>
@@ -156,7 +156,7 @@ export function ConsultationsClient({ types, assessors, assessments, canBook, pr
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-md text-sm">
                 <strong>{type?.name}</strong> with {slot.assessorName} on {fmtDateTime(slot.startsAt)} ({type?.durationMinutes} minutes)
               </div>
-              <button type="button" disabled={busy} onClick={book} className="px-4 py-2 text-sm font-semibold bg-[#0B3B6F] hover:bg-[#0A3260] text-white rounded-md disabled:opacity-50">
+              <button type="button" disabled={busy} onClick={book} className="px-4 py-2 text-sm font-semibold bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-md disabled:opacity-50">
                 {type?.requiresApproval ? "Request this time" : "Confirm booking"}
               </button>
             </div>
@@ -171,7 +171,7 @@ export function ConsultationsClient({ types, assessors, assessments, canBook, pr
           <h2 id="resched-heading" className="text-base font-semibold">Reschedule {rescheduling.typeName} ({fmtDateTime(rescheduling.startsAt)})</h2>
           <SlotPicker typeId={types.find((t) => t.name === rescheduling.typeName)?.id ?? ""} assessorId={rescheduling.assessorId} selected={newSlot} onSelect={setNewSlot} />
           <div className="flex gap-2">
-            <button type="button" disabled={!newSlot || busy} onClick={() => newSlot && act(rescheduling.id, { action: "RESCHEDULE", startsAt: newSlot.startsAt }, "Rescheduled. Updated calendar invitations are on their way.")} className="px-4 py-2 text-sm font-semibold bg-[#0B3B6F] text-white rounded-md disabled:opacity-50">Move to selected time</button>
+            <button type="button" disabled={!newSlot || busy} onClick={() => newSlot && act(rescheduling.id, { action: "RESCHEDULE", startsAt: newSlot.startsAt }, "Rescheduled. Updated calendar invitations are on their way.")} className="px-4 py-2 text-sm font-semibold bg-[#0066FF] text-white rounded-md disabled:opacity-50">Move to selected time</button>
             <button type="button" onClick={() => setRescheduling(null)} className="px-4 py-2 text-sm border border-slate-300 rounded-md">Keep current time</button>
           </div>
         </section>
@@ -194,7 +194,7 @@ export function ConsultationsClient({ types, assessors, assessments, canBook, pr
 function AppointmentList({ title, items, empty, actions }: { title: string; items: AppointmentView[]; empty: string; actions?: (a: AppointmentView) => React.ReactNode }) {
   return (
     <section className="bg-white border border-slate-200 rounded-xl p-5" aria-label={title}>
-      <h2 className="text-base font-semibold text-slate-900 mb-3 flex items-center gap-2"><CalendarCheck className="w-4 h-4 text-[#0B3B6F]" /> {title}</h2>
+      <h2 className="text-base font-semibold text-slate-900 mb-3 flex items-center gap-2"><CalendarCheck className="w-4 h-4 text-[#0066FF]" /> {title}</h2>
       {items.length === 0 ? <p className="text-sm text-slate-500">{empty}</p> : (
         <ul className="divide-y divide-slate-100">
           {items.map((a) => (

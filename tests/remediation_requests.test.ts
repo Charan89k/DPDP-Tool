@@ -1,5 +1,5 @@
 /**
- * TLI — Remediation requests, proposals, engagements and gap verification.
+ * CloudE5 — Remediation requests, proposals, engagements and gap verification.
  */
 
 import { describe, it, before } from "node:test";
@@ -27,14 +27,14 @@ import {
 import type { ProposalInput } from "../lib/remediation-requests/service.ts";
 import { markReportPaidForTests } from "./helpers/paid_report.ts";
 
-const TLI = "018f3a5b-7c8d-7e90-8000-000000000001";
+const CloudE5 = "018f3a5b-7c8d-7e90-8000-000000000001";
 const ALPHA = "018f3a5b-7c8d-7e90-8000-000000000002";
 const BETA = "018f3a5b-7c8d-7e90-8000-000000000003";
 const s = (userId: string, tenantId: string, role: SessionUser["role"]): SessionUser => ({
-  userId, tenantId, email: `${userId}@example.com`, fullName: role, role, tenantType: tenantId === TLI ? "TLI" : "CLIENT", tenantName: "t", tenantSlug: "t", isSdf: false,
+  userId, tenantId, email: `${userId}@example.com`, fullName: role, role, tenantType: tenantId === CloudE5 ? "TLI" : "CLIENT", tenantName: "t", tenantSlug: "t", isSdf: false,
 });
-const LEAD = s("018f3a5b-7c8d-7e90-8000-000000000102", TLI, "TLI_LEAD_CONSULTANT");
-const REVIEWER = s("018f3a5b-7c8d-7e90-8000-000000000103", TLI, "TLI_REVIEWER");
+const LEAD = s("018f3a5b-7c8d-7e90-8000-000000000102", CloudE5, "TLI_LEAD_CONSULTANT");
+const REVIEWER = s("018f3a5b-7c8d-7e90-8000-000000000103", CloudE5, "TLI_REVIEWER");
 const ALPHA_ADMIN = s("018f3a5b-7c8d-7e90-8000-000000000111", ALPHA, "CLIENT_ADMIN");
 const ALPHA_LEAD = s("018f3a5b-7c8d-7e90-8000-000000000112", ALPHA, "CLIENT_BU_LEAD");
 const ALPHA_VIEWER = s("018f3a5b-7c8d-7e90-8000-000000000114", ALPHA, "CLIENT_VIEWER");
@@ -103,7 +103,7 @@ describe("Remediation requests", () => {
     await assert.rejects(() => executeWithRls(ALPHA_ADMIN, (c) => c.query("UPDATE remediation_requests SET status = 'COMPLETED';")), /permission denied/);
   });
 
-  it("lets TLI review and ask for clarification, and the customer reply", async () => {
+  it("lets CloudE5 review and ask for clarification, and the customer reply", async () => {
     await assert.rejects(() => performRequestAction(ALPHA_ADMIN, requestId, "START_REVIEW"), isErr(403));
     await performRequestAction(REVIEWER, requestId, "START_REVIEW");
     await assert.rejects(() => performRequestAction(REVIEWER, requestId, "REQUEST_CLARIFICATION", ""), isErr(400));
@@ -177,7 +177,7 @@ describe("Remediation requests", () => {
     await assert.rejects(() => performRequestAction(LEAD, requestId, "COMPLETE"), isErr(409), "cannot complete before every gap is verified");
   });
 
-  it("tracks corrective evidence and only a TLI assessor can verify and close a gap", async () => {
+  it("tracks corrective evidence and only a CloudE5 assessor can verify and close a gap", async () => {
     const [first, ...rest] = (await getRemediationRequest(ALPHA_ADMIN, requestId)).gaps;
     await assert.rejects(() => uploadRemediationDocument(ALPHA_ADMIN, requestId, { kind: "CORRECTIVE_EVIDENCE", taskId: null, fileName: "x.pdf", mimeType: "application/pdf", content: PDF }), isErr(400));
     await assert.rejects(() => uploadRemediationDocument(ALPHA_VIEWER, requestId, { kind: "CORRECTIVE_EVIDENCE", taskId: first.taskId, fileName: "x.pdf", mimeType: "application/pdf", content: PDF }), isErr(403));

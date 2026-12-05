@@ -7,7 +7,7 @@ import type { SessionUser } from "../lib/auth/types.ts";
 const DEMO_CONSULTANT: SessionUser = {
   userId: "018f3a5b-7c8d-7e90-8000-000000000191",
   email: "consultant.demo@tli.local",
-  fullName: "TLI Consultant Demo",
+  fullName: "CloudE5 Consultant Demo",
   role: "TLI_LEAD_CONSULTANT",
   tenantId: "018f3a5b-7c8d-7e90-8000-000000000001",
   tenantName: "Truth Labs International",
@@ -28,7 +28,7 @@ const DEMO_CUSTOMER: SessionUser = {
   isSdf: true,
 };
 
-// TLI Reviewer assigned to Alpha Healthcare (201) but NOT assigned to Beta Express (202)
+// CloudE5 Reviewer assigned to Alpha Healthcare (201) but NOT assigned to Beta Express (202)
 const TLI_REVIEWER_PARTIAL: SessionUser = {
   userId: "018f3a5b-7c8d-7e90-8000-000000000103",
   email: "reviewer.privacy@truthlabs.in",

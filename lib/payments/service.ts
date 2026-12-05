@@ -1,5 +1,5 @@
 /**
- * TLI — Payment-gated release of the final compliance report.
+ * CloudE5 — Payment-gated release of the final compliance report.
  *
  * Flow: a customer administrator requests the issued report → the server creates (or reuses) a
  * Razorpay order for the configured price → Razorpay Checkout collects the payment → the server
@@ -107,7 +107,7 @@ export async function createReportOrder(session: SessionUser, assessmentId: stri
   }
   const config = requireRazorpayConfig();
   const amountPaise = await getReportPricePaise();
-  if (!amountPaise) throw new PaymentError("The report price has not been set yet. Please contact TLI.", 503);
+  if (!amountPaise) throw new PaymentError("The report price has not been set yet. Please contact CloudE5.", 503);
 
   const description = `DPDP compliance report ${report.engagementCode}`;
   const prefill = { name: session.fullName, email: session.email };
@@ -473,7 +473,7 @@ export function isLinkPayment(row: Pick<PaymentRow, "razorpay_order_id">): boole
 
 /**
  * Payment-link mode: the customer administrator pays on the Razorpay payment page and submits the
- * Razorpay payment id shown on the receipt. The report stays locked until a TLI administrator finds
+ * Razorpay payment id shown on the receipt. The report stays locked until a CloudE5 administrator finds
  * that payment in the Razorpay dashboard and confirms it (reviewLinkPayment).
  */
 export async function submitLinkPayment(
@@ -492,7 +492,7 @@ export async function submitLinkPayment(
     throw new PaymentError("Enter the Razorpay payment ID from your receipt. It starts with pay_.", 400);
   }
   const amountPaise = await getReportPricePaise();
-  if (!amountPaise) throw new PaymentError("The report price has not been set yet. Please contact TLI.", 503);
+  if (!amountPaise) throw new PaymentError("The report price has not been set yet. Please contact CloudE5.", 503);
 
   const taken = await pool.query("SELECT 1 AS ok FROM report_payments WHERE razorpay_payment_id = $1;", [razorpayPaymentId]);
   if (taken.rowCount > 0) throw new PaymentError("This payment ID has already been submitted.", 409);
@@ -539,14 +539,14 @@ export async function submitLinkPayment(
   return { paymentId, status: "PENDING" };
 }
 
-/** A TLI administrator confirms (unlocks the report, queues the emails) or rejects a link payment. */
+/** A CloudE5 administrator confirms (unlocks the report, queues the emails) or rejects a link payment. */
 export async function reviewLinkPayment(
   session: SessionUser,
   paymentId: string,
   input: { decision: "CONFIRM" | "REJECT"; reason?: string },
   meta: RequestMeta = {}
 ): Promise<{ status: PaymentStatus; newlyPaid: boolean }> {
-  if (session.role !== "TLI_SUPER_ADMIN") throw new PaymentError("Only a TLI administrator can confirm payments.", 403);
+  if (session.role !== "TLI_SUPER_ADMIN") throw new PaymentError("Only a CloudE5 administrator can confirm payments.", 403);
   const res = await pool.query<PaymentRow>("SELECT * FROM report_payments WHERE id = $1;", [paymentId]);
   const row = res.rows[0];
   if (!row || !isLinkPayment(row) || !row.razorpay_payment_id) throw new PaymentError("Payment not found.", 404);

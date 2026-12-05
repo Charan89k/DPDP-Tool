@@ -1,5 +1,5 @@
 /**
- * TLI — Notification queue for consultation and remediation emails.
+ * CloudE5 — Notification queue for consultation and remediation emails.
  *
  * Each email is one notification_deliveries row with a unique dedupe_key, so retries, repeated
  * requests and the scheduler can never send the same notification twice. Rows are queued inside the

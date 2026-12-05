@@ -78,7 +78,7 @@ export function AppointmentsDashboardClient({ typeIdsByName, organisations, asse
         <div className="text-xs text-slate-500 flex flex-wrap gap-1 items-center">Invitations: {a.invitations.length === 0 ? "none" : a.invitations.map((i) => <span key={i.id} className="inline-flex items-center gap-1">{i.role.toLowerCase()} {i.kind.toLowerCase()} <StatusBadge status={i.status} /></span>)}</div>
       </div>
       <div className="flex flex-wrap gap-1.5 text-xs">
-        {a.status === "PENDING" && <button type="button" disabled={busy} onClick={() => { const url = window.prompt("Meeting link (https://…), or leave empty to use your default", "") ?? null; if (url !== null) void act(`/api/consultations/${a.id}`, { action: "CONFIRM", meetingUrl: url || null }, "Confirmed. Invitations are on their way."); }} className="px-2 py-1 bg-[#0B3B6F] text-white rounded">Confirm</button>}
+        {a.status === "PENDING" && <button type="button" disabled={busy} onClick={() => { const url = window.prompt("Meeting link (https://…), or leave empty to use your default", "") ?? null; if (url !== null) void act(`/api/consultations/${a.id}`, { action: "CONFIRM", meetingUrl: url || null }, "Confirmed. Invitations are on their way."); }} className="px-2 py-1 bg-[#0066FF] text-white rounded">Confirm</button>}
         {(a.status === "PENDING" || a.status === "CONFIRMED") && <button type="button" onClick={() => { setRescheduling(a); setNewSlot(null); }} className="px-2 py-1 border border-slate-300 rounded">Reschedule</button>}
         {(a.status === "PENDING" || a.status === "CONFIRMED") && <button type="button" disabled={busy} onClick={() => { const reason = window.prompt("Reason for cancelling") ?? null; if (reason !== null) void act(`/api/consultations/${a.id}`, { action: "CANCEL", reason }, "Cancelled; both parties are notified."); }} className="px-2 py-1 border border-rose-300 text-rose-700 rounded">Cancel</button>}
         {a.status === "CONFIRMED" && Date.parse(a.startsAt) <= now && <button type="button" disabled={busy} onClick={() => act(`/api/consultations/${a.id}`, { action: "COMPLETE" }, "Marked as held.")} className="px-2 py-1 border border-emerald-300 text-emerald-700 rounded">Mark held</button>}
@@ -128,7 +128,7 @@ export function AppointmentsDashboardClient({ typeIdsByName, organisations, asse
           <h2 className="text-base font-semibold">Reschedule {rescheduling.typeName} with {rescheduling.organisation}</h2>
           <SlotPicker typeId={typeIdsByName[rescheduling.typeName] ?? ""} assessorId={rescheduling.assessorId} selected={newSlot} onSelect={setNewSlot} />
           <div className="flex gap-2">
-            <button type="button" disabled={!newSlot || busy} onClick={() => newSlot && act(`/api/consultations/${rescheduling.id}`, { action: "RESCHEDULE", startsAt: newSlot.startsAt }, "Rescheduled; updated invitations are on their way.")} className="px-4 py-2 text-sm font-semibold bg-[#0B3B6F] text-white rounded-md disabled:opacity-50">Move to selected time</button>
+            <button type="button" disabled={!newSlot || busy} onClick={() => newSlot && act(`/api/consultations/${rescheduling.id}`, { action: "RESCHEDULE", startsAt: newSlot.startsAt }, "Rescheduled; updated invitations are on their way.")} className="px-4 py-2 text-sm font-semibold bg-[#0066FF] text-white rounded-md disabled:opacity-50">Move to selected time</button>
             <button type="button" onClick={() => setRescheduling(null)} className="px-4 py-2 text-sm border border-slate-300 rounded-md">Cancel</button>
           </div>
         </section>
@@ -148,10 +148,10 @@ export function AppointmentsDashboardClient({ typeIdsByName, organisations, asse
             const key = isoDate(d);
             const list = all.filter((a) => localDateKey(a.startsAt) === key && a.status !== "CANCELLED");
             return (
-              <div key={key} className={`min-h-28 border rounded-lg p-2 ${key === todayKey ? "border-[#0B3B6F] bg-blue-50/40" : "border-slate-200"}`}>
+              <div key={key} className={`min-h-28 border rounded-lg p-2 ${key === todayKey ? "border-[#0066FF] bg-blue-50/40" : "border-slate-200"}`}>
                 <div className="text-xs font-semibold text-slate-700 mb-1">{fmtDay(d.toISOString())}</div>
                 {list.map((a) => (
-                  <div key={a.id} className={`mb-1 p-1.5 rounded text-[11px] leading-tight ${a.status === "PENDING" ? "bg-amber-100 text-amber-900" : a.status === "COMPLETED" ? "bg-slate-100 text-slate-600" : "bg-[#0B3B6F] text-white"}`}>
+                  <div key={a.id} className={`mb-1 p-1.5 rounded text-[11px] leading-tight ${a.status === "PENDING" ? "bg-amber-100 text-amber-900" : a.status === "COMPLETED" ? "bg-slate-100 text-slate-600" : "bg-[#0066FF] text-white"}`}>
                     <div className="font-semibold">{fmtTime(a.startsAt)}–{fmtTime(a.endsAt)}</div>
                     <div className="truncate">{a.organisation}</div>
                     <div className="truncate opacity-80">{a.typeName}</div>

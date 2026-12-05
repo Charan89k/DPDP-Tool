@@ -18,7 +18,7 @@ const schema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("COMPLETE") }),
 ]);
 
-/** Reschedule, cancel, confirm (TLI) or mark held (TLI). */
+/** Reschedule, cancel, confirm (CloudE5) or mark held (CloudE5). */
 export async function POST(req: NextRequest, { params }: RouteParams) {
   try {
     const session = await getCurrentSession();

@@ -1,5 +1,5 @@
 /**
- * TLI — Shared payment record types and privileged write helpers.
+ * CloudE5 — Shared payment record types and privileged write helpers.
  */
 
 import { pool } from "../db/pool.ts";

@@ -1,5 +1,5 @@
 /**
- * TLI DPDP Compliance Gap Analysis Tool — Dashboard Metrics Test Suite
+ * CloudE5 DPDP Compliance Gap Analysis Tool — Dashboard Metrics Test Suite
  *
  * Verifies that dashboard figures are derived deterministically from persisted data:
  * lifecycle bucketing, cancelled exclusion, and canonical questionnaire completion rules.

@@ -1,5 +1,5 @@
 /**
- * TLI — RLS-Scoped Assessments Endpoint
+ * CloudE5 — RLS-Scoped Assessments Endpoint
  *
  * GET /api/assessments
  * Fetches assessment records accessible to the authenticated user.

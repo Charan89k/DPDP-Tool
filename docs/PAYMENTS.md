@@ -2,11 +2,11 @@
 
 Customers receive their final DPDP compliance report after paying for it through Razorpay. The report
 unlocks only when the server has verified the payment itself, and is then emailed to the customer and to a
-central TLI assessor mailbox.
+central CloudE5 assessor mailbox.
 
 ## Workflow
 
-1. The customer completes the assessment; TLI reviews it, and a lead consultant issues the final report
+1. The customer completes the assessment; CloudE5 reviews it, and a lead consultant issues the final report
    (`FINAL_ISSUED`). Issuing archives a customer copy of the report (without internal assessor notes).
 2. The customer opens **Results → the report**. Until payment is confirmed they see the report status,
    the amount payable and their payment history, never the report itself.
@@ -19,7 +19,7 @@ central TLI assessor mailbox.
      with the key secret) *and* the payment is fetched from the Razorpay API and is `captured` for this
      order, amount and currency;
    - **Webhook** `payment.captured` / `order.paid`, verified with the webhook secret over the raw body;
-   - **Reconciliation** ("Check payment status" for the customer, "Reconcile with Razorpay" for TLI),
+   - **Reconciliation** ("Check payment status" for the customer, "Reconcile with Razorpay" for CloudE5),
      which asks Razorpay for the order's payments.
 6. The status change is a conditional update (`PENDING/FAILED → PAID`), so whichever of these arrives
    first settles the order and the others are no-ops. Only that first settlement queues the two emails.
@@ -62,7 +62,7 @@ webhooks or callbacks can never send duplicate emails. Every attempt is recorded
   "not found", so one organisation's payment can never unlock another organisation's report.
 - Downloads are authenticated (session cookie) and streamed by the API; there are no public or
   predictable file URLs. Each download of the issued report is audited (`REPORT_DOWNLOADED`).
-- TLI staff keep access to reports regardless of payment (within their normal assignment scope).
+- CloudE5 staff keep access to reports regardless of payment (within their normal assignment scope).
 - Payment never changes scores, findings or the assessment status.
 - `report_payments`, `report_deliveries` and `payment_events` can be read by sessions only for
   assessments they can see, and written only by the privileged payment service; payment rows cannot be
@@ -84,7 +84,7 @@ recorded by the existing lifecycle transitions (`ASSESSMENT_STATE_TRANSITION`).
 | `RAZORPAY_KEY_ID` | yes | `rzp_test_…` (Test Mode) or `rzp_live_…` (Live Mode). The mode follows the prefix |
 | `RAZORPAY_KEY_SECRET` | yes | Server only. Signs checkout callbacks and authenticates API calls |
 | `RAZORPAY_WEBHOOK_SECRET` | yes | The secret you set on the Razorpay webhook. `/api/ready` fails without it |
-| `TLI_ASSESSOR_EMAIL` | yes | Central TLI mailbox that receives a copy of every delivered report |
+| `TLI_ASSESSOR_EMAIL` | yes | Central CloudE5 mailbox that receives a copy of every delivered report |
 | `TLI_SUPPORT_EMAIL` | no | Contact address shown in the customer's report email |
 
 Without the Razorpay keys the feature is off: customers see "Online payment is not available yet".
@@ -134,7 +134,7 @@ The webhook URL must be reachable from the internet (a local laptop needs the Cl
 ## Operations
 
 - **Customer paid but the report is still locked** (e.g. the browser closed): the customer clicks
-  **Check payment status**, or TLI clicks **Reconcile with Razorpay**. Missed webhooks are retried by
+  **Check payment status**, or CloudE5 clicks **Reconcile with Razorpay**. Missed webhooks are retried by
   Razorpay automatically for 24 hours.
 - **Email failed**: the Payments page lists it with the error. Fix the cause (SMTP settings,
   `TLI_ASSESSOR_EMAIL`), then click **Resend**. Resending re-reads the archived report and never charges

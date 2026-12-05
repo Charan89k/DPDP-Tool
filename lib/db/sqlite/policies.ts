@@ -1,7 +1,7 @@
 /**
- * TLI — Tenant isolation policy layer for SQLite.
+ * CloudE5 — Tenant isolation policy layer for SQLite.
  *
- * SQLite has no row-level security, so TLI enforces the same rules the PostgreSQL
+ * SQLite has no row-level security, so CloudE5 enforces the same rules the PostgreSQL
  * deployment enforced (migrations 002–014, final state) through per-connection objects
  * created when the connection opens:
  *
@@ -249,7 +249,7 @@ export const TABLE_POLICIES: TablePolicy[] = [
     update: "DENY" as const,
     delete: "DENY" as const,
   })),
-  // Customers never see a proposal TLI is still drafting.
+  // Customers never see a proposal CloudE5 is still drafting.
   {
     table: "remediation_proposals",
     select: `($.request_id IN (SELECT r.id FROM temp.remediation_requests r) AND ($.status <> 'DRAFT' OR ${TLI_ANY}))`,

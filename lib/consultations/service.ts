@@ -1,5 +1,5 @@
 /**
- * TLI — Consultation booking.
+ * CloudE5 — Consultation booking.
  *
  * Slots are generated on the server from each assessor's weekly hours (in the assessor's own
  * timezone), blocked dates, minimum notice, buffers and existing appointments. Booking re-checks
@@ -153,7 +153,7 @@ async function loadAvailability(userId: string): Promise<Availability | null> {
 }
 
 function assertAssessor(session: SessionUser): void {
-  if (!ASSESSOR_ROLES.includes(session.role)) throw new ConsultationError("Only TLI assessors manage availability.", 403);
+  if (!ASSESSOR_ROLES.includes(session.role)) throw new ConsultationError("Only CloudE5 assessors manage availability.", 403);
 }
 
 export async function getMyAvailability(session: SessionUser): Promise<Availability> {
@@ -452,7 +452,7 @@ export async function bookAppointment(session: SessionUser, input: BookingInput,
           input.agenda.slice(0, 2000),
           av?.meetingUrl ?? null,
           av?.location ?? null,
-          `appointment-${id}@truthlabs-dpdp`,
+          `appointment-${id}@cloude5-dpdp`,
         ]
       );
       const row = (await client.query<AppointmentRow>("SELECT * FROM appointments WHERE id = $1;", [id])).rows[0];
@@ -525,7 +525,7 @@ export async function cancelAppointment(session: SessionUser, id: string, reason
 
 export async function confirmAppointment(session: SessionUser, id: string, details: { meetingUrl?: string | null; location?: string | null } = {}, meta: RequestMeta = {}): Promise<void> {
   const { row, side } = await authorizeAppointment(session, id);
-  if (side !== "ASSESSOR") throw new ConsultationError("Only TLI can confirm an appointment request.", 403);
+  if (side !== "ASSESSOR") throw new ConsultationError("Only CloudE5 can confirm an appointment request.", 403);
   if (row.status !== "PENDING") throw new ConsultationError("Only requested appointments need confirmation.", 409);
   if (details.meetingUrl && !/^https:\/\/\S+$/.test(details.meetingUrl)) throw new ConsultationError("The meeting link must be an https:// address.", 400);
   await inSystemTransaction(async (client) => {
@@ -542,7 +542,7 @@ export async function confirmAppointment(session: SessionUser, id: string, detai
 
 export async function completeAppointment(session: SessionUser, id: string, now: Date = new Date()): Promise<void> {
   const { row, side } = await authorizeAppointment(session, id);
-  if (side !== "ASSESSOR") throw new ConsultationError("Only TLI can mark a consultation as held.", 403);
+  if (side !== "ASSESSOR") throw new ConsultationError("Only CloudE5 can mark a consultation as held.", 403);
   if (row.status !== "CONFIRMED" || new Date(row.starts_at) > now) throw new ConsultationError("Only confirmed consultations that have started can be completed.", 409);
   await inSystemTransaction(async (client) => {
     await client.query("UPDATE appointments SET status = 'COMPLETED', updated_at = CURRENT_TIMESTAMP WHERE id = $1 AND status = 'CONFIRMED';", [id]);
@@ -633,7 +633,7 @@ export async function listAppointments(session: SessionUser, filters: Appointmen
       clientName: r.client_name ?? "",
       clientEmail: staff ? r.client_email ?? "" : "",
       assessorId: r.assessor_user_id,
-      assessorName: r.assessor_name ?? "TLI assessor",
+      assessorName: r.assessor_name ?? "CloudE5 assessor",
       agenda: r.agenda,
       meetingUrl: r.meeting_url,
       location: r.location,
