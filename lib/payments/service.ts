@@ -18,7 +18,7 @@ import { pool } from "../db/pool.ts";
 import { executeWithRls } from "../db/rls.ts";
 import type { SessionUser } from "../auth/types.ts";
 import { isTliRole } from "../auth/rbac.ts";
-import { getPaymentGateway, requireRazorpayConfig, verifyCheckoutSignature, verifyWebhookSignature } from "./razorpay.ts";
+import { getPaymentGateway, getPaymentLinkUrl, requireRazorpayConfig, verifyCheckoutSignature, verifyWebhookSignature } from "./razorpay.ts";
 import type { GatewayPayment, PaymentMode } from "./razorpay.ts";
 import { PaymentError, inSystemTransaction, writePaymentAudit } from "./records.ts";
 import type { PaymentRow, PaymentStatus, RequestMeta } from "./records.ts";
@@ -184,7 +184,7 @@ async function findPaymentByOrderId(orderId: string): Promise<PaymentRow | null>
   return res.rows[0] ?? null;
 }
 
-export type SettlementSource = "CHECKOUT" | "WEBHOOK" | "RECONCILIATION";
+export type SettlementSource = "CHECKOUT" | "WEBHOOK" | "RECONCILIATION" | "MANUAL_CONFIRMATION";
 
 /**
  * Marks an order PAID after the payment was verified with Razorpay. Returns true only for the call
@@ -436,7 +436,8 @@ export async function reconcilePayments(session: SessionUser, assessmentId?: str
   const rows = await executeWithRls(session, async (client) => {
     const res = await client.query<PaymentRow>(
       `SELECT * FROM report_payments
-       WHERE status IN ('PENDING', 'FAILED', 'PAID') ${assessmentId ? "AND assessment_id = $1" : ""}
+       WHERE status IN ('PENDING', 'FAILED', 'PAID') AND substr(razorpay_order_id, 1, 5) <> 'link_'
+         ${assessmentId ? "AND assessment_id = $1" : ""}
        ORDER BY created_at DESC LIMIT 200;`,
       assessmentId ? [assessmentId] : []
     );
@@ -460,4 +461,107 @@ export async function reconcilePayments(session: SessionUser, assessmentId?: str
     }
   }
   return result;
+}
+
+/** Payment-link rows carry a local placeholder order id; Razorpay has no order for them. */
+const LINK_ORDER_PREFIX = "link_";
+const RAZORPAY_PAYMENT_ID = /^pay_[A-Za-z0-9]{10,30}$/;
+
+export function isLinkPayment(row: Pick<PaymentRow, "razorpay_order_id">): boolean {
+  return row.razorpay_order_id.startsWith(LINK_ORDER_PREFIX);
+}
+
+/**
+ * Payment-link mode: the customer administrator pays on the Razorpay payment page and submits the
+ * Razorpay payment id shown on the receipt. The report stays locked until a TLI administrator finds
+ * that payment in the Razorpay dashboard and confirms it (reviewLinkPayment).
+ */
+export async function submitLinkPayment(
+  session: SessionUser,
+  assessmentId: string,
+  input: { razorpayPaymentId: string },
+  meta: RequestMeta = {}
+): Promise<{ paymentId: string; status: PaymentStatus }> {
+  const report = await loadIssuedReport(session, assessmentId);
+  assertCanPay(session, report);
+  if (!report.ready || !report.snapshotId) throw new PaymentError("The final report has not been issued yet.", 409);
+  if (!getPaymentLinkUrl()) throw new PaymentError("Payment by link is not enabled.", 409);
+  if (await isReportUnlocked(assessmentId)) throw new PaymentError("This report has already been paid for.", 409);
+  const razorpayPaymentId = input.razorpayPaymentId.trim();
+  if (!RAZORPAY_PAYMENT_ID.test(razorpayPaymentId)) {
+    throw new PaymentError("Enter the Razorpay payment ID from your receipt. It starts with pay_.", 400);
+  }
+  const amountPaise = await getReportPricePaise();
+  if (!amountPaise) throw new PaymentError("The report price has not been set yet. Please contact TLI.", 503);
+
+  const taken = await pool.query("SELECT 1 AS ok FROM report_payments WHERE razorpay_payment_id = $1;", [razorpayPaymentId]);
+  if (taken.rowCount > 0) throw new PaymentError("This payment ID has already been submitted.", 409);
+
+  const open = await pool.query<PaymentRow>(
+    `SELECT * FROM report_payments
+     WHERE assessment_id = $1 AND status IN ('PENDING', 'FAILED') AND substr(razorpay_order_id, 1, 5) = 'link_'
+     ORDER BY created_at DESC LIMIT 1;`,
+    [assessmentId]
+  );
+  const existing = open.rows[0];
+  const paymentId = existing?.id ?? crypto.randomUUID();
+  try {
+    await inSystemTransaction(async (client) => {
+      if (existing) {
+        await client.query(
+          `UPDATE report_payments SET razorpay_payment_id = $2, status = 'PENDING', failure_reason = NULL,
+             requested_by_user_id = $3, updated_at = CURRENT_TIMESTAMP
+           WHERE id = $1;`,
+          [paymentId, razorpayPaymentId, session.userId]
+        );
+      } else {
+        await client.query(
+          `INSERT INTO report_payments (id, tenant_id, assessment_id, report_snapshot_id, requested_by_user_id,
+             razorpay_order_id, razorpay_payment_id, amount_paise, currency, mode, status)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'live', 'PENDING');`,
+          [paymentId, report.tenantId, assessmentId, report.snapshotId, session.userId, `${LINK_ORDER_PREFIX}${paymentId}`, razorpayPaymentId, amountPaise, CURRENCY]
+        );
+      }
+      await writePaymentAudit(client, {
+        tenantId: report.tenantId,
+        assessmentId,
+        userId: session.userId,
+        action: "REPORT_PAYMENT_LINK_SUBMITTED",
+        details: { paymentId, razorpayPaymentId, amountPaise },
+        meta,
+      });
+    });
+  } catch (err) {
+    // Two submissions of the same receipt at once: the unique payment id lets only one through.
+    if (err instanceof Error && /UNIQUE/i.test(err.message)) throw new PaymentError("This payment ID has already been submitted.", 409);
+    throw err;
+  }
+  return { paymentId, status: "PENDING" };
+}
+
+/** A TLI administrator confirms (unlocks the report, queues the emails) or rejects a link payment. */
+export async function reviewLinkPayment(
+  session: SessionUser,
+  paymentId: string,
+  input: { decision: "CONFIRM" | "REJECT"; reason?: string },
+  meta: RequestMeta = {}
+): Promise<{ status: PaymentStatus; newlyPaid: boolean }> {
+  if (session.role !== "TLI_SUPER_ADMIN") throw new PaymentError("Only a TLI administrator can confirm payments.", 403);
+  const res = await pool.query<PaymentRow>("SELECT * FROM report_payments WHERE id = $1;", [paymentId]);
+  const row = res.rows[0];
+  if (!row || !isLinkPayment(row) || !row.razorpay_payment_id) throw new PaymentError("Payment not found.", 404);
+  if (row.status !== "PENDING") throw new PaymentError(`This payment is already ${row.status.toLowerCase()}.`, 409);
+
+  if (input.decision === "CONFIRM") {
+    const newlyPaid = await settlePaidOrder(
+      row,
+      { id: row.razorpay_payment_id, order_id: row.razorpay_order_id, amount: row.amount_paise, currency: row.currency, status: "captured" },
+      "MANUAL_CONFIRMATION",
+      session.userId,
+      meta
+    );
+    return { status: "PAID", newlyPaid };
+  }
+  await markOrderFailed(row, input.reason?.trim() || "The payment could not be found in Razorpay.", session.userId, meta);
+  return { status: "FAILED", newlyPaid: false };
 }

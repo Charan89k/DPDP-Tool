@@ -20,6 +20,8 @@ import {
   canAccessReportDocument,
   createReportOrder,
   isReportUnlocked,
+  reviewLinkPayment,
+  submitLinkPayment,
   processRazorpayWebhook,
   reconcilePayments,
   verifyCheckoutPayment,
@@ -452,5 +454,61 @@ describe("TLI payment-gated report delivery", () => {
     const [row] = await paymentRows(checkoutAssessment);
     await assert.rejects(() => pool.query("DELETE FROM report_payments WHERE id = $1;", [row.id]), /FORENSIC_INTEGRITY_VIOLATION/);
     await assert.rejects(() => pool.query("UPDATE report_payments SET amount_paise = 100 WHERE id = $1;", [row.id]), /FORENSIC_INTEGRITY_VIOLATION/);
+  });
+});
+
+describe("TLI payment-link mode (Razorpay payment page, confirmed by TLI)", () => {
+  const linkEnv = { ...process.env };
+  let assessmentId: string;
+  const receipt = () => `pay_${crypto.randomBytes(7).toString("hex")}`;
+  const status = (code: number) => (e: unknown) => e instanceof PaymentError && e.status === code;
+
+  before(async () => {
+    process.env.RAZORPAY_PAYMENT_LINK = "https://rzp.io/rzp/aLVu4SP";
+    process.env.TLI_ASSESSOR_EMAIL = "assessor@tli.example.com";
+    await setReportPricePaise(SUPER_ADMIN, PRICE_PAISE);
+    assessmentId = await createIssuedAssessment(`PAY-LINK-${RUN}`);
+  });
+
+  after(() => {
+    process.env = linkEnv;
+  });
+
+  it("offers the payment link to the customer administrator", async () => {
+    const view = await getReportAccessView(ALPHA_ADMIN, assessmentId);
+    assert.equal(view.paymentLink, "https://rzp.io/rzp/aLVu4SP");
+    assert.equal(view.paymentsConfigured, true);
+  });
+
+  it("accepts a receipt only from the customer's administrator, with a valid payment id", async () => {
+    await assert.rejects(() => submitLinkPayment(ALPHA_BU_LEAD, assessmentId, { razorpayPaymentId: receipt() }), status(403));
+    await assert.rejects(() => submitLinkPayment(BETA_ADMIN, assessmentId, { razorpayPaymentId: receipt() }), status(404));
+    await assert.rejects(() => submitLinkPayment(ALPHA_ADMIN, assessmentId, { razorpayPaymentId: "order_123" }), status(400));
+  });
+
+  it("keeps the report locked until TLI confirms, and only the super administrator may confirm", async () => {
+    const first = receipt();
+    const { paymentId } = await submitLinkPayment(ALPHA_ADMIN, assessmentId, { razorpayPaymentId: first });
+    assert.equal(await isReportUnlocked(assessmentId), false);
+    await assert.rejects(() => submitLinkPayment(ALPHA_ADMIN, assessmentId, { razorpayPaymentId: first }), status(409));
+    await assert.rejects(() => reviewLinkPayment(LEAD, paymentId, { decision: "CONFIRM" }), status(403));
+    await assert.rejects(() => reviewLinkPayment(ALPHA_ADMIN, paymentId, { decision: "CONFIRM" }), status(403));
+
+    // Rejected: the customer can submit a corrected receipt on the same record.
+    assert.equal((await reviewLinkPayment(SUPER_ADMIN, paymentId, { decision: "REJECT", reason: "Not found" })).status, "FAILED");
+    assert.equal(await isReportUnlocked(assessmentId), false);
+    const second = await submitLinkPayment(ALPHA_ADMIN, assessmentId, { razorpayPaymentId: receipt() });
+    assert.equal(second.paymentId, paymentId);
+
+    const confirmed = await reviewLinkPayment(SUPER_ADMIN, paymentId, { decision: "CONFIRM" });
+    assert.deepEqual(confirmed, { status: "PAID", newlyPaid: true });
+    assert.equal(await isReportUnlocked(assessmentId), true);
+    await assert.rejects(() => reviewLinkPayment(SUPER_ADMIN, paymentId, { decision: "CONFIRM" }), status(409));
+
+    assert.equal((await deliveryRows(assessmentId)).length, 2);
+    const actions = await auditActions(assessmentId);
+    for (const action of ["REPORT_PAYMENT_LINK_SUBMITTED", "REPORT_PAYMENT_FAILED", "REPORT_PAYMENT_VERIFIED", "REPORT_UNLOCKED"]) {
+      assert.ok(actions.includes(action), action);
+    }
   });
 });

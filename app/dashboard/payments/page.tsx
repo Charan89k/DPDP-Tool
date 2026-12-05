@@ -6,7 +6,7 @@ import { executeWithRls } from "@/lib/db/rls";
 import { listPaymentsForStaff, PAYMENT_STATUS_FILTERS } from "@/lib/payments/queries";
 import type { PaymentStatusFilter } from "@/lib/payments/queries";
 import { getReportPricePaise } from "@/lib/payments/settings";
-import { getRazorpayConfig } from "@/lib/payments/razorpay";
+import { getPaymentLinkUrl, getRazorpayConfig } from "@/lib/payments/razorpay";
 import { assessorEmailAddress } from "@/lib/payments/delivery";
 import { ISSUED_STATUSES } from "@/lib/payments/service";
 import { PaymentsDashboardClient } from "@/components/payments/PaymentsDashboardClient";
@@ -45,6 +45,12 @@ export default async function PaymentsPage({ searchParams }: PaymentsPageProps) 
     }),
   ]);
 
+  let paymentLinkMode = false;
+  try {
+    paymentLinkMode = Boolean(getPaymentLinkUrl());
+  } catch {
+    paymentLinkMode = false;
+  }
   let mode: string | null = null;
   try {
     mode = getRazorpayConfig()?.mode ?? null;
@@ -71,6 +77,8 @@ export default async function PaymentsPage({ searchParams }: PaymentsPageProps) 
       assessorEmailConfigured={Boolean(assessorEmailAddress())}
       canEditPrice={session.role === "TLI_SUPER_ADMIN"}
       canResend={session.role === "TLI_SUPER_ADMIN" || session.role === "TLI_LEAD_CONSULTANT"}
+      paymentLinkMode={paymentLinkMode}
+      canConfirm={session.role === "TLI_SUPER_ADMIN"}
     />
   );
 }

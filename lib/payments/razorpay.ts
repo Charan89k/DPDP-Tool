@@ -38,6 +38,22 @@ export function getRazorpayConfig(env: Env = process.env): RazorpayConfig | null
   return { keyId, keySecret, webhookSecret: env.RAZORPAY_WEBHOOK_SECRET?.trim() || null, mode };
 }
 
+/**
+ * Razorpay payment page used instead of Checkout (RAZORPAY_PAYMENT_LINK). Takes precedence over the
+ * API keys: the customer pays on the page and a TLI administrator confirms each payment by hand.
+ */
+export function getPaymentLinkUrl(env: Env = process.env): string | null {
+  const raw = env.RAZORPAY_PAYMENT_LINK?.trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    if (url.protocol === "https:" && (url.hostname === "rzp.io" || url.hostname.endsWith(".razorpay.com"))) return url.toString();
+  } catch {
+    // reported below
+  }
+  throw new PaymentConfigurationError("RAZORPAY_PAYMENT_LINK must be an https link on rzp.io or razorpay.com.");
+}
+
 export function requireRazorpayConfig(env: Env = process.env): RazorpayConfig {
   const config = getRazorpayConfig(env);
   if (!config) throw new PaymentConfigurationError("Online payment is not configured on this server.");

@@ -6,10 +6,10 @@
 import { executeWithRls } from "../db/rls.ts";
 import type { SessionUser } from "../auth/types.ts";
 import { isTliRole } from "../auth/rbac.ts";
-import { getRazorpayConfig } from "./razorpay.ts";
+import { getPaymentLinkUrl, getRazorpayConfig } from "./razorpay.ts";
 import type { PaymentMode } from "./razorpay.ts";
 import { getReportPricePaise } from "./settings.ts";
-import { isReportUnlocked, loadIssuedReport } from "./service.ts";
+import { isLinkPayment, isReportUnlocked, loadIssuedReport } from "./service.ts";
 import type { PaymentStatus } from "./records.ts";
 import type { DeliveryStatus, RecipientType } from "./delivery.ts";
 
@@ -37,6 +37,8 @@ export interface PaymentView {
   requestedByEmail: string;
   razorpayOrderId: string;
   razorpayPaymentId: string | null;
+  /** Paid on the Razorpay payment page and confirmed by hand, not through Checkout. */
+  viaLink: boolean;
   amountPaise: number;
   mode: PaymentMode;
   status: PaymentStatus;
@@ -79,6 +81,7 @@ async function loadPayments(session: SessionUser, where: string, params: unknown
       requestedByEmail: p.requested_by_email ?? "",
       razorpayOrderId: p.razorpay_order_id,
       razorpayPaymentId: p.razorpay_payment_id,
+      viaLink: isLinkPayment(p),
       amountPaise: p.amount_paise,
       mode: p.mode,
       status: p.status,
@@ -104,6 +107,8 @@ async function loadPayments(session: SessionUser, where: string, params: unknown
 
 export interface ReportAccessView {
   paymentsConfigured: boolean;
+  /** Set in payment-link mode: the customer pays here and then submits the payment id. */
+  paymentLink: string | null;
   mode: PaymentMode | null;
   pricePaise: number | null;
   reportReady: boolean;
@@ -121,8 +126,15 @@ export async function getReportAccessView(session: SessionUser, assessmentId: st
   } catch {
     config = null;
   }
+  let paymentLink = null;
+  try {
+    paymentLink = getPaymentLinkUrl();
+  } catch {
+    paymentLink = null;
+  }
   return {
-    paymentsConfigured: Boolean(config),
+    paymentsConfigured: Boolean(config || paymentLink),
+    paymentLink,
     mode: config?.mode ?? null,
     pricePaise: await getReportPricePaise(),
     reportReady: report.ready,

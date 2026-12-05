@@ -29,6 +29,9 @@ interface PaymentsDashboardClientProps {
   assessorEmailConfigured: boolean;
   canEditPrice: boolean;
   canResend: boolean;
+  /** Payments are taken on a Razorpay payment page and confirmed here by hand. */
+  paymentLinkMode: boolean;
+  canConfirm: boolean;
 }
 
 const FILTER_LABELS: Record<PaymentStatusFilter, string> = {
@@ -41,7 +44,7 @@ const FILTER_LABELS: Record<PaymentStatusFilter, string> = {
 };
 
 export function PaymentsDashboardClient(props: PaymentsDashboardClientProps) {
-  const { payments, awaiting, filter, pricePaise, mode, assessorEmailConfigured, canEditPrice, canResend } = props;
+  const { payments, awaiting, filter, pricePaise, mode, assessorEmailConfigured, canEditPrice, canResend, paymentLinkMode, canConfirm } = props;
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
@@ -71,10 +74,17 @@ export function PaymentsDashboardClient(props: PaymentsDashboardClientProps) {
           <p className="text-sm text-slate-600 mt-1">Razorpay orders, report release and email delivery for every assessment you can see.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {mode === "test" && <Badge variant="amber">Razorpay test mode</Badge>}
-          {mode === "live" && <Badge variant="emerald">Razorpay live mode</Badge>}
-          {(mode === null || mode === "misconfigured") && <Badge variant="rose">Razorpay not configured</Badge>}
+          {paymentLinkMode ? (
+            <Badge variant="emerald">Razorpay payment link</Badge>
+          ) : (
+            <>
+              {mode === "test" && <Badge variant="amber">Razorpay test mode</Badge>}
+              {mode === "live" && <Badge variant="emerald">Razorpay live mode</Badge>}
+              {(mode === null || mode === "misconfigured") && <Badge variant="rose">Razorpay not configured</Badge>}
+            </>
+          )}
           {!assessorEmailConfigured && <Badge variant="rose">TLI_ASSESSOR_EMAIL not set</Badge>}
+          {!paymentLinkMode && (
           <button
             type="button"
             disabled={busy !== null}
@@ -88,6 +98,7 @@ export function PaymentsDashboardClient(props: PaymentsDashboardClientProps) {
           >
             <RefreshCw className="w-3.5 h-3.5" /> Reconcile with Razorpay
           </button>
+          )}
         </div>
       </header>
 
@@ -189,10 +200,37 @@ export function PaymentsDashboardClient(props: PaymentsDashboardClientProps) {
                   <div className="text-sm font-semibold mt-1">{formatInr(p.amountPaise)}</div>
                   <div className="text-xs text-slate-500">{formatDateTime(p.paidAt ?? p.createdAt)}{p.mode === "test" ? " · test" : ""}</div>
                   {p.failureReason && <div className="text-xs text-rose-700 mt-1">{p.failureReason}</div>}
+                  {canConfirm && p.viaLink && p.status === "PENDING" && (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        disabled={busy !== null}
+                        onClick={() => {
+                          if (!window.confirm(`Confirm that Razorpay payment ${p.razorpayPaymentId} for ${formatInr(p.amountPaise)} was received? The report is then released and emailed.`)) return;
+                          void call(`confirm-${p.id}`, `/api/payments/${p.id}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ decision: "CONFIRM" }) }, () => "Payment confirmed. The report is unlocked and being emailed.");
+                        }}
+                        className="px-2 py-1 text-xs font-semibold bg-emerald-700 text-white rounded-md disabled:opacity-50"
+                      >
+                        Confirm payment
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy !== null}
+                        onClick={() => {
+                          const reason = window.prompt("Why is this payment rejected? The customer sees this reason.", "The payment could not be found in Razorpay.");
+                          if (reason === null) return;
+                          void call(`reject-${p.id}`, `/api/payments/${p.id}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ decision: "REJECT", reason }) }, () => "Payment rejected. The customer can submit another payment ID.");
+                        }}
+                        className="px-2 py-1 text-xs font-semibold border border-rose-300 text-rose-700 rounded-md disabled:opacity-50"
+                      >
+                        Reject
+                      </button>
+                    </div>
+                  )}
                 </td>
                 <td className="p-3 font-mono text-xs break-all">
                   <div>{p.razorpayPaymentId ?? "—"}</div>
-                  <div className="text-slate-500">{p.razorpayOrderId}</div>
+                  <div className="text-slate-500">{p.viaLink ? "Payment link" : p.razorpayOrderId}</div>
                 </td>
                 {(["CLIENT", "ASSESSOR"] as const).map((type) => {
                   const d = p.deliveries.find((x) => x.recipientType === type);

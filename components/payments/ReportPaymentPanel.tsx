@@ -2,7 +2,7 @@
 
 import React, { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CreditCard, Download, Lock, Mail, RefreshCw, ShieldCheck } from "lucide-react";
+import { CreditCard, Download, ExternalLink, Lock, Mail, RefreshCw, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { readJsonResponse } from "@/lib/http/responses";
 import { formatInr } from "@/lib/payments/format";
@@ -53,6 +53,7 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ tone: "info" | "error" | "success"; text: string } | null>(null);
+  const [receiptId, setReceiptId] = useState("");
 
   const verify = useCallback(
     async (response: RazorpayResponse) => {
@@ -133,6 +134,28 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
     router.refresh();
   };
 
+  // Payment-link mode: after paying on the Razorpay page, the customer sends the receipt's payment id.
+  const submitReceipt = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    setNotice(null);
+    const res = await fetch(`/api/assessments/${assessmentId}/payments/link`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ razorpayPaymentId: receiptId }),
+    }).catch(() => null);
+    const result = res ? await readJsonResponse<{ status: string }>(res) : null;
+    setBusy(false);
+    if (!result || result.errorMessage) {
+      setNotice({ tone: "error", text: result?.errorMessage || "Unable to reach the TLI platform. Please try again." });
+      return;
+    }
+    setReceiptId("");
+    setNotice({ tone: "success", text: "Thank you. TLI will confirm your payment and email the report to you." });
+    router.refresh();
+  };
+
+  const pendingLink = view.payments.find((p) => p.viaLink && p.status === "PENDING");
   const hasPending = view.payments.some((p) => p.status === "PENDING");
   const noticeStyles = {
     info: "bg-blue-50 border-blue-200 text-blue-900",
@@ -175,7 +198,40 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
             <div className="text-xs uppercase tracking-wide text-slate-500 font-semibold">Amount payable</div>
             <div className="text-2xl font-bold text-slate-900">{view.pricePaise ? formatInr(view.pricePaise) : "Price not set"}</div>
           </div>
-          {view.canPay ? (
+          {view.canPay && view.paymentLink ? (
+            pendingLink ? (
+              <p className="text-sm text-slate-700">
+                Payment <span className="font-mono">{pendingLink.razorpayPaymentId}</span> is awaiting confirmation by TLI. The report unlocks and is emailed to you once it is confirmed.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                <a
+                  href={view.paymentLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-[#0B3B6F] hover:bg-[#0A3260] text-white rounded-md"
+                >
+                  <CreditCard className="w-4 h-4" /> Pay on Razorpay <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+                <form onSubmit={submitReceipt} className="flex flex-wrap items-end gap-2">
+                  <label className="text-sm text-slate-700">
+                    <span className="block text-xs font-semibold mb-1">After paying, enter the payment ID from your Razorpay receipt</span>
+                    <input
+                      required
+                      value={receiptId}
+                      onChange={(e) => setReceiptId(e.target.value)}
+                      placeholder="pay_XXXXXXXXXXXXXX"
+                      pattern="pay_[A-Za-z0-9]{10,30}"
+                      className="w-64 px-3 py-1.5 border border-slate-300 rounded-md text-sm font-mono"
+                    />
+                  </label>
+                  <button type="submit" disabled={busy} className="px-3 py-1.5 text-sm font-semibold border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+                    I have paid
+                  </button>
+                </form>
+              </div>
+            )
+          ) : view.canPay ? (
             <button
               type="button"
               onClick={pay}
@@ -188,7 +244,7 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
           ) : (
             <p className="text-sm text-slate-600">Ask your organisation&apos;s administrator to complete the payment.</p>
           )}
-          {hasPending && (
+          {hasPending && !view.paymentLink && (
             <button
               type="button"
               onClick={checkStatus}
