@@ -1,5 +1,5 @@
 /**
- * TLI — Health and readiness checks.
+ * CloudE5 — Health and readiness checks.
  *
  * Liveness (/api/health): the process is up and can execute a query on the database.
  * Readiness (/api/ready): the database is reachable with every migration applied, the evidence

@@ -1,5 +1,5 @@
 /**
- * TLI — Customer Onboarding Types
+ * CloudE5 — Customer Onboarding Types
  */
 
 import type { UserRole } from "../auth/types.ts";

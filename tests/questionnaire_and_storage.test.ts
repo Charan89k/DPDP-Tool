@@ -402,7 +402,7 @@ describe("Phase 3D.UI.1: Multi-Tenant Access & Quarantine Download Gate", () => 
     tenantType: "TLI",
     isSdf: false,
     email: "admin@truthlabs.in",
-    fullName: "TLI Super Admin",
+    fullName: "CloudE5 Super Admin",
     role: "TLI_SUPER_ADMIN",
   };
 
@@ -474,7 +474,7 @@ describe("Phase 3D.UI.1: Multi-Tenant Access & Quarantine Download Gate", () => 
       /Tenant isolation policy prohibits cross-tenant evidence download/
     );
 
-    // TLI Super Admin CAN download for global forensic review
+    // CloudE5 Super Admin CAN download for global forensic review
     const adminDownload = await service.getEvidenceForDownload(tliSuperAdmin, record.id);
     assert.equal(adminDownload.record.id, record.id);
   });

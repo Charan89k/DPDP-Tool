@@ -1,5 +1,5 @@
 /**
- * TLI — Logout Endpoint
+ * CloudE5 — Logout Endpoint
  *
  * POST /api/auth/logout
  * Revokes the current session (so a copied cookie cannot be replayed) and clears the cookie.

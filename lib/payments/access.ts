@@ -1,8 +1,8 @@
 /**
- * TLI — Payment gate for customer access to the report and its detailed findings.
+ * CloudE5 — Payment gate for customer access to the report and its detailed findings.
  *
  * Customers (CLIENT_* roles) see findings, scores, risk classifications, recommendations and
- * remediation work only after a verified payment for the assessment's final report. TLI staff are
+ * remediation work only after a verified payment for the assessment's final report. CloudE5 staff are
  * never gated (their visibility is still limited by the tenant policy layer).
  *
  * The gate is applied inside the services that produce findings (gaps, scoring, remediation) so

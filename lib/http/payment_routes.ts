@@ -1,5 +1,5 @@
 /**
- * TLI — Shared helpers for the payment API routes.
+ * CloudE5 — Shared helpers for the payment API routes.
  */
 
 import { NextResponse } from "next/server";
@@ -21,7 +21,7 @@ export function paymentErrorResponse(err: unknown, context: string): NextRespons
   if (err instanceof PaymentError) return NextResponse.json({ error: err.message }, { status: err.status });
   if (err instanceof PaymentConfigurationError) {
     console.error(`${context}: ${err.message}`);
-    return NextResponse.json({ error: "Online payment is not available right now. Please contact TLI." }, { status: 503 });
+    return NextResponse.json({ error: "Online payment is not available right now. Please contact CloudE5." }, { status: 503 });
   }
   console.error(`${context}:`, err instanceof Error ? err.message : err);
   return NextResponse.json({ error: `${context} failed. Please try again.` }, { status: 500 });

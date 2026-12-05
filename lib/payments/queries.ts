@@ -1,5 +1,5 @@
 /**
- * TLI — Read models for the customer report panel and the TLI payments dashboard.
+ * CloudE5 — Read models for the customer report panel and the CloudE5 payments dashboard.
  * Every read goes through the tenant policy layer.
  */
 
@@ -17,7 +17,7 @@ export interface DeliveryView {
   id: string;
   paymentId: string;
   recipientType: RecipientType;
-  /** Shown to TLI staff only; the assessor mailbox is never shown to customers. */
+  /** Shown to CloudE5 staff only; the assessor mailbox is never shown to customers. */
   recipientEmail: string | null;
   status: DeliveryStatus;
   attempts: number;
@@ -147,7 +147,7 @@ export async function getReportAccessView(session: SessionUser, assessmentId: st
 export const PAYMENT_STATUS_FILTERS = ["ALL", "PENDING", "PAID", "FAILED", "REFUNDED", "DELIVERY_FAILED"] as const;
 export type PaymentStatusFilter = (typeof PAYMENT_STATUS_FILTERS)[number];
 
-/** Payments the TLI user can see, optionally filtered by payment status or failed deliveries. */
+/** Payments the CloudE5 user can see, optionally filtered by payment status or failed deliveries. */
 export async function listPaymentsForStaff(session: SessionUser, filter: PaymentStatusFilter = "ALL"): Promise<PaymentView[]> {
   if (!isTliRole(session.role)) return [];
   if (filter === "DELIVERY_FAILED") {

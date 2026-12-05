@@ -57,7 +57,7 @@ export function PaymentsDashboardClient(props: PaymentsDashboardClientProps) {
     const result = res ? await readJsonResponse(res) : null;
     setBusy(null);
     if (!result || result.errorMessage) {
-      setMessage({ tone: "error", text: result?.errorMessage || "Unable to reach the TLI platform. Please try again." });
+      setMessage({ tone: "error", text: result?.errorMessage || "Unable to reach the CloudE5 platform. Please try again." });
       return;
     }
     setMessage({ tone: "ok", text: success(result.data) });
@@ -113,7 +113,7 @@ export function PaymentsDashboardClient(props: PaymentsDashboardClientProps) {
           <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
           <div>
             <strong>{failedDeliveries.length} report email{failedDeliveries.length === 1 ? "" : "s"} failed.</strong>{" "}
-            {failedDeliveries.map(({ p, d }) => `${p.tenantName} ${p.engagementCode} (${d.recipientType === "CLIENT" ? "customer" : "TLI assessor"})`).join(", ")}.
+            {failedDeliveries.map(({ p, d }) => `${p.tenantName} ${p.engagementCode} (${d.recipientType === "CLIENT" ? "customer" : "CloudE5 assessor"})`).join(", ")}.
             Fix the cause shown in the table, then use Resend. The customer is not charged again.
           </div>
         </div>
@@ -149,7 +149,7 @@ export function PaymentsDashboardClient(props: PaymentsDashboardClientProps) {
                 className="w-40 px-3 py-1.5 border border-slate-300 rounded-md text-sm"
               />
             </label>
-            <button type="submit" disabled={busy !== null} className="px-3 py-1.5 text-sm font-semibold bg-[#0B3B6F] text-white rounded-md disabled:opacity-50">
+            <button type="submit" disabled={busy !== null} className="px-3 py-1.5 text-sm font-semibold bg-[#0066FF] text-white rounded-md disabled:opacity-50">
               Save price
             </button>
           </form>
@@ -162,7 +162,7 @@ export function PaymentsDashboardClient(props: PaymentsDashboardClientProps) {
             key={key}
             href={key === "ALL" ? "/dashboard/payments" : `/dashboard/payments?status=${key}`}
             aria-current={filter === key ? "page" : undefined}
-            className={`px-3 py-1 text-xs font-semibold rounded-full border ${filter === key ? "bg-[#0B3B6F] text-white border-[#0B3B6F]" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}`}
+            className={`px-3 py-1 text-xs font-semibold rounded-full border ${filter === key ? "bg-[#0066FF] text-white border-[#0066FF]" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}`}
           >
             {FILTER_LABELS[key]}
           </Link>
@@ -178,7 +178,7 @@ export function PaymentsDashboardClient(props: PaymentsDashboardClientProps) {
               <th className="p-3">Payment</th>
               <th className="p-3">Transaction</th>
               <th className="p-3">Customer email</th>
-              <th className="p-3">TLI assessor email</th>
+              <th className="p-3">CloudE5 assessor email</th>
             </tr>
           </thead>
           <tbody>

@@ -26,7 +26,7 @@ const DEMO_CUSTOMER: SessionUser = {
 const DEMO_CONSULTANT: SessionUser = {
   userId: "018f3a5b-7c8d-7e90-8000-000000000191",
   email: "consultant.demo@tli.local",
-  fullName: "TLI Consultant Demo",
+  fullName: "CloudE5 Consultant Demo",
   role: "TLI_LEAD_CONSULTANT",
   tenantId: "018f3a5b-7c8d-7e90-8000-000000000001",
   tenantName: "Truth Labs International",

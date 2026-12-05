@@ -1,6 +1,6 @@
-# TLI platform documentation
+# CloudE5 platform documentation
 
-## Running TLI
+## Running CloudE5
 
 | Document | Covers |
 |---|---|
@@ -46,5 +46,5 @@ The assessment content and rules the application implements.
 
 [`archive/`](archive/) keeps the phase-by-phase build reports (documents 04–08, 10, 21–53) and the
 original UI reference images. They describe the platform as it was built at the time, originally as the
-TLI DPDP Compliance Gap Analysis Tool on PostgreSQL with Neon and Vercel, including demo accounts that
+CloudE5 DPDP Compliance Gap Analysis Tool on PostgreSQL with Neon and Vercel, including demo accounts that
 no longer exist. They are kept for traceability and are not instructions for the current version.

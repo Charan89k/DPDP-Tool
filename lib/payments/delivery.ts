@@ -1,7 +1,7 @@
 /**
- * TLI — Email delivery of the paid final report.
+ * CloudE5 — Email delivery of the paid final report.
  *
- * Each paid order has exactly two delivery rows (customer and TLI assessor; unique per order), so
+ * Each paid order has exactly two delivery rows (customer and CloudE5 assessor; unique per order), so
  * repeated callbacks or webhooks can never queue a second email. A send is claimed with a
  * conditional update (QUEUED/FAILED → SENDING) before anything is sent, so concurrent dispatchers
  * cannot both send. Every attempt is written to audit_logs as delivery history. Email failures never
@@ -29,7 +29,7 @@ type Env = Record<string, string | undefined>;
 export type RecipientType = "CLIENT" | "ASSESSOR";
 export type DeliveryStatus = "QUEUED" | "SENDING" | "SENT" | "FAILED";
 
-/** Automatic attempts per recipient; further attempts are manual resends by TLI staff. */
+/** Automatic attempts per recipient; further attempts are manual resends by CloudE5 staff. */
 export const MAX_AUTOMATIC_ATTEMPTS = 3;
 const DEFAULT_BACKOFF_MS = [2_000, 10_000];
 /** A SENDING row older than this is assumed abandoned (process restarted mid-send). */
@@ -37,7 +37,7 @@ const STALE_SENDING_MS = 10 * 60 * 1000;
 const DOCX_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** The central TLI assessor mailbox that receives a copy of every delivered report. */
+/** The central CloudE5 assessor mailbox that receives a copy of every delivered report. */
 export function assessorEmailAddress(env: Env = process.env): string | null {
   const value = env.TLI_ASSESSOR_EMAIL?.trim() ?? "";
   return EMAIL_PATTERN.test(value) ? value : null;
@@ -135,7 +135,7 @@ async function loadDeliveryContext(paymentId: string): Promise<DeliveryContext> 
   if (crypto.createHash("sha256").update(content).digest("hex") !== meta.clientFileSha256) {
     throw new PermanentDeliveryError("The archived report failed its integrity check.");
   }
-  const filename = typeof meta.fileName === "string" ? meta.fileName : `TLI_DPDP_Report_${row.engagement_code}.docx`;
+  const filename = typeof meta.fileName === "string" ? meta.fileName : `CloudE5_DPDP_Report_${row.engagement_code}.docx`;
   return {
     payment: row,
     organisation: row.organisation,
@@ -264,7 +264,7 @@ export function dispatchReportDeliveriesInBackground(paymentId: string): Promise
 }
 
 /**
- * Manual resend by TLI staff. Sends the archived report again; the payment is never touched.
+ * Manual resend by CloudE5 staff. Sends the archived report again; the payment is never touched.
  * Re-sending an email that was already sent needs `confirmAlreadySent`, so a stale dashboard (an
  * automatic retry succeeded after the page loaded) cannot cause an accidental duplicate.
  */
@@ -275,7 +275,7 @@ export async function resendReportDelivery(
   options: { confirmAlreadySent?: boolean } = {}
 ): Promise<AttemptResult> {
   if (session.role !== "TLI_SUPER_ADMIN" && session.role !== "TLI_LEAD_CONSULTANT") {
-    throw new PaymentError("Only TLI lead consultants and administrators can resend reports.", 403);
+    throw new PaymentError("Only CloudE5 lead consultants and administrators can resend reports.", 403);
   }
   const visible = await executeWithRls(session, async (client) => {
     const res = await client.query<{ id: string; tenant_id: string; assessment_id: string; recipient_type: string; status: DeliveryStatus }>(

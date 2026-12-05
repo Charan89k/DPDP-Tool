@@ -1,5 +1,5 @@
 /**
- * TLI — Password Security Module
+ * CloudE5 — Password Security Module
  *
  * Implements secure password verification and hashing using bcryptjs.
  */

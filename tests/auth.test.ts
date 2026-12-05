@@ -101,7 +101,7 @@ describe("Phase 3C: Authentication & Session Tests", () => {
     const sampleUser: SessionUser = {
       userId: "018f3a5b-7c8d-7e90-8000-000000000101",
       email: "admin@truthlabs.in",
-      fullName: "TLI Super Administrator",
+      fullName: "CloudE5 Super Administrator",
       role: "TLI_SUPER_ADMIN",
       tenantId: "018f3a5b-7c8d-7e90-8000-000000000001",
       tenantName: "Truth Labs International",
@@ -281,7 +281,7 @@ describe("Phase 3C: RBAC Matrix & Role Permissions", () => {
     assert.equal(isClientRole("CLIENT_ADMIN"), true);
   });
 
-  it("should enforce TLI consultant review permissions", () => {
+  it("should enforce CloudE5 consultant review permissions", () => {
     assert.equal(canReviewAssessment("TLI_SUPER_ADMIN"), true);
     assert.equal(canReviewAssessment("TLI_LEAD_CONSULTANT"), true);
     assert.equal(canReviewAssessment("TLI_REVIEWER"), true);

@@ -33,7 +33,7 @@ As the customer administrator and as the viewer:
 
 - [ ] Clicking **Pay and get the report** opens Razorpay Checkout (no console CSP errors for
       `checkout.razorpay.com` / `api.razorpay.com`); the "Razorpay test mode" badge is shown
-- [ ] Checkout shows Truth Labs International, the correct amount and the assessment reference
+- [ ] Checkout shows CloudE5, the correct amount and the assessment reference
 - [ ] Works on a phone-sized screen and in a second browser (e.g. Firefox and Chrome)
 - [ ] A card payment that requires 3-D Secure opens and completes its bank page (popup or redirect)
 
@@ -72,7 +72,7 @@ As the customer administrator and as the viewer:
 
 - [ ] The customer administrator receives "Your DPDP compliance report …" with the `.docx` attached,
       payment reference, amount and a sign-in link to the report
-- [ ] `TLI_ASSESSOR_EMAIL` receives "[TLI] Paid report delivered …" with the identical attachment,
+- [ ] `TLI_ASSESSOR_EMAIL` receives "[CloudE5] Paid report delivered …" with the identical attachment,
       client contact, transaction id, amount, paid time and the customer's delivery status
 - [ ] **Payments** shows both deliveries `Sent` with timestamps (accepted by the mail server)
 - [ ] Check the SMTP provider (Brevo) log for actual delivery and bounces
@@ -91,7 +91,7 @@ As the customer administrator and as the viewer:
 - [ ] Refund the payment in full from the Razorpay Dashboard
 - [ ] Webhook `refund.processed` → `200`; **Payments** shows `REFUNDED`
       (or click **Reconcile with Razorpay** if the webhook is delayed)
-- [ ] The customer's report and findings are locked again; TLI staff still see them
+- [ ] The customer's report and findings are locked again; CloudE5 staff still see them
 - [ ] A partial refund leaves the order `PAID` (by design)
 
 ## 10. Sign-off

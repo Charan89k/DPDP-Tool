@@ -44,7 +44,7 @@ describe("Phase 3D: Test Fixture Accounts & Tenant Scoping Tests", () => {
     const consultantUser: SessionUser = {
       userId: "demo-consultant-id",
       email: "consultant.demo@tli.local",
-      fullName: "TLI Consultant Demo",
+      fullName: "CloudE5 Consultant Demo",
       role: "TLI_LEAD_CONSULTANT",
       tenantId: "tli-tenant-id",
       tenantName: "Truth Labs International",

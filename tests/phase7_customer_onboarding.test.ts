@@ -1,9 +1,9 @@
 /**
- * TLI DPDP Compliance Gap Analysis Tool — Phase 7 Test Suite
+ * CloudE5 DPDP Compliance Gap Analysis Tool — Phase 7 Test Suite
  * Secure Customer Onboarding, User Invitations & Assessment Assignment
  *
  * Verifies:
- * 1. Authorized TLI Super Admin creates a customer organization (HTTP 201).
+ * 1. Authorized CloudE5 Super Admin creates a customer organization (HTTP 201).
  * 2. Unauthorized Client Admin and Consultant blocked from creating customer (HTTP 403).
  * 3. Duplicate customer name / slug rejected with HTTP 409 Conflict.
  * 4. Direct provisioning of client user with valid client role (HTTP 201).
@@ -45,7 +45,7 @@ const BETA_TENANT_ID = "018f3a5b-7c8d-7e90-8000-000000000003";
 const SUPER_ADMIN_USER: SessionUser = {
   userId: "018f3a5b-7c8d-7e90-8000-000000000101",
   email: "admin.super@truthlabs.in",
-  fullName: "TLI Super Administrator",
+  fullName: "CloudE5 Super Administrator",
   role: "TLI_SUPER_ADMIN",
   tenantId: TLI_TENANT_ID,
   tenantName: "Truth Labs International",
@@ -57,7 +57,7 @@ const SUPER_ADMIN_USER: SessionUser = {
 const LEAD_CONSULTANT_USER: SessionUser = {
   userId: "018f3a5b-7c8d-7e90-8000-000000000102",
   email: "lead.consultant@truthlabs.in",
-  fullName: "TLI Lead Consultant",
+  fullName: "CloudE5 Lead Consultant",
   role: "TLI_LEAD_CONSULTANT",
   tenantId: TLI_TENANT_ID,
   tenantName: "Truth Labs International",
@@ -221,7 +221,7 @@ describe("Phase 7: Secure Customer Onboarding, User Invitations & Assessment Ass
     await assert.rejects(
       async () => {
         await provisionCustomerUser(SUPER_ADMIN_USER, createdCustomerId, {
-          fullName: "Rogue TLI Admin Attempt",
+          fullName: "Rogue CloudE5 Admin Attempt",
           email: `rogue.${SUITE_ID}@acmefincorp.test`,
           role: "TLI_SUPER_ADMIN" as UserRole, // Disallowed role for customer organization
         });

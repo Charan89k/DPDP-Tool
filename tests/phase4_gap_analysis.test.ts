@@ -1,5 +1,5 @@
 /**
- * TLI DPDP Compliance Gap Analysis Tool — Phase 4 Gap Analysis & Risk Engine Test Suite
+ * CloudE5 DPDP Compliance Gap Analysis Tool — Phase 4 Gap Analysis & Risk Engine Test Suite
  *
  * Verifies:
  * 1. Every response option and its effect on gap analysis.
@@ -25,7 +25,7 @@ import type { SessionUser } from "../lib/auth/types.ts";
 import type { QuestionResponseInput } from "../lib/scoring/types.ts";
 
 const DEMO_TENANT_ID = "018f3a5b-7c8d-7e90-8000-000000000002"; // Alpha Healthcare
-const DEMO_CONSULTANT_USER_ID = "018f3a5b-7c8d-7e90-8000-000000000191"; // TLI Lead Consultant Demo
+const DEMO_CONSULTANT_USER_ID = "018f3a5b-7c8d-7e90-8000-000000000191"; // CloudE5 Lead Consultant Demo
 const DEMO_CUSTOMER_USER_ID = "018f3a5b-7c8d-7e90-8000-000000000192"; // Alpha Customer Demo
 const ASSESSMENT_ALPHA_ID = "018f3a5b-7c8d-7e90-8000-000000000201";
 const ASSESSMENT_BETA_ID = "018f3a5b-7c8d-7e90-8000-000000000202";
@@ -34,7 +34,7 @@ const consultantSession: SessionUser = {
   userId: DEMO_CONSULTANT_USER_ID,
   tenantId: "018f3a5b-7c8d-7e90-8000-000000000001",
   email: "consultant.demo@tli.local",
-  fullName: "TLI Lead Consultant Demo",
+  fullName: "CloudE5 Lead Consultant Demo",
   role: "TLI_LEAD_CONSULTANT",
   tenantName: "Truth Labs International Advisory",
   tenantSlug: "tli-advisory",

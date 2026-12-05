@@ -32,7 +32,7 @@ export default async function RemediationRequestsPage({ searchParams }: Props) {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">{staff ? "Remediation management" : "Remediation requests"}</h1>
-          <p className="text-sm text-slate-600 mt-1">{staff ? "Customer requests, proposals, engagements and the verification queue." : "Ask TLI for help fixing gaps from your paid report, review proposals and track corrective actions."}</p>
+          <p className="text-sm text-slate-600 mt-1">{staff ? "Customer requests, proposals, engagements and the verification queue." : "Ask CloudE5 for help fixing gaps from your paid report, review proposals and track corrective actions."}</p>
         </div>
         <form className="flex flex-wrap gap-2 text-sm" method="get">
           {staff && <select name="org" defaultValue={q.org ?? ""} aria-label="Organisation" className="border border-slate-300 rounded-md px-2 py-1"><option value="">All organisations</option>{orgs.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select>}
@@ -48,7 +48,7 @@ export default async function RemediationRequestsPage({ searchParams }: Props) {
       )}
       <section className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
         <table className="w-full text-sm">
-          <thead><tr className="text-left text-xs uppercase text-slate-500 border-b border-slate-200"><th className="p-3">Organisation / assessment</th><th className="p-3">Status</th><th className="p-3">Gaps closed</th><th className="p-3">TLI assessor</th><th className="p-3">Updated</th></tr></thead>
+          <thead><tr className="text-left text-xs uppercase text-slate-500 border-b border-slate-200"><th className="p-3">Organisation / assessment</th><th className="p-3">Status</th><th className="p-3">Gaps closed</th><th className="p-3">CloudE5 assessor</th><th className="p-3">Updated</th></tr></thead>
           <tbody>
             {requests.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-slate-500">No remediation requests{status ? " with this status" : ""}.{!staff && " Open a paid report and choose “Get help fixing compliance gaps”."}</td></tr>}
             {requests.map((r) => (

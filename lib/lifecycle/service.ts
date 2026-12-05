@@ -1,5 +1,5 @@
 /**
- * TLI — Assessment Lifecycle Service
+ * CloudE5 — Assessment Lifecycle Service
  *
  * Implements server-side lifecycle transitions, precondition guards,
  * role authorization, audit logging, and immutable snapshot enforcement

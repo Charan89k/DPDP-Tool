@@ -27,7 +27,7 @@ export function NewRequestClient({ assessmentId, engagementCode, gaps, wantsCons
     <div className="max-w-5xl mx-auto space-y-5 pb-12">
       <header>
         <h1 className="text-2xl font-bold text-slate-900">Get help fixing compliance gaps</h1>
-        <p className="text-sm text-slate-600 mt-1">Assessment {engagementCode}. Choose the gaps you want TLI&apos;s help with. TLI reviews your request and sends a proposal; nothing is charged by submitting it.</p>
+        <p className="text-sm text-slate-600 mt-1">Assessment {engagementCode}. Choose the gaps you want CloudE5&apos;s help with. CloudE5 reviews your request and sends a proposal; nothing is charged by submitting it.</p>
       </header>
       {error && <p role="alert" className="p-3 rounded-md border border-rose-200 bg-rose-50 text-sm text-rose-900">{error}</p>}
       <fieldset className="bg-white border border-slate-200 rounded-xl p-5">
@@ -52,7 +52,7 @@ export function NewRequestClient({ assessmentId, engagementCode, gaps, wantsCons
       </label>
       <p className="text-xs text-slate-500">You can add supporting documents after submitting, on the request page.</p>
       <div className="flex gap-2">
-        <button type="button" disabled={busy || selected.length === 0} onClick={() => submit(false)} className="px-4 py-2 text-sm font-semibold bg-[#0B3B6F] text-white rounded-md disabled:opacity-50">Submit request</button>
+        <button type="button" disabled={busy || selected.length === 0} onClick={() => submit(false)} className="px-4 py-2 text-sm font-semibold bg-[#0066FF] text-white rounded-md disabled:opacity-50">Submit request</button>
         <button type="button" disabled={busy || selected.length === 0} onClick={() => submit(true)} className="px-4 py-2 text-sm border border-slate-300 rounded-md disabled:opacity-50">Save as draft</button>
       </div>
     </div>

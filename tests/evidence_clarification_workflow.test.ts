@@ -1,5 +1,5 @@
 /**
- * TLI DPDP Compliance Gap Analysis Tool — Phase 3D.3 Test Suite
+ * CloudE5 DPDP Compliance Gap Analysis Tool — Phase 3D.3 Test Suite
  *
  * Evidence & Clarification Workflows Verification:
  * 1. Cross-tenant evidence upload authorization & RLS gating.
@@ -49,7 +49,7 @@ const BETA_CUSTOMER: SessionUser = {
 const DEMO_CONSULTANT: SessionUser = {
   userId: "018f3a5b-7c8d-7e90-8000-000000000191",
   email: "consultant.demo@tli.local",
-  fullName: "TLI Consultant Demo",
+  fullName: "CloudE5 Consultant Demo",
   role: "TLI_LEAD_CONSULTANT",
   tenantId: "018f3a5b-7c8d-7e90-8000-000000000001",
   tenantName: "Truth Labs International",
@@ -313,7 +313,7 @@ describe("Phase 3D.3: Evidence Vault & Clarification Workflows", () => {
       },
       (err: Error) =>
         err instanceof ValidationError &&
-        err.message.includes("Only authorized TLI assessors can record evidence review decisions")
+        err.message.includes("Only authorized CloudE5 assessors can record evidence review decisions")
     );
   });
 

@@ -33,7 +33,7 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
     }
 
     const url = new URL(req.url);
-    // Customers only ever receive the issued report; drafts are for TLI staff.
+    // Customers only ever receive the issued report; drafts are for CloudE5 staff.
     const isDraft = isTliRole(session.role) ? url.searchParams.get("draft") !== "false" : false;
 
     // Once issued, the official report is the archived file, never a fresh rendering of live data.

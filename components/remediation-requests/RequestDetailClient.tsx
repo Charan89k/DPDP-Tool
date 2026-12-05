@@ -12,7 +12,7 @@ import { postJson, fmtDateTime } from "@/components/consultations/shared";
 
 type Variant = NonNullable<BadgeProps["variant"]>;
 const REQUEST_STATUS: Record<string, [string, Variant]> = {
-  DRAFT: ["Draft", "slate"], SUBMITTED: ["Submitted", "blue"], UNDER_REVIEW: ["Under TLI review", "blue"],
+  DRAFT: ["Draft", "slate"], SUBMITTED: ["Submitted", "blue"], UNDER_REVIEW: ["Under CloudE5 review", "blue"],
   CLARIFICATION_REQUIRED: ["Clarification required", "amber"], PROPOSAL_PREPARED: ["Proposal being prepared", "blue"],
   PROPOSAL_SENT: ["Proposal sent", "indigo"], ACCEPTED: ["Accepted", "emerald"], IN_PROGRESS: ["In progress", "indigo"],
   COMPLETED: ["Completed", "emerald"], DECLINED: ["Declined", "rose"], CANCELLED: ["Cancelled", "slate"],
@@ -20,7 +20,7 @@ const REQUEST_STATUS: Record<string, [string, Variant]> = {
 // The gap's stage comes from its corrective-action task.
 const GAP_STAGE: Record<string, [string, Variant]> = {
   NONE: ["Selected", "slate"], OPEN: ["Action planned", "blue"], IN_REMEDIATION: ["Being addressed", "amber"],
-  SUBMITTED_FOR_CLOSURE: ["Submitted for verification", "indigo"], VALIDATED_CLOSED: ["Verified and closed", "emerald"], REJECTED_REOPENED: ["Reopened by TLI", "rose"],
+  SUBMITTED_FOR_CLOSURE: ["Submitted for verification", "indigo"], VALIDATED_CLOSED: ["Verified and closed", "emerald"], REJECTED_REOPENED: ["Reopened by CloudE5", "rose"],
 };
 export function RequestStatusBadge({ status }: { status: string }) {
   const [label, v] = REQUEST_STATUS[status] ?? [status, "slate" as Variant];
@@ -31,7 +31,7 @@ interface Props {
   detail: RemediationRequestDetail;
   canWrite: boolean; // customer roles that may act
   isClientAdmin: boolean;
-  isAuthor: boolean; // TLI lead consultant / super admin
+  isAuthor: boolean; // CloudE5 lead consultant / super admin
 }
 
 const EMPTY_PROPOSAL = { scopeOfServices: "", correctiveActivities: "", deliverables: "", estimatedTimeline: "", targetCompletionDate: "", commercialTerms: "", feeAmountRupees: "", validUntil: "" };
@@ -84,7 +84,7 @@ export function RequestDetailClient({ detail: d, canWrite, isClientAdmin, isAuth
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Remediation request</h1>
-          <p className="text-sm text-slate-600 mt-1">{d.organisation} · assessment {d.engagementCode} · requested by {d.requestedBy}{d.assignedAssessor ? ` · TLI assessor ${d.assignedAssessor}` : ""}</p>
+          <p className="text-sm text-slate-600 mt-1">{d.organisation} · assessment {d.engagementCode} · requested by {d.requestedBy}{d.assignedAssessor ? ` · CloudE5 assessor ${d.assignedAssessor}` : ""}</p>
         </div>
         <RequestStatusBadge status={d.status} />
       </header>
@@ -95,17 +95,17 @@ export function RequestDetailClient({ detail: d, canWrite, isClientAdmin, isAuth
         <p className="text-sm text-slate-700 whitespace-pre-wrap">{d.helpDescription || "No description yet."}</p>
         {d.wantsConsultation && !staff && <Link className="text-sm text-blue-700 underline" href={`/dashboard/consultations?type=REMEDIATION_PLANNING&assessment=${d.assessmentId}&request=${d.id}`}>Book the remediation planning consultation</Link>}
         <div className="flex flex-wrap gap-2 pt-2">
-          {canWrite && d.status === "DRAFT" && <button disabled={busy} onClick={() => action("SUBMIT", "Request submitted to TLI.")} className="px-3 py-1.5 text-sm bg-[#0B3B6F] text-white rounded-md">Submit request</button>}
+          {canWrite && d.status === "DRAFT" && <button disabled={busy} onClick={() => action("SUBMIT", "Request submitted to CloudE5.")} className="px-3 py-1.5 text-sm bg-[#0066FF] text-white rounded-md">Submit request</button>}
           {canWrite && can(["DRAFT", "SUBMITTED", "UNDER_REVIEW", "CLARIFICATION_REQUIRED", "PROPOSAL_PREPARED", "PROPOSAL_SENT"]) && <button disabled={busy} onClick={() => window.confirm("Cancel this request?") && action("CANCEL", "Request cancelled.")} className="px-3 py-1.5 text-sm border border-slate-300 rounded-md">Cancel request</button>}
-          {staff && d.status === "SUBMITTED" && <button disabled={busy} onClick={() => action("START_REVIEW", "Review started.")} className="px-3 py-1.5 text-sm bg-[#0B3B6F] text-white rounded-md">Start review</button>}
-          {isAuthor && d.status === "ACCEPTED" && <button disabled={busy} onClick={() => action("START_ENGAGEMENT", "Engagement started; corrective actions created.")} className="px-3 py-1.5 text-sm bg-[#0B3B6F] text-white rounded-md">Start engagement</button>}
+          {staff && d.status === "SUBMITTED" && <button disabled={busy} onClick={() => action("START_REVIEW", "Review started.")} className="px-3 py-1.5 text-sm bg-[#0066FF] text-white rounded-md">Start review</button>}
+          {isAuthor && d.status === "ACCEPTED" && <button disabled={busy} onClick={() => action("START_ENGAGEMENT", "Engagement started; corrective actions created.")} className="px-3 py-1.5 text-sm bg-[#0066FF] text-white rounded-md">Start engagement</button>}
           {isAuthor && d.status === "IN_PROGRESS" && <button disabled={busy || d.closedGapCount < d.gapCount} title={d.closedGapCount < d.gapCount ? "Every gap must be verified and closed first" : undefined} onClick={() => action("COMPLETE", "Engagement completed.")} className="px-3 py-1.5 text-sm border border-emerald-400 text-emerald-800 rounded-md disabled:opacity-50">Complete engagement</button>}
         </div>
       </section>
 
       <section className="bg-white border border-slate-200 rounded-xl p-5" aria-labelledby="gaps-heading">
         <h2 id="gaps-heading" className="text-base font-semibold mb-1">Compliance gaps ({d.closedGapCount} of {d.gapCount} verified and closed)</h2>
-        <p className="text-xs text-slate-500 mb-3">A gap is closed only when a TLI assessor verifies the corrective evidence. Accepting a proposal does not close any gap.</p>
+        <p className="text-xs text-slate-500 mb-3">A gap is closed only when a CloudE5 assessor verifies the corrective evidence. Accepting a proposal does not close any gap.</p>
         <ul className="divide-y divide-slate-100">
           {d.gaps.map((g) => {
             const [label, v] = GAP_STAGE[g.taskStatus ?? "NONE"] ?? [g.taskStatus ?? "", "slate" as Variant];
@@ -114,12 +114,12 @@ export function RequestDetailClient({ detail: d, canWrite, isClientAdmin, isAuth
                 <div className="text-sm">
                   <span className="font-mono text-xs font-semibold mr-2">{g.questionCode}</span>{g.title}
                   <div className="text-xs text-slate-500 mt-0.5">{g.severity.replace(/_/g, " ").toLowerCase()}{g.targetDate ? ` · target ${g.targetDate}` : ""}{g.verifiedAt ? ` · verified ${fmtDateTime(g.verifiedAt)}` : ""}</div>
-                  {g.verificationNotes && <div className="text-xs text-slate-600 mt-0.5">TLI: {g.verificationNotes}</div>}
+                  {g.verificationNotes && <div className="text-xs text-slate-600 mt-0.5">CloudE5: {g.verificationNotes}</div>}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   <Badge variant={v} size="sm">{label}</Badge>
                   {g.taskId && canWrite && (g.taskStatus === "OPEN" || g.taskStatus === "REJECTED_REOPENED") && <button disabled={busy} onClick={() => taskUpdate(g.taskId!, { status: "IN_REMEDIATION" }, "Marked as being addressed.")} className="px-2 py-1 border border-slate-300 rounded">Mark being addressed</button>}
-                  {g.taskId && canWrite && (g.taskStatus === "IN_REMEDIATION" || g.taskStatus === "OPEN" || g.taskStatus === "REJECTED_REOPENED") && <button disabled={busy} onClick={() => { const notes = window.prompt("What was done? (shown to the TLI assessor)") ?? null; if (notes !== null) void taskUpdate(g.taskId!, { status: "SUBMITTED_FOR_CLOSURE", closureSubmissionNotes: notes }, "Submitted for TLI verification."); }} className="px-2 py-1 border border-indigo-300 text-indigo-800 rounded">Submit for verification</button>}
+                  {g.taskId && canWrite && (g.taskStatus === "IN_REMEDIATION" || g.taskStatus === "OPEN" || g.taskStatus === "REJECTED_REOPENED") && <button disabled={busy} onClick={() => { const notes = window.prompt("What was done? (shown to the CloudE5 assessor)") ?? null; if (notes !== null) void taskUpdate(g.taskId!, { status: "SUBMITTED_FOR_CLOSURE", closureSubmissionNotes: notes }, "Submitted for CloudE5 verification."); }} className="px-2 py-1 border border-indigo-300 text-indigo-800 rounded">Submit for verification</button>}
                   {g.taskId && staff && g.taskStatus === "SUBMITTED_FOR_CLOSURE" && <>
                     <button disabled={busy} onClick={() => { const notes = window.prompt("Verification notes") ?? null; if (notes !== null) void taskUpdate(g.taskId!, { action: "VALIDATE_CLOSE", validationNotes: notes }, "Gap verified and closed."); }} className="px-2 py-1 bg-emerald-700 text-white rounded inline-flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Verify and close</button>
                     <button disabled={busy} onClick={() => { const notes = window.prompt("Why is the evidence insufficient?") ?? null; if (notes) void taskUpdate(g.taskId!, { action: "REJECT_REOPEN", validationNotes: notes }, "Reopened."); }} className="px-2 py-1 border border-rose-300 text-rose-700 rounded">Reopen</button>
@@ -133,7 +133,7 @@ export function RequestDetailClient({ detail: d, canWrite, isClientAdmin, isAuth
 
       <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-3" aria-labelledby="proposals-heading">
         <h2 id="proposals-heading" className="text-base font-semibold">Proposals</h2>
-        {d.proposals.filter((p) => p.status !== "DRAFT" || staff).length === 0 && <p className="text-sm text-slate-500">{staff ? "No proposal yet." : "TLI has not sent a proposal yet."}</p>}
+        {d.proposals.filter((p) => p.status !== "DRAFT" || staff).length === 0 && <p className="text-sm text-slate-500">{staff ? "No proposal yet." : "CloudE5 has not sent a proposal yet."}</p>}
         {d.proposals.filter((p) => p.status !== "DRAFT").map((p) => (
           <article key={p.id} className={`border rounded-lg p-4 text-sm space-y-2 ${p.status === "SENT" ? "border-indigo-300" : "border-slate-200"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -148,9 +148,9 @@ export function RequestDetailClient({ detail: d, canWrite, isClientAdmin, isAuth
             {p.responseNote && <p className="text-xs text-slate-600">Response: {p.responseNote}</p>}
             {p.status === "SENT" && canWrite && (
               <div className="flex flex-wrap gap-2 pt-1">
-                {isClientAdmin && <button disabled={busy} onClick={() => window.confirm("Accept this proposal? No payment is taken in the platform.") && call(`/api/remediation-proposals/${p.id}`, { action: "ACCEPT", note: message }, "Proposal accepted. TLI will start the engagement.")} className="px-3 py-1.5 bg-emerald-700 text-white rounded-md">Accept</button>}
+                {isClientAdmin && <button disabled={busy} onClick={() => window.confirm("Accept this proposal? No payment is taken in the platform.") && call(`/api/remediation-proposals/${p.id}`, { action: "ACCEPT", note: message }, "Proposal accepted. CloudE5 will start the engagement.")} className="px-3 py-1.5 bg-emerald-700 text-white rounded-md">Accept</button>}
                 {isClientAdmin && <button disabled={busy} onClick={() => window.confirm("Decline this proposal?") && call(`/api/remediation-proposals/${p.id}`, { action: "DECLINE", note: message }, "Proposal declined.")} className="px-3 py-1.5 border border-rose-300 text-rose-700 rounded-md">Decline</button>}
-                <button disabled={busy || message.trim().length < 2} onClick={() => call(`/api/remediation-proposals/${p.id}`, { action: "CLARIFY", note: message }, "Question sent to TLI.").then((ok) => ok && setMessage(""))} className="px-3 py-1.5 border border-slate-300 rounded-md disabled:opacity-50">Ask a question (uses the message box below)</button>
+                <button disabled={busy || message.trim().length < 2} onClick={() => call(`/api/remediation-proposals/${p.id}`, { action: "CLARIFY", note: message }, "Question sent to CloudE5.").then((ok) => ok && setMessage(""))} className="px-3 py-1.5 border border-slate-300 rounded-md disabled:opacity-50">Ask a question (uses the message box below)</button>
               </div>
             )}
           </article>
@@ -169,7 +169,7 @@ export function RequestDetailClient({ detail: d, canWrite, isClientAdmin, isAuth
             </div>
             <div className="flex gap-2">
               <button type="submit" disabled={busy} className="px-3 py-1.5 border border-slate-300 rounded-md">{draft ? "Save draft" : "Create draft"}</button>
-              {draft && <button type="button" disabled={busy} onClick={() => window.confirm("Send this proposal to the customer? It cannot be edited afterwards.") && call(`/api/remediation-proposals/${draft.id}`, { action: "SEND" }, "Proposal sent to the customer.")} className="px-3 py-1.5 bg-[#0B3B6F] text-white rounded-md">Send to customer</button>}
+              {draft && <button type="button" disabled={busy} onClick={() => window.confirm("Send this proposal to the customer? It cannot be edited afterwards.") && call(`/api/remediation-proposals/${draft.id}`, { action: "SEND" }, "Proposal sent to the customer.")} className="px-3 py-1.5 bg-[#0066FF] text-white rounded-md">Send to customer</button>}
             </div>
           </form>
         )}
@@ -215,7 +215,7 @@ export function RequestDetailClient({ detail: d, canWrite, isClientAdmin, isAuth
           <div className="space-y-2">
             <textarea aria-label="Message" value={message} onChange={(e) => setMessage(e.target.value)} rows={3} maxLength={5000} className={input} placeholder="Write a message" />
             <div className="flex flex-wrap gap-2 text-sm">
-              {canWrite && d.status === "CLARIFICATION_REQUIRED" ? <button disabled={busy} onClick={() => action("RESPOND", "Reply sent to TLI.", true)} className="px-3 py-1.5 bg-[#0B3B6F] text-white rounded-md">Send reply</button> : <button disabled={busy} onClick={() => action("MESSAGE", "Message sent.", true)} className="px-3 py-1.5 border border-slate-300 rounded-md">Send message</button>}
+              {canWrite && d.status === "CLARIFICATION_REQUIRED" ? <button disabled={busy} onClick={() => action("RESPOND", "Reply sent to CloudE5.", true)} className="px-3 py-1.5 bg-[#0066FF] text-white rounded-md">Send reply</button> : <button disabled={busy} onClick={() => action("MESSAGE", "Message sent.", true)} className="px-3 py-1.5 border border-slate-300 rounded-md">Send message</button>}
               {staff && can(["UNDER_REVIEW", "PROPOSAL_PREPARED"]) && <button disabled={busy} onClick={() => action("REQUEST_CLARIFICATION", "Question sent to the customer.", true)} className="px-3 py-1.5 border border-amber-400 text-amber-800 rounded-md">Ask the customer for clarification</button>}
               {isAuthor && can(["SUBMITTED", "UNDER_REVIEW", "CLARIFICATION_REQUIRED", "PROPOSAL_PREPARED"]) && <button disabled={busy} onClick={() => window.confirm("Decline this request?") && action("DECLINE_REQUEST", "Request declined.", true)} className="px-3 py-1.5 border border-rose-300 text-rose-700 rounded-md">Decline request (uses message)</button>}
             </div>

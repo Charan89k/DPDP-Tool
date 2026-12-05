@@ -7,7 +7,7 @@ import { paymentErrorResponse } from "@/lib/http/payment_routes";
 
 export const dynamic = "force-dynamic";
 
-/** Reconciles every order the TLI user can see against Razorpay (missed webhooks, refunds). */
+/** Reconciles every order the CloudE5 user can see against Razorpay (missed webhooks, refunds). */
 export async function POST() {
   try {
     const session = await getCurrentSession();

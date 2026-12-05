@@ -82,7 +82,7 @@ export function AvailabilityClient({ availability, types, reminderOffsets }: Pro
             <label>Default meeting link<input type="url" placeholder="https://…" value={form.meetingUrl ?? ""} onChange={(e) => setForm({ ...form, meetingUrl: e.target.value || null })} className={`${input} block w-full mt-1`} /></label>
             <label className="sm:col-span-3">Or meeting location<input value={form.location ?? ""} onChange={(e) => setForm({ ...form, location: e.target.value || null })} className={`${input} block w-full mt-1`} /></label>
           </div>
-          <button type="submit" disabled={busy} className="px-4 py-2 text-sm font-semibold bg-[#0B3B6F] text-white rounded-md disabled:opacity-50">Save availability</button>
+          <button type="submit" disabled={busy} className="px-4 py-2 text-sm font-semibold bg-[#0066FF] text-white rounded-md disabled:opacity-50">Save availability</button>
         </form>
       )}
 
@@ -132,7 +132,7 @@ function TypeRow({ type, busy, onSave }: { type: AppointmentType; busy: boolean;
       <label className="md:col-span-3">Name<input required minLength={3} value={t.name} onChange={(e) => setT({ ...t, name: e.target.value })} className={`${input} block w-full`} placeholder="New consultation type" /></label>
       <label className="md:col-span-4">Description<input value={t.description} onChange={(e) => setT({ ...t, description: e.target.value })} className={`${input} block w-full`} /></label>
       <label className="md:col-span-1">Minutes<input type="number" min={15} max={240} value={t.durationMinutes} onChange={(e) => setT({ ...t, durationMinutes: Number(e.target.value) })} className={`${input} block w-full`} /></label>
-      <label className="md:col-span-2 flex items-center gap-1"><input type="checkbox" checked={t.requiresApproval} onChange={(e) => setT({ ...t, requiresApproval: e.target.checked })} /> TLI confirms</label>
+      <label className="md:col-span-2 flex items-center gap-1"><input type="checkbox" checked={t.requiresApproval} onChange={(e) => setT({ ...t, requiresApproval: e.target.checked })} /> CloudE5 confirms</label>
       <label className="md:col-span-1 flex items-center gap-1"><input type="checkbox" checked={t.isActive} onChange={(e) => setT({ ...t, isActive: e.target.checked })} /> Active</label>
       <button type="submit" disabled={busy} className="md:col-span-1 px-2 py-1 border border-slate-300 rounded-md">{type.id ? "Save" : "Add"}</button>
     </form>

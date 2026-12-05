@@ -13,7 +13,7 @@ interface RouteParams {
 
 const schema = z.object({ action: z.enum(["SEND", "ACCEPT", "DECLINE", "CLARIFY"]), note: z.string().max(2000).default("") });
 
-/** TLI sends; the customer accepts, declines or asks a question. No payment is taken. */
+/** CloudE5 sends; the customer accepts, declines or asks a question. No payment is taken. */
 export async function POST(req: NextRequest, { params }: RouteParams) {
   try {
     const session = await getCurrentSession();

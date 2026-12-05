@@ -1,5 +1,5 @@
 /**
- * TLI — Report price configuration, managed by the platform super administrator.
+ * CloudE5 — Report price configuration, managed by the platform super administrator.
  */
 
 import { pool } from "../db/pool.ts";

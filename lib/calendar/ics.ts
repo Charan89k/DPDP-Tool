@@ -1,5 +1,5 @@
 /**
- * TLI — iCalendar (RFC 5545) invitations and add-to-calendar links.
+ * CloudE5 — iCalendar (RFC 5545) invitations and add-to-calendar links.
  *
  * Each appointment has one stable UID; every change increases SEQUENCE, so calendar clients
  * (Google Calendar, Outlook, Apple Calendar) update or cancel the same event instead of adding a
@@ -67,7 +67,7 @@ export function buildIcs(ev: CalendarEventInput): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Truth Labs International//DPDP Compliance Platform//EN",
+    "PRODID:-//CloudE5//DPDP Compliance Platform//EN",
     "CALSCALE:GREGORIAN",
     `METHOD:${ev.method}`,
     "BEGIN:VEVENT",

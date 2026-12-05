@@ -1,10 +1,10 @@
 /**
- * TLI — Compliance-gap remediation requests, proposals and engagements.
+ * CloudE5 — Compliance-gap remediation requests, proposals and engagements.
  *
- * A customer selects gaps from their paid report and asks for help; TLI reviews, asks questions,
+ * A customer selects gaps from their paid report and asks for help; CloudE5 reviews, asks questions,
  * prepares versioned proposals (frozen once sent), and on acceptance starts an engagement that
  * creates one corrective-action task per gap in the existing remediation (CAPA) module. Accepting a
- * proposal never closes a gap: a gap is closed only when a TLI assessor validates its task through
+ * proposal never closes a gap: a gap is closed only when a CloudE5 assessor validates its task through
  * validateRemediationClosure. No payment is ever taken here.
  */
 
@@ -67,7 +67,7 @@ function assertClientWriter(session: SessionUser): void {
   if (!CLIENT_WRITERS.includes(session.role)) fail("Your role cannot change remediation requests; ask your organisation administrator.", 403);
 }
 
-/** TLI recipients: the assigned assessor, else the assessment's lead consultant, else the central mailbox. */
+/** CloudE5 recipients: the assigned assessor, else the assessment's lead consultant, else the central mailbox. */
 async function tliRecipient(client: Pick<PoolClient, "query">, row: RequestRow): Promise<string> {
   const res = await client.query<{ email: string }>(
     `SELECT u.email FROM users u WHERE u.id = COALESCE($1, (SELECT lead_consultant_id FROM assessments WHERE id = $2));`,
@@ -211,7 +211,7 @@ export async function performRequestAction(session: SessionUser, id: string, act
       await audit(c);
     });
   }
-  if (!staff) fail("Only TLI can perform this action.", 403);
+  if (!staff) fail("Only CloudE5 can perform this action.", 403);
   if (action === "START_REVIEW") {
     return inSystemTransaction(async (c) => {
       await setStatus(c, row, ["SUBMITTED"], "UNDER_REVIEW", ", assigned_assessor_id = COALESCE(assigned_assessor_id, $4)", [session.userId]);
@@ -241,7 +241,7 @@ export async function performRequestAction(session: SessionUser, id: string, act
     if (!PROPOSAL_AUTHORS.includes(session.role)) fail("Only a lead consultant can complete an engagement.", 403);
     return inSystemTransaction(async (c) => {
       const open = await c.query("SELECT COUNT(*) AS n FROM remediation_tasks WHERE remediation_request_id = $1 AND status <> 'VALIDATED_CLOSED';", [id]);
-      if (Number(open.rows[0].n) > 0) fail("Every gap must be verified and closed by a TLI assessor before the engagement is complete.", 409);
+      if (Number(open.rows[0].n) > 0) fail("Every gap must be verified and closed by a CloudE5 assessor before the engagement is complete.", 409);
       await setStatus(c, row, ["IN_PROGRESS"], "COMPLETED", ", completed_at = CURRENT_TIMESTAMP");
       await notify(c, row, "REQUEST_COMPLETED", "CLIENT", "1");
       await audit(c);
@@ -348,7 +348,7 @@ export async function respondToProposal(session: SessionUser, proposalId: string
   const { proposal, request } = await visibleProposal(session, proposalId);
   if (proposal.status !== "SENT") fail("This proposal is no longer open for a response.", 409);
   const validUntil = proposal.valid_until instanceof Date ? proposal.valid_until : new Date(proposal.valid_until);
-  if (decision === "ACCEPT" && validUntil.getTime() + 86_400_000 < Date.now()) fail("This proposal has expired; ask TLI for a revised proposal.", 409);
+  if (decision === "ACCEPT" && validUntil.getTime() + 86_400_000 < Date.now()) fail("This proposal has expired; ask CloudE5 for a revised proposal.", 409);
   if (decision === "CLARIFY" && note.trim().length < 2) fail("Please add your question.", 400);
   const next = { ACCEPT: ["ACCEPTED", "ACCEPTED", "PROPOSAL_ACCEPTED"], DECLINE: ["DECLINED", "DECLINED", "PROPOSAL_DECLINED"], CLARIFY: ["CLARIFICATION_REQUESTED", "UNDER_REVIEW", "PROPOSAL_QUESTION"] }[decision];
   await inSystemTransaction(async (c) => {
@@ -378,7 +378,7 @@ async function startEngagement(session: SessionUser, row: RequestRow): Promise<v
       : String(proposal.target_completion_date);
     for (const g of gaps) {
       const taskId = crypto.randomUUID();
-      // Tasks start OPEN: the gap is addressed only when work is done and closed only on TLI validation.
+      // Tasks start OPEN: the gap is addressed only when work is done and closed only on CloudE5 validation.
       await c.query(
         `INSERT INTO remediation_tasks (id, tenant_id, assessment_id, question_code, title, description, priority, target_date, status, remediation_request_id)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'OPEN', $9);`,

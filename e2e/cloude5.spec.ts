@@ -111,7 +111,7 @@ test("register, verify, onboard and start an assessment", async ({ page }) => {
 
   await signIn(page, account.email, account.password);
   await expect(page).toHaveURL(/\/dashboard\/onboarding/);
-  await expect(page.getByRole("heading", { name: "Set up your TLI workspace" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Set up your CloudE5 workspace" })).toBeVisible();
 
   // Customer accounts must use a work email address.
   const personal = await page.request.post("/api/auth/register", {
