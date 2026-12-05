@@ -1,11 +1,11 @@
 # 31. Phase 3D — Assessment Questionnaire, Gap Scoring Engine, and Consultant Review Interfaces Implementation Plan
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Milestone Ref:** Phase 3D.0 Architecture Specification & Phased Implementation Roadmap  
 **Author:** Principal Software Architect, Application Security Architect & Lead Backend Engineer  
 **Date:** October 2026 (Refined Milestone 3D.0.2)  
 **Status:** **DESIGN & PLANNING SPECIFICATION (PRE-IMPLEMENTATION GATE)**  
-**Target Reviewer:** Truth Labs International (TLI) Architecture Board & Stakeholder Committee  
+**Target Reviewer:** CloudE5 Architecture Board & Stakeholder Committee  
 
 ---
 
@@ -21,7 +21,7 @@
 ## 1. Executive Summary, Repository Reconciliation & Baseline State
 
 ### 1.1 Objective & Context
-The TLI DPDP Compliance Gap Analysis Tool is designed to execute deterministic, forensically auditable, multi-tenant compliance evaluations against India's **Digital Personal Data Protection Act, 2023 (DPDPA 2023)** and forthcoming **DPDP Rules, 2025**.
+The CloudE5 DPDP Compliance Gap Analysis Tool is designed to execute deterministic, forensically auditable, multi-tenant compliance evaluations against India's **Digital Personal Data Protection Act, 2023 (DPDPA 2023)** and forthcoming **DPDP Rules, 2025**.
 
 Phases 1 through 3C established:
 1. **Phase 1**: Product requirements ([`docs/01`](../reference/01_product_requirements_specification.md)), 7-role RBAC ([`docs/02`](../reference/02_roles_and_permissions_matrix.md)), 14-state lifecycle ([`docs/03`](../reference/03_assessment_workflow_and_state_machine.md)), 23-table relational schema ([`docs/04`](04_database_schema_and_erd.md)), and master decision register ([`docs/09`](../reference/09_unresolved_decisions_and_tl_assumptions.md)).
@@ -45,7 +45,7 @@ A comprehensive audit of the active repository (`/home/charan/Documents/DPDP Too
 | **Canonical Control Library** | [`data/dpdp_controls.json`](file:///home/charan/Documents/DPDP%20Tool/data/dpdp_controls.json) (30 controls) | **VERIFIED** | 30 canonical controls seeded in `controls` table under framework version `DPDPA-2023-V1.0` (`ab68a890-9932-5775-bd04-d18bffdb0415`). |
 | **Control Domains** | `control_domains` table & `data/dpdp_controls.json` | **VERIFIED** | Exactly **13 normalized control domains** seeded in PostgreSQL and reflected in canonical JSON `topic` fields with individual domain weights $W_D$ ($1.00$ to $1.50$). |
 | **Evidence Catalogue** | [`data/evidence_catalogue.json`](file:///home/charan/Documents/DPDP%20Tool/data/evidence_catalogue.json) (27 types) | **VERIFIED** | 27 evidence types seeded in `evidence_types` table with confidentiality levels and validation rules. |
-| **Canonical Scoring Model** | `scoring_models` table | **VERIFIED** | Model `SCORING-V1-STANDARD-WEIGHTED` (`c9ddba7f-8954-5d37-a92f-cf5a1f27e68b`) is seeded with statutory penalty tiers (`TIER_1` = ₹250 Cr through `TIER_5` = ₹10k). Marked `PROVISIONAL` awaiting formal TLI methodology sign-off. |
+| **Canonical Scoring Model** | `scoring_models` table | **VERIFIED** | Model `SCORING-V1-STANDARD-WEIGHTED` (`c9ddba7f-8954-5d37-a92f-cf5a1f27e68b`) is seeded with statutory penalty tiers (`TIER_1` = ₹250 Cr through `TIER_5` = ₹10k). Marked `PROVISIONAL` awaiting formal CloudE5 methodology sign-off. |
 | **Evidence Vault Storage** | [`lib/storage/`](file:///home/charan/Documents/DPDP%20Tool/lib/storage/) | **VERIFIED** | S3 adapter, presigned upload/download URL generators, mime validation, and quarantine handlers tested and operational. |
 | **Database Pool & RLS Helper** | [`lib/db/pool.ts`](file:///home/charan/Documents/DPDP%20Tool/lib/db/pool.ts) & [`lib/db/rls.ts`](file:///home/charan/Documents/DPDP%20Tool/lib/db/rls.ts) | **VERIFIED** | `executeWithRls(sessionUser, callback)` enforces transaction-local `SET LOCAL ROLE dpdp_app_user` with automatic rollback, strict cleanup ordering, and tainted connection socket destruction. |
 | **RBAC Authorization Helpers** | [`lib/auth/rbac.ts`](file:///home/charan/Documents/DPDP%20Tool/lib/auth/rbac.ts) | **VERIFIED** | Implements role checks: `canReviewAssessment`, `canFinalizeAssessment` (DEC-01), `canEditQuestionnaire`, and role-based UI badges. |
@@ -55,7 +55,7 @@ A comprehensive audit of the active repository (`/home/charan/Documents/DPDP Too
 
 ### 1.3 Authoritative Decision Register Reconciliation
 
-A Git history audit of [`docs/reference/09_unresolved_decisions_and_tl_assumptions.md`](file:///home/charan/Documents/DPDP%20Tool/docs/09_unresolved_decisions_and_tl_assumptions.md) confirms that **all 10 canonical decisions (DEC-01 to DEC-10) remain unresolved stakeholder decisions** requiring formal sign-off from Truth Labs International leadership before or during development. No commits exist recording executive sign-off.
+A Git history audit of [`docs/reference/09_unresolved_decisions_and_tl_assumptions.md`](file:///home/charan/Documents/DPDP%20Tool/docs/09_unresolved_decisions_and_tl_assumptions.md) confirms that **all 10 canonical decisions (DEC-01 to DEC-10) remain unresolved stakeholder decisions** requiring formal sign-off from CloudE5 leadership before or during development. No commits exist recording executive sign-off.
 
 To maintain strict governance fidelity, decisions are categorized into:
 
@@ -72,24 +72,24 @@ flowchart TD
 
 #### 1. Unresolved Stakeholder Decisions (Engineering Default Adopted)
 Engineering has adopted the documented "Recommended Default" from `docs/09` as the baseline architecture for MVP development, but formal stakeholder sign-off is pending:
-- **DEC-01 (Consultant-Led Engagement Model)**: Recommended Default adopted. Assessments can only be scoped, peer-reviewed, and finalized by assigned TLI consultants. Client roles are strictly barred from approving or issuing final reports. Implementation blocker: No.
-- **DEC-02 (Report Branding)**: Recommended Default adopted. TLI Forensic Audit Branding only; issued reports feature TLI credentials. Blocks Phase 5 report templates.
+- **DEC-01 (Consultant-Led Engagement Model)**: Recommended Default adopted. Assessments can only be scoped, peer-reviewed, and finalized by assigned CloudE5 consultants. Client roles are strictly barred from approving or issuing final reports. Implementation blocker: No.
+- **DEC-02 (Report Branding)**: Recommended Default adopted. CloudE5 Forensic Audit Branding only; issued reports feature CloudE5 credentials. Blocks Phase 5 report templates.
 - **DEC-03 (Hosting Provider & Data Location)**: Recommended Default adopted. AWS Mumbai (`ap-south-1`) data residency compliance under DPDPA Section 16. Blocks Phase 6 production cloud deployment.
 - **DEC-04 (Authentication Model)**: Recommended Default adopted. Phased authentication: email/password (Argon2id/bcrypt) with session cookies for MVP; SAML 2.0 / OIDC in later phase. Does not block Phase 2/3 core development.
 - **DEC-07 (Data Retention)**: Recommended Default adopted. 5-year retention with WORM Object Lock; immutable report snapshots. Blocks Phase 5 snapshot locking.
 
 #### 2. Unresolved Stakeholder Decisions (Documented Blockers)
-- **DEC-05 (Evidence Handling & PII Masking Policy)**: Marked `Implementation Blocker = Yes`. Risk-based evidence classification prohibiting unmasked live Aadhaar/PAN. Pre-upload certification checkbox exists in schema, but policy requires formal TLI leadership sign-off.
+- **DEC-05 (Evidence Handling & PII Masking Policy)**: Marked `Implementation Blocker = Yes`. Risk-based evidence classification prohibiting unmasked live Aadhaar/PAN. Pre-upload certification checkbox exists in schema, but policy requires formal CloudE5 leadership sign-off.
 - **DEC-06 (Evidence Antivirus & Malware Scanning Solution)**: AWS GuardDuty S3 Malware Protection for production; ClamAV for local/staging. Blocks Phase 3 evidence pipeline.
-- **DEC-08 (Legal Review Ownership & Rules Integration)**: Marked `Implementation Blocker = Yes`. Mandates formal TLI Legal Counsel ownership of the seeded control library.
+- **DEC-08 (Legal Review Ownership & Rules Integration)**: Marked `Implementation Blocker = Yes`. Mandates formal CloudE5 Legal Counsel ownership of the seeded control library.
 - **DEC-09 (Approved MVP Scope & Acceptance Criteria)**: Marked `Implementation Blocker = Yes`. Six-phase canonical roadmap commitment.
 - **DEC-10 (Statutory Legal Disclaimer Language)**: Standard advisory disclaimer clarifying that assessments are professional advisory evaluations, not legal immunity certificates. Blocks Phase 5 report generation.
 
 #### 3. Proposed Policies (Marked: PROPOSED — NOT APPROVED)
 - **Formal Scoring Model Approval**: The mathematical model `SCORING-V1-STANDARD-WEIGHTED` is currently marked `PROVISIONAL` in [`docs/18`](../reference/18_provisional_scoring_and_risk_methodology.md). Status: **PROPOSED — NOT APPROVED**. Must receive formal methodology sign-off under DEC-08/DEC-09 before Phase 3D.4 scoring calculations can be declared definitive.
-- **Rapid Diagnostic Coverage Threshold**: Proposed policy that an assessment must achieve at least 50% coverage ($Cov \ge 50\%$) before a TLI Lead Consultant may approve an interim report (`is_partial_assessment = TRUE`). Status: **PROPOSED — NOT APPROVED**.
+- **Rapid Diagnostic Coverage Threshold**: Proposed policy that an assessment must achieve at least 50% coverage ($Cov \ge 50\%$) before a CloudE5 Lead Consultant may approve an interim report (`is_partial_assessment = TRUE`). Status: **PROPOSED — NOT APPROVED**.
 - **Mandatory Evidence Requirement**: Proposed policy that Tier 1 controls (`SEC-01`, `SEC-02`) require attached documentary proof to achieve maturity $\ge 3$. Status: **PROPOSED — NOT APPROVED**. (Engineering default: Soft UI warning in MVP; consultant discretion governs).
-- **Executive Report Disclaimer Text**: The exact disclaimer wording drafted in Section 4 of [`docs/09`](../reference/09_unresolved_decisions_and_tl_assumptions.md). Status: **PROPOSED — NOT APPROVED** (awaiting TLI Legal sign-off under DEC-10).
+- **Executive Report Disclaimer Text**: The exact disclaimer wording drafted in Section 4 of [`docs/09`](../reference/09_unresolved_decisions_and_tl_assumptions.md). Status: **PROPOSED — NOT APPROVED** (awaiting CloudE5 Legal sign-off under DEC-10).
 
 #### 4. Engineering Recommendations (No Legal Approval Required)
 - Implementation of optimistic concurrency control using `updated_at` / version tokens (HTTP 409 on conflict).
@@ -97,7 +97,7 @@ Engineering has adopted the documented "Recommended Default" from `docs/09` as t
 - Cryptographic SHA-256 calculation snapshot hashing to ensure forensic immutability of calculated scores.
 - Cascading transaction rollback and socket purging on tainted database pool connections.
 
-#### 5. Legal Interpretations Requiring TLI Counsel (`LEG-INT-01` to `LEG-INT-10`)
+#### 5. Legal Interpretations Requiring CloudE5 Counsel (`LEG-INT-01` to `LEG-INT-10`)
 - 10 itemized legal interpretation records in [`docs/19`](../reference/19_legal_review_and_interpretation_register.md) remain in status `LEGAL_VERIFICATION_REQUIRED`.
 - The questionnaire and scoring engines treat these areas with statutory fidelity without guessing unsettled subordinate rules.
 
@@ -141,8 +141,8 @@ stateDiagram-v2
     IN_PROGRESS --> ANSWERED : Narrative + Self-Score (0-5) Submitted
     
     UNANSWERED --> EXCLUSION_PROPOSED : Scoping: Propose Out-of-Scope
-    EXCLUSION_PROPOSED --> EXCLUSION_APPROVED : TLI Lead Approves Statutory Justification
-    EXCLUSION_PROPOSED --> UNANSWERED : TLI Lead Rejects Justification
+    EXCLUSION_PROPOSED --> EXCLUSION_APPROVED : CloudE5 Lead Approves Statutory Justification
+    EXCLUSION_PROPOSED --> UNANSWERED : CloudE5 Lead Rejects Justification
     
     ANSWERED --> UNDER_EVALUATION : Assessment Submitted for Review
     UNDER_EVALUATION --> CLARIFICATION_REQUESTED : Consultant Raises Query
@@ -157,7 +157,7 @@ stateDiagram-v2
 #### Field Specifications for `assessment_controls`:
 - `is_applicable`: `BOOLEAN` (default `TRUE`). When `FALSE`, must have approved exclusion.
 - `exclusion_justification`: `TEXT` (mandatory when proposing exclusion).
-- `exclusion_approved_by_id`: `UUID` (foreign key to `users(id)`, must be TLI Lead Consultant or Super Admin).
+- `exclusion_approved_by_id`: `UUID` (foreign key to `users(id)`, must be CloudE5 Lead Consultant or Super Admin).
 - `exclusion_approved_at`: `TIMESTAMPTZ`.
 - `verification_status`: `verification_status` enum (11 states).
 - `current_response_narrative`: `TEXT` (operational explanation provided by client).
@@ -181,14 +181,14 @@ To eliminate ambiguity between missing data, evaluated gaps, and scoping decisio
 | `UNANSWERED` | Engagement active; contributor has not begun drafting narrative. | Evaluated as $0.0$ if partial submitted | Not evaluated (reduces $Cov$) | Informational open task |
 | `IN_PROGRESS` | Draft narrative saved by contributor; formal submission pending. | Evaluated as $0.0$ if partial submitted | Not evaluated (reduces $Cov$) | Informational open task |
 | `ANSWERED` | Formal narrative and self-score submitted by contributor. | Awaits consultant review | Awaits consultant evaluation | Awaits consultant evaluation |
-| `UNDER_EVALUATION` | TLI Reviewer actively examining narrative, systems, and evidence. | Review in progress | In-flight evaluation | Review in progress |
+| `UNDER_EVALUATION` | CloudE5 Reviewer actively examining narrative, systems, and evidence. | Review in progress | In-flight evaluation | Review in progress |
 | `CLARIFICATION_REQUESTED` | Reviewer raised query; awaiting client supplementary response. | Paused evaluation | In-flight evaluation | Flagged for review |
 | `VERIFIED_COMPLIANT` | Reviewer verified operational safeguards satisfy statute ($M_c \in \{4, 5\}$). | Scored as verified $M_c$ | Counted in $N_{\text{evaluated}}$ | **Zero deficit** |
 | `PARTIALLY_COMPLIANT` | Partial safeguards exist but operational execution incomplete ($M_c \in \{1, 2, 3\}$). | Scored as verified $M_c$ | Counted in $N_{\text{evaluated}}$ | **Enters Deficit Register** |
 | `NON_COMPLIANT` | Complete absence of safeguard or active violation ($M_c = 0$). | Scored as $0.0$ | Counted in $N_{\text{evaluated}}$ | **Enters Deficit Register (Red Flag)** |
 | `UNASSESSED_DEFICIT` | Unevaluated control in an approved rapid diagnostic / interim report. | Scored as $0.0$ | Excluded from $N_{\text{evaluated}}$ (reduces $Cov$) | **Enters Deficit Register (Unassessed Risk)** |
-| `EXCLUSION_PROPOSED` | Client proposed out-of-scope; awaiting TLI Lead sign-off. | Ineligible for scoring | Awaits scoping approval | Scoping task |
-| `EXCLUSION_APPROVED` | Formally approved out-of-scope by TLI Lead Consultant. | Excluded from calculation | Excluded from $N_{\text{total}} - N_{\text{excluded}}$ | Excluded from Deficit Register |
+| `EXCLUSION_PROPOSED` | Client proposed out-of-scope; awaiting CloudE5 Lead sign-off. | Ineligible for scoring | Awaits scoping approval | Scoping task |
+| `EXCLUSION_APPROVED` | Formally approved out-of-scope by CloudE5 Lead Consultant. | Excluded from calculation | Excluded from $N_{\text{total}} - N_{\text{excluded}}$ | Excluded from Deficit Register |
 
 ---
 
@@ -248,7 +248,7 @@ stateDiagram-v2
     UNDER_REVIEW --> REVIEW_COMPLETED : All Controls Scored
     REVIEW_COMPLETED --> DRAFT_REPORT_GENERATED : Scoring Engine Runs
     DRAFT_REPORT_GENERATED --> UNDER_REVIEW : Finding Revisions Requested
-    DRAFT_REPORT_GENERATED --> LEAD_APPROVED : TLI Lead Peer Sign-off
+    DRAFT_REPORT_GENERATED --> LEAD_APPROVED : CloudE5 Lead Peer Sign-off
     
     LEAD_APPROVED --> FINAL_ISSUED : Report Delivered & Snapshot Frozen
     FINAL_ISSUED --> REMEDIATION_ACTIVE : CAPA Tasks Instantiated
@@ -286,7 +286,7 @@ stateDiagram-v2
 
 > [!WARNING]
 > **PROVISIONAL STATUS NOTICE**:
-> The formulas and models below represent the **engineering proposal** grounded in [`docs/18`](../reference/18_provisional_scoring_and_risk_methodology.md) (`SCORING-V1-PROVISIONAL`) and seeded in PostgreSQL as `SCORING-V1-STANDARD-WEIGHTED`. They carry status **PROPOSED — NOT APPROVED** until formal methodology sign-off by TLI Leadership under DEC-08 and DEC-09.
+> The formulas and models below represent the **engineering proposal** grounded in [`docs/18`](../reference/18_provisional_scoring_and_risk_methodology.md) (`SCORING-V1-PROVISIONAL`) and seeded in PostgreSQL as `SCORING-V1-STANDARD-WEIGHTED`. They carry status **PROPOSED — NOT APPROVED** until formal methodology sign-off by CloudE5 Leadership under DEC-08 and DEC-09.
 
 ### 4.1 Mathematical Formulas
 1. **Domain Maturity Score ($S_D$)**:
@@ -340,7 +340,7 @@ stateDiagram-v2
   $$Cov = \left(\frac{2}{4 - 0}\right) \times 100\% = \mathbf{50.00\%}$$
 - **Scope Limitation Notice**:
   > *"NOTICE OF PARTIAL ASSESSMENT: This evaluation covers 50.0% of applicable statutory controls. The remaining 50.0% of controls were unevaluated and are categorized as unassessed compliance risks."*
-- **Mathematical Implication Note**: Assigning $M_c = 0.0$ to unassessed controls depresses the maturity score ($3.75 \to 2.00$) while simultaneously dropping coverage to $50.0\%$. This conservative dual penalty is flagged for formal TLI methodology confirmation under DEC-08.
+- **Mathematical Implication Note**: Assigning $M_c = 0.0$ to unassessed controls depresses the maturity score ($3.75 \to 2.00$) while simultaneously dropping coverage to $50.0\%$. This conservative dual penalty is flagged for formal CloudE5 methodology confirmation under DEC-08.
 
 ---
 

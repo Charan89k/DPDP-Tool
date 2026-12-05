@@ -2,11 +2,11 @@
 
 ## 1. Executive Summary & Purpose
 
-**Truth Labs International (TLI)** is an independent forensic science and risk consulting institution delivering high-assurance compliance advisory, cyber forensics, and regulatory assessments.
+**CloudE5** is an independent forensic science and risk consulting institution delivering high-assurance compliance advisory, cyber forensics, and regulatory assessments.
 
 With the enactment of India's **Digital Personal Data Protection Act, 2023 (Act No. 22 of 2023)** and the forthcoming issuance of the **DPDP Rules, 2025** and official administrative notifications, corporate enterprises, digital intermediaries, financial institutions, and government-facing entities acting as **Data Fiduciaries** or **Data Processors** must demonstrate verifiable alignment of their technical and organisational measures (TOMs).
 
-The **TLI DPDP Compliance Gap Analysis Tool** is a multi-tenant, enterprise-grade assessment platform. It enables TLI consultants and client organisations to:
+The **CloudE5 DPDP Compliance Gap Analysis Tool** is a multi-tenant, enterprise-grade assessment platform. It enables CloudE5 consultants and client organisations to:
 1. Conduct structured, auditable gap analyses across diverse business units and data-processing activities.
 2. Evaluate operational practices against versioned DPDP legal control libraries.
 3. Manage confidential evidence vaults with privacy-by-default safeguards.
@@ -51,7 +51,7 @@ The platform operates across two discrete organizational domains:
 
 ```mermaid
 graph LR
-    subgraph TLI_Advisory["Truth Labs International (Advisory Tenant)"]
+    subgraph TLI_Advisory["CloudE5 (Advisory Tenant)"]
         TLI_Admin["TLI Super Admin<br/>(Platform & Control Library)"]
         TLI_Lead["TLI Lead Consultant<br/>(Engagement & Report Sign-off)"]
         TLI_Rev["TLI Reviewer<br/>(Auditor & Evidence Inspector)"]
@@ -75,13 +75,13 @@ graph LR
     Cl_Admin --> Cl_Exec
 ```
 
-### 3.1 Advisory Firm Personas (TLI)
-1. **TLI Super Admin**: Maintains system settings, provisions tenant accounts, manages global versioned control libraries, monitors security logs, and manages global TLI personnel.
-2. **TLI Lead Consultant**: Engagement lead assigned to specific client assessments. Defines assessment scope, evaluates and approves/rejects exclusion requests, assigns reviewers, peer-reviews findings, authorizes final reports, and validates remediation closures.
-3. **TLI Reviewer**: Assigned auditor. Inspects client responses and uploaded evidence, initiates clarification queries, scores verified implementation maturity, and drafts statutory gap findings.
+### 3.1 Advisory Firm Personas (CloudE5)
+1. **CloudE5 Super Admin**: Maintains system settings, provisions tenant accounts, manages global versioned control libraries, monitors security logs, and manages global CloudE5 personnel.
+2. **CloudE5 Lead Consultant**: Engagement lead assigned to specific client assessments. Defines assessment scope, evaluates and approves/rejects exclusion requests, assigns reviewers, peer-reviews findings, authorizes final reports, and validates remediation closures.
+3. **CloudE5 Reviewer**: Assigned auditor. Inspects client responses and uploaded evidence, initiates clarification queries, scores verified implementation maturity, and drafts statutory gap findings.
 
 ### 3.2 Client Organisation Personas
-1. **Client Admin (e.g., DPO, General Counsel, CISO)**: Manages internal business units, invites client users, maps controls to BU leads, monitors questionnaire completion, formally submits assessments, and coordinates remediation tasks. **Cannot approve their own statutory exclusions or close findings without TLI validation.**
+1. **Client Admin (e.g., DPO, General Counsel, CISO)**: Manages internal business units, invites client users, maps controls to BU leads, monitors questionnaire completion, formally submits assessments, and coordinates remediation tasks. **Cannot approve their own statutory exclusions or close findings without CloudE5 validation.**
 2. **Client Business Unit (BU) Lead**: Oversees questionnaires assigned to their department (e.g., Head of HR, VP Engineering, Legal Director). Delegates questions to BU Contributors, reviews responses, and coordinates BU remediation.
 3. **Client Contributor**: Operational specialist (e.g., DevOps lead, HR specialist, Product manager). Provides operational responses, enters self-scores, attaches documentary evidence, and answers clarification queries.
 4. **Client Executive Viewer**: Read-only executive stakeholder (Board Member, CEO). Views high-level compliance dashboards, scorecards, issued reports, and remediation progress. Cannot access in-progress consultant working papers.
@@ -98,7 +98,7 @@ The platform implements 12 core functional modules:
 
 ### F-02: User Management & Engagement-Scoped RBAC
 - Multi-tenant user provisioning with strict tenant isolation.
-- Explicit engagement assignment mapping (`assessment_assignments`): TLI consultants have access **only** to client assessments to which they are formally assigned.
+- Explicit engagement assignment mapping (`assessment_assignments`): CloudE5 consultants have access **only** to client assessments to which they are formally assigned.
 - Scoped business-unit visibility: BU Contributors are restricted to controls assigned to their department.
 
 ### F-03: Versioned DPDP Control Library & Evidence Catalogue
@@ -113,7 +113,7 @@ The platform implements 12 core functional modules:
 
 ### F-05: Assessment Creation, Scoping & Documented Exclusions
 - Configurable assessment profiles: Full Statutory DPDPA Audit, Baseline Gap Check, Vendor/Processor Assessment, SDF Readiness Review.
-- Documented Exclusion Workflow: Ability to mark controls out-of-scope with **mandatory written statutory justification** (e.g., "Section 9 inapplicable: organisation does not process data of individuals under 18 years"). Exclusions remain pending until formal digital approval by the assigned TLI Lead Consultant.
+- Documented Exclusion Workflow: Ability to mark controls out-of-scope with **mandatory written statutory justification** (e.g., "Section 9 inapplicable: organisation does not process data of individuals under 18 years"). Exclusions remain pending until formal digital approval by the assigned CloudE5 Lead Consultant.
 
 ### F-06: Questionnaires, Drafts & Evidence Vault
 - Responsive questionnaire organized by statutory domain, business unit, and processing activity.
@@ -121,7 +121,7 @@ The platform implements 12 core functional modules:
 - Secure Evidence Vault: Private S3 storage with presigned URLs, MIME validation, SHA-256 integrity verification, and risk-based evidence sanitization warnings.
 
 ### F-07: Consultant Review, Findings & Clarification Loop
-- Dual-verdict evaluation: Client self-score (0–5) vs. TLI verified maturity score (0–5) and verification status (`Verified Compliant`, `Partially Compliant`, `Non-Compliant`).
+- Dual-verdict evaluation: Client self-score (0–5) vs. CloudE5 verified maturity score (0–5) and verification status (`Verified Compliant`, `Partially Compliant`, `Non-Compliant`).
 - In-line clarification threads: Threaded discussion directly attached to individual controls, enabling reviewers to request additional proof without rejecting the entire assessment.
 - Structured gap findings: Identification of missing safeguards, statutory exposure tier, and tailored remediation recommendations.
 
@@ -147,7 +147,7 @@ The platform implements 12 core functional modules:
 - Automatic conversion of verified compliance gaps into actionable `remediation_tasks`.
 - Client assigns remediation owners, target dates, and implementation narratives.
 - Remediation Evidence Vault: Clients attach corrective evidence files (e.g., executed DPA, deployed encryption configuration) directly to remediation tasks.
-- Independent Closure Gate: Tasks **cannot be closed unilaterally** by client admins. A TLI Consultant must inspect corrective evidence and validate closure (`VALIDATED_CLOSED` or `REJECTED_REOPENED`).
+- Independent Closure Gate: Tasks **cannot be closed unilaterally** by client admins. A CloudE5 Consultant must inspect corrective evidence and validate closure (`VALIDATED_CLOSED` or `REJECTED_REOPENED`).
 
 ### F-12: Tamper-Evident Audit Trails & Historical Snapshots
 - Append-only, tamper-evident audit logging of all state transitions, user logins, response edits, evidence downloads, score overrides, and report issuances.

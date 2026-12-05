@@ -2,14 +2,14 @@
 
 **Document Reference:** `docs/archive/46_frontend_workspaces_completion.md`  
 **Phase:** 3D.6 — Frontend Workspace Completion  
-**Target Platform:** Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool  
+**Target Platform:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Status:** COMPLETE & VERIFIED  
 
 ---
 
 ## 1. Executive Summary & Objective
 
-In Phase 3D.6, the role-specific frontend workspaces of the **Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool** were fully completed and integrated with real backend domain services, PostgreSQL Row-Level Security (RLS), and the approved reference UI design (`docs/reference_ui/`).
+In Phase 3D.6, the role-specific frontend workspaces of the **CloudE5 DPDP Compliance Gap Analysis Tool** were fully completed and integrated with real backend domain services, PostgreSQL Row-Level Security (RLS), and the approved reference UI design (`docs/reference_ui/`).
 
 All mock data, placeholder buttons, and simulation fallbacks across the assessment workflows have been replaced with live database and API integrations. Strict data segregation boundaries have been enforced to prevent the leakage of internal assessor advisory notes to client users.
 
@@ -17,11 +17,11 @@ All mock data, placeholder buttons, and simulation fallbacks across the assessme
 
 ## 2. Role-Specific Workspace Verification
 
-### 2.1 TLI Assessor Workspace (`/dashboard/assessments/[id]/review`)
+### 2.1 CloudE5 Assessor Workspace (`/dashboard/assessments/[id]/review`)
 - **Server-Side Route Protection:** Enforced `canReviewAssessment(sessionUser.role)` in `app/dashboard/assessments/[id]/review/page.tsx`. Unauthorized client users attempting to access this route are redirected server-side to `/dashboard/assessments/${id}/summary`.
 - **API Boundary Protection:** Enforced `canReviewAssessment(sessionUser.role)` in `GET /api/assessments/[id]/reviews`, returning `403 Forbidden` to client roles to prevent unauthorized inspection of internal review findings.
 - **Internal Assessor Notes Segregation:** Review findings and deficiency notes stored in `questionnaire_assessor_reviews` are clearly marked with an explicit UI badge:  
-  `[Internal Assessor Notes (Confidential TLI Advisory) - Segregated from client view]`.
+  `[Internal Assessor Notes (Confidential CloudE5 Advisory) - Segregated from client view]`.
 - **Question-by-Question Review Workflow:** Renders all 60 canonical questions across 8 statutory sections, with live client responses, justifications, attached evidence artifacts, and verification decision actions (`COMPLIANT`, `PARTIALLY_COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `FLAGGED_FOR_FOLLOWUP`).
 - **Clarification Thread Management:** Allows assessors to initiate structured clarification inquiries on specific questions or evidence items, targeted at specific client roles.
 
@@ -38,11 +38,11 @@ All mock data, placeholder buttons, and simulation fallbacks across the assessme
 - **Client Privilege & Boundary Enforcement:** Client roles cannot access the assessor review workspace, cannot view internal assessor notes, and cannot initiate unauthorized lifecycle transitions.
 
 ### 2.3 Lead Consultant & Platform Navigation
-- **Sidebar Role Scoping (`components/layout/sidebar.tsx`):** "Customers" multi-tenant navigation link is rendered only for TLI personnel (`isTliRole(user.role)`), hidden from client roles.
+- **Sidebar Role Scoping (`components/layout/sidebar.tsx`):** "Customers" multi-tenant navigation link is rendered only for CloudE5 personnel (`isTliRole(user.role)`), hidden from client roles.
 - **Dashboard Home Actions (`app/dashboard/page.tsx`):**
-  - Recent Assessments table renders "Review" CTA strictly for TLI roles; client roles receive "Summary" and "Open" (Questionnaire).
-  - "Manage Customers" quick action is rendered strictly for TLI roles.
-- **Assessments List (`app/dashboard/assessments/page.tsx`):** "Assessor Review" button is conditionally rendered only for TLI roles (`isTliRole(sessionUser.role)`).
+  - Recent Assessments table renders "Review" CTA strictly for CloudE5 roles; client roles receive "Summary" and "Open" (Questionnaire).
+  - "Manage Customers" quick action is rendered strictly for CloudE5 roles.
+- **Assessments List (`app/dashboard/assessments/page.tsx`):** "Assessor Review" button is conditionally rendered only for CloudE5 roles (`isTliRole(sessionUser.role)`).
 
 ---
 

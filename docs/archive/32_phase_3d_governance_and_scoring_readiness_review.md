@@ -1,6 +1,6 @@
 # 32. Phase 3D — Governance, Legal Mapping and Implementation Readiness Review
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Milestone:** Phase 3D.0.1 Scoring Governance, Legal Mapping & Implementation Readiness Review  
 **Author:** Principal Software Architect, Application Security Architect & Lead Backend Engineer  
 **Date:** October 2026 (Refined Milestone 3D.0.2)  
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Review Scope
 
-This review conducts a rigorous governance audit, statutory penalty mapping verification, and mathematical specification check of the Phase 3D implementation plan ([`docs/31`](31_phase_3d_assessment_workflow_implementation_plan.md)) for the **Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool**.
+This review conducts a rigorous governance audit, statutory penalty mapping verification, and mathematical specification check of the Phase 3D implementation plan ([`docs/31`](31_phase_3d_assessment_workflow_implementation_plan.md)) for the **CloudE5 DPDP Compliance Gap Analysis Tool**.
 
 Before creating any Phase 3D application features or database migrations, this review verifies:
 1. **Canonical Decision-Register Alignment**: Complete reconciliation against [`docs/reference/09_unresolved_decisions_and_tl_assumptions.md`](file:///home/charan/Documents/DPDP%20Tool/docs/09_unresolved_decisions_and_tl_assumptions.md) and [`docs/reference/19_legal_review_and_interpretation_register.md`](file:///home/charan/Documents/DPDP%20Tool/docs/19_legal_review_and_interpretation_register.md), confirming that all 10 canonical decisions remain unresolved stakeholder decisions where recommended defaults have been adopted as working architectural baselines, but formal stakeholder approvals are still pending.
@@ -42,13 +42,13 @@ flowchart TD
 | Ref | Canonical Topic | Recommended Default in Register | Actual Status in Repository | Implementation Impact |
 |---|---|---|:---:|---|
 | **DEC-01** | Consultant-Led vs. Standalone Self-Service | Consultant-Led Engagement Model | **UNRESOLVED (ACTIVE DEFAULT)** | Enforced in code: clients cannot approve/issue final reports. |
-| **DEC-02** | Report Branding & Co-Branding Authority | TLI Forensic Audit Branding Only | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 5 report templates. |
+| **DEC-02** | Report Branding & Co-Branding Authority | CloudE5 Forensic Audit Branding Only | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 5 report templates. |
 | **DEC-03** | Cloud Hosting Provider & Data Residency | AWS ap-south-1 (Mumbai) | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 6 production cloud deployment. |
 | **DEC-04** | Authentication & Enterprise SSO Federation | Phased Auth (email/pwd + TOTP; SAML later) | **UNRESOLVED (ACTIVE DEFAULT)** | Implemented in Phase 3C application shell. |
 | **DEC-05** | Evidence Handling & PII Masking Policy | Risk-Based Masking, prohibit unmasked Aadhaar/PAN | **UNRESOLVED (BLOCKER)** | Technical checkbox exists; policy sign-off pending. |
 | **DEC-06** | Evidence Antivirus & Malware Scanning | AWS GuardDuty S3 Malware Protection / ClamAV | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 3 production scan pipeline. |
 | **DEC-07** | Data Retention & Historical Snapshot Immutability | 5-Year Retention with WORM Object Lock | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 5 snapshot locking. |
-| **DEC-08** | Legal Review Ownership & Rules Integration | TLI Legal Advisory Sign-off on library | **UNRESOLVED (BLOCKER)** | Must be formally owned before Phase 2 completion. |
+| **DEC-08** | Legal Review Ownership & Rules Integration | CloudE5 Legal Advisory Sign-off on library | **UNRESOLVED (BLOCKER)** | Must be formally owned before Phase 2 completion. |
 | **DEC-09** | Approved MVP Scope & Acceptance Criteria | Six-Phase Canonical MVP | **UNRESOLVED (BLOCKER)** | Governs project roadmap scope. |
 | **DEC-10** | Statutory Legal Disclaimer Language | Approved Standard Advisory Disclaimer | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 5 report generation. |
 
@@ -134,7 +134,7 @@ An audit of `control_domains` in [`migrations/003_seed_canonical_library.sql`](f
   $$Cov = \left(\frac{2}{4 - 0}\right) \times 100\% = \mathbf{50.00\%}$$
 - **Scope Limitation Notice**:
   > *"NOTICE OF PARTIAL ASSESSMENT: This evaluation covers 50.0% of applicable statutory controls. The remaining 50.0% of controls were unevaluated and are categorized as unassessed compliance risks."*
-- **Mathematical Implication**: Assigning $M_c = 0.0$ to unassessed controls depresses the maturity score ($3.75 \to 2.00$) while simultaneously dropping coverage to $50.0\%$. This conservative dual penalty is flagged for formal TLI methodology confirmation under DEC-08.
+- **Mathematical Implication**: Assigning $M_c = 0.0$ to unassessed controls depresses the maturity score ($3.75 \to 2.00$) while simultaneously dropping coverage to $50.0\%$. This conservative dual penalty is flagged for formal CloudE5 methodology confirmation under DEC-08.
 
 ---
 
@@ -228,10 +228,10 @@ Inspection of `git log` and `git status` reveals:
 
 Before Phase 3D implementation proceeds to the scoring calculation milestone (Submilestone 3D.4), the following governance conditions must be satisfied:
 
-- [ ] **Condition 1**: TLI Leadership sign-off on DEC-08 (Legal Review Ownership of Control Library).
-- [ ] **Condition 2**: TLI Methodology Board sign-off on `SCORING-V1-STANDARD-WEIGHTED` mathematical model and weights.
-- [ ] **Condition 3**: TLI Leadership sign-off on DEC-05 (Risk-Based Evidence PII Masking Policy).
-- [ ] **Condition 4**: TLI General Counsel sign-off on Phase 2 legal blockers `LEG-INT-01` (Multilingual Notice) and `LEG-INT-06` (Age Verification).
+- [ ] **Condition 1**: CloudE5 Leadership sign-off on DEC-08 (Legal Review Ownership of Control Library).
+- [ ] **Condition 2**: CloudE5 Methodology Board sign-off on `SCORING-V1-STANDARD-WEIGHTED` mathematical model and weights.
+- [ ] **Condition 3**: CloudE5 Leadership sign-off on DEC-05 (Risk-Based Evidence PII Masking Policy).
+- [ ] **Condition 4**: CloudE5 General Counsel sign-off on Phase 2 legal blockers `LEG-INT-01` (Multilingual Notice) and `LEG-INT-06` (Age Verification).
 - [ ] **Condition 5**: Commit of Phase 3C.2 working-tree security fixes to establish clean Git baseline.
 
 ---

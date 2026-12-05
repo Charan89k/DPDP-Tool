@@ -1,6 +1,6 @@
 # 17. Control Applicability and Scoping Methodology
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Framework Version:** `DPDPA-2023-V1.0`  
 **Deliverable Ref:** Phase 2 Applicability & Scoping Methodology  
 **Status:** Canonical Standard — Version 1.0.0
@@ -18,7 +18,7 @@ To prevent gaming of compliance metrics, this methodology enforces four strict s
 2. **Documented Factual Justification Mandate**: Any proposed exclusion of a conditional control must cite:
    - The statutory exemption clause.
    - Verifiable factual evidence proving the absence of the triggering processing activity.
-3. **Dual-Custody Approval Gate**: A client user cannot unilaterally approve an exclusion. An exclusion remains `EXCLUSION_PROPOSED` until formally reviewed, verified, and signed off by an assigned **TLI Lead Consultant**.
+3. **Dual-Custody Approval Gate**: A client user cannot unilaterally approve an exclusion. An exclusion remains `EXCLUSION_PROPOSED` until formally reviewed, verified, and signed off by an assigned **CloudE5 Lead Consultant**.
 4. **Permanent Audit Record in Final Reports**: All approved exclusions are published in an explicit "Documented Scope Exclusions" schedule within the final issued report, detailing the justification, approver identity, and approval timestamp.
 
 ---
@@ -113,9 +113,9 @@ flowchart TD
 sequenceDiagram
     autonumber
     actor Client as Client Admin / BU Lead
-    participant App as TLI Platform Scoping Module
+    participant App as CloudE5 Platform Scoping Module
     participant DB as PostgreSQL (RLS Enforced)
-    actor Lead as TLI Lead Consultant
+    actor Lead as CloudE5 Lead Consultant
 
     Client->>App: Request Exclusion for Control (e.g., TLI-DPDP-CHD-01)
     Client->>App: Enter Statutory Justification & Attach Scoping Proof

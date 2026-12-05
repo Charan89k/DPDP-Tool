@@ -1,15 +1,15 @@
-# TLI DPDP Platform — Phase 5: Reporting, Approval & Remediation Management
+# CloudE5 DPDP Platform — Phase 5: Reporting, Approval & Remediation Management
 
 ## 1. Executive Summary
 
-Phase 5 completes the reporting, governance sign-off, and Corrective and Preventive Action (CAPA) remediation management capabilities of the **Truth Labs International (TLI) DPDP Compliance Gap Assessment Platform**.
+Phase 5 completes the reporting, governance sign-off, and Corrective and Preventive Action (CAPA) remediation management capabilities of the **CloudE5 DPDP Compliance Gap Assessment Platform**.
 
 The implementation establishes an end-to-end audit lifecycle from data compilation to executive reporting and post-audit corrective action tracking, while enforcing strict governance constraints:
 1. **Live Data Traceability**: Every finding, penalty exposure estimate, domain metric, and score in generated reports is deterministically compiled from live database records (questionnaire responses, assessor review findings, uploaded evidence, and calculation algorithms).
-2. **Professional OpenXML Word Export (`.docx`)**: Generates production-grade Word documents conforming to ISO/IEC 29500 (OpenXML) with TLI corporate typography, executive metric tables, draft watermark banners, Section 33(1) penalty tiers, 60-question findings, methodology disclosures, and formal signature blocks.
+2. **Professional OpenXML Word Export (`.docx`)**: Generates production-grade Word documents conforming to ISO/IEC 29500 (OpenXML) with CloudE5 corporate typography, executive metric tables, draft watermark banners, Section 33(1) penalty tiers, 60-question findings, methodology disclosures, and formal signature blocks.
 3. **Formal Approval & Issuance Gate**: Draft reports are explicitly watermarked and disclaimed. Final issuance is strictly restricted to `TLI_LEAD_CONSULTANT` and `TLI_SUPER_ADMIN`. Issuance persists an immutable record in `report_snapshots`, stores the binary artifact in the secure evidence vault, records cryptographic SHA-256 dataset hashes, and advances the assessment lifecycle to `FINAL_ISSUED`.
 4. **Kernel-Enforced Immutability**: Historical report snapshots are guarded at the PostgreSQL kernel level by the `trg_report_snapshots_immutable` trigger and least-privilege role permissions, blocking any `UPDATE` or `DELETE` operations.
-5. **CAPA Remediation Tracking**: Corrective actions are tracked with granular priorities, progress milestones, and lifecycle states (`OPEN`, `IN_REMEDIATION`, `SUBMITTED_FOR_CLOSURE`, `VALIDATED_CLOSED`, `REJECTED_REOPENED`). Client users can submit remediation evidence and claim closure, but only authorized TLI assessors can validate and close items.
+5. **CAPA Remediation Tracking**: Corrective actions are tracked with granular priorities, progress milestones, and lifecycle states (`OPEN`, `IN_REMEDIATION`, `SUBMITTED_FOR_CLOSURE`, `VALIDATED_CLOSED`, `REJECTED_REOPENED`). Client users can submit remediation evidence and claim closure, but only authorized CloudE5 assessors can validate and close items.
 6. **Non-Compensatory Response Independence**: Completing remediation tasks does **not** mutate historical questionnaire responses or alter issued reports. Remediations represent ongoing corrective actions that do not falsify baseline audit records.
 
 ---
@@ -107,14 +107,14 @@ lib/reports/
 #### Compilation & Redaction Pipeline (`generator.ts`)
 1. **Live Data Fetching**: Queries target assessment, tenant metadata, engagement dates, framework version, responses, reviews, and evidence records under PostgreSQL RLS.
 2. **Gap Analysis Engine Integration**: Executes `evaluateAssessmentGaps` to generate the 4 core metrics, domain breakdowns, and Section 33(1) penalty exposure calculations.
-3. **Role-Based Assessor Note Redaction**: Internal assessor notes (`review_findings`, internal comments) are automatically censored (`[Confidential Assessor Finding — Restricted to TLI Advisory Team]`) when compiled for client roles (`CLIENT_ADMIN`, `CLIENT_ASSESSOR`, `CLIENT_VIEWER`).
+3. **Role-Based Assessor Note Redaction**: Internal assessor notes (`review_findings`, internal comments) are automatically censored (`[Confidential Assessor Finding — Restricted to CloudE5 Advisory Team]`) when compiled for client roles (`CLIENT_ADMIN`, `CLIENT_ASSESSOR`, `CLIENT_VIEWER`).
 4. **Dataset Fingerprinting**: Generates a cryptographic SHA-256 fingerprint over the assessment ID, status, scoring calculation hash, and question findings.
 5. **Draft Banner Determination**: Assessments not in `FINAL_ISSUED` status are automatically flagged `isDraft = true`, injecting prominent amber watermark notices.
 
 ### 3.2 Professional Word Exporter (`docx.ts`)
 
-Reports exported in `.docx` format feature comprehensive styling adhering to TLI consulting guidelines:
-- **TLI Palette**: Deep Navy (`#1b365d`), Charcoal Dark (`#16191f`), Warm Paper (`#f8f6f0`), Stone Muted (`#64748b`), Alert Amber (`#c27803`), Crimson Red (`#b91c1c`).
+Reports exported in `.docx` format feature comprehensive styling adhering to CloudE5 consulting guidelines:
+- **CloudE5 Palette**: Deep Navy (`#1b365d`), Charcoal Dark (`#16191f`), Warm Paper (`#f8f6f0`), Stone Muted (`#64748b`), Alert Amber (`#c27803`), Crimson Red (`#b91c1c`).
 - **Running Headers & Footers**: Right-aligned document status indicator (`[DRAFT COPY]` vs `OFFICIAL REPORT`), engagement reference code, confidentiality markings, and dynamic Word page numbers (`Page X of Y`).
 - **Prominent Draft Banner**: Styled alert box warning that draft reports do not constitute official advisory opinions or judicial certifications.
 - **Engagement Metadata Table**: Two-column layout detailing data fiduciary entity, classification (SDF vs Standard), target framework, evaluation dates, and lead consultant.
@@ -144,7 +144,7 @@ Reports exported in `.docx` format feature comprehensive styling adhering to TLI
 sequenceDiagram
     autonumber
     actor Client as Client Admin / Assessor
-    actor Lead as TLI Lead Consultant
+    actor Lead as CloudE5 Lead Consultant
     participant API as Report API (/reports/issue)
     participant Engine as Report Generator & Docx Service
     participant Vault as LocalStorageAdapter (Vault)
@@ -198,15 +198,15 @@ stateDiagram-v2
     IN_REMEDIATION --> SUBMITTED_FOR_CLOSURE: Client Submits for Closure
     OPEN --> SUBMITTED_FOR_CLOSURE: Client Submits for Closure
     
-    SUBMITTED_FOR_CLOSURE --> VALIDATED_CLOSED: TLI Assessor Validates Closure
-    SUBMITTED_FOR_CLOSURE --> REJECTED_REOPENED: TLI Assessor Rejects Closure
+    SUBMITTED_FOR_CLOSURE --> VALIDATED_CLOSED: CloudE5 Assessor Validates Closure
+    SUBMITTED_FOR_CLOSURE --> REJECTED_REOPENED: CloudE5 Assessor Rejects Closure
     
     REJECTED_REOPENED --> IN_REMEDIATION: Client Resumes Remediation
     VALIDATED_CLOSED --> [*]
 ```
 
 ### 5.2 Independent Closure Validation
-- **Client Limitation**: A client user cannot update a task's status directly to `VALIDATED_CLOSED`. Attempting to do so returns `403 Forbidden` (`Only authorized TLI consultants can validate and close remediation tasks`).
+- **Client Limitation**: A client user cannot update a task's status directly to `VALIDATED_CLOSED`. Attempting to do so returns `403 Forbidden` (`Only authorized CloudE5 consultants can validate and close remediation tasks`).
 - **Consultant Validation**: An assessor or lead consultant inspects the remediation, records validation notes in `closure_notes`, updates the status to `VALIDATED_CLOSED`, records `closed_by_user_id` and `closed_at`, and generates an immutable entry in `audit_logs`.
 
 ### 5.3 Non-Compensatory Response Independence
@@ -230,7 +230,7 @@ The user experience was extended with role-specific workspaces and navigation:
      - Remediation task cards with badges, question code links, ownership, target completion dates, and progress history.
      - "New Remediation Task" modal with priority selector and ownership assignment.
      - "Update Progress" modal for adding progress notes and submitting for closure.
-     - "Validate Closure" modal (visible strictly to TLI consultants) for approving or rejecting closure with formal verification notes.
+     - "Validate Closure" modal (visible strictly to CloudE5 consultants) for approving or rejecting closure with formal verification notes.
 2. **Report View (`/dashboard/reports/[id]`)**:
    - Added direct `.docx` download button streaming Word documents with SHA-256 integrity headers.
    - Link to Remediation & CAPA Tracking.
@@ -256,7 +256,7 @@ A dedicated automated test suite validates all 9 Phase 5 acceptance criteria:
 | **4** | Strictly reject client users from approving or issuing final reports | **PASS** |
 | **5** | Enforce kernel immutability: UPDATE and DELETE on `report_snapshots` blocked by trigger | **PASS** |
 | **6** | Create, track progress, and submit remediation tasks for closure | **PASS** |
-| **7** | Prevent clients from self-validating closure and allow TLI assessor validation | **PASS** |
+| **7** | Prevent clients from self-validating closure and allow CloudE5 assessor validation | **PASS** |
 | **8** | Non-compensatory independence: closing remediation does not mutate questionnaire responses | **PASS** |
 | **9** | Enforce live PostgreSQL RLS cross-tenant isolation on reports and remediations | **PASS** |
 

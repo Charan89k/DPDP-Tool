@@ -1,4 +1,4 @@
-# Staging verification: TLI rebrand and Razorpay paid report delivery (2026-11-07)
+# Staging verification: CloudE5 rebrand and Razorpay paid report delivery (2026-11-07)
 
 Branch `feat/tli-rebrand-razorpay` (uncommitted). Executed against an isolated **local** staging stack:
 Docker project `tli-staging` (own image, ports 3300/8325, own data directory, Mailpit for SMTP). No production
@@ -23,7 +23,7 @@ blocked checks are run with real Razorpay Test Mode keys (see "Blocked").
   generated webhook secret. Consequences: the app runs in Test Mode, but Razorpay's API rejects order creation,
   checkout rendering and reconciliation (401/404). Webhooks were **simulated**: correctly signed requests with the
   staging webhook secret, in Razorpay's payload format, sent over HTTP to the real endpoint.
-- Data: synthetic organisations (Alpha with admin + viewer, Beta), a TLI lead consultant and three assessments
+- Data: synthetic organisations (Alpha with admin + viewer, Beta), a CloudE5 lead consultant and three assessments
   answered and issued through the real `issueOfficialFinalReport` (real Word reports). Sessions were signed with
   the staging session secret.
 - Migrations 0001–0009 applied by the container's `migrate`; `/api/ready` = ready, payments "Razorpay is in test mode".
@@ -56,7 +56,7 @@ run verifies it with rendered headings (LOCK-*, UNL-1, UNL-2, SEC-3).
 | ENV-2 | Super admin sets report price; others cannot | admin 200 (₹10); lead 403 | admin 200; lead 403 | **PASS** | {"ok":true,"amountPaise":1000} |
 | LOCK-alphaAdmin | Before payment (alphaAdmin): findings locked, status/price visible | gaps/scoring/remediations/download 402; gaps & remediation pages redirect to report; report page no body; ready=true price=1000 | 402/402/402/402; pages 307->reports/cd5f3f15-894d-4703-b2da-653b0c4fad20,307->reports/cd5f3f15-894d-4703-b2da-653b0c4fad20; body=false; ready=true price=1000 unlocked=false | **PASS** |  |
 | LOCK-alphaViewer | Before payment (alphaViewer): findings locked, status/price visible | gaps/scoring/remediations/download 402; gaps & remediation pages redirect to report; report page no body; ready=true price=1000 | 402/402/402/402; pages 307->reports/cd5f3f15-894d-4703-b2da-653b0c4fad20,307->reports/cd5f3f15-894d-4703-b2da-653b0c4fad20; body=false; ready=true price=1000 unlocked=false | **PASS** |  |
-| LOCK-staff | TLI staff unrestricted before payment | gaps 200, report body shown | gaps 200; body=true | **PASS** |  |
+| LOCK-staff | CloudE5 staff unrestricted before payment | gaps 200, report body shown | gaps 200; body=true | **PASS** |  |
 | PAY-0a | Only customer administrator may start a payment | viewer 403 | viewer 403 | **PASS** | {"error":"Only your organisation's administrator can pay for this report."} |
 | PAY-0b | Server-side Razorpay order creation (Test Mode) | 200 with order_… id from Razorpay | admin 500: {"error":"Starting the payment failed. Please try again."} | **BLOCKED** | Placeholder keys: Razorpay API rejects them. Needs real rzp_test_ keys. |
 | SEC-1 | Invalid webhook signature rejected | 400, order stays PENDING | bad sig 400 {"outcome":"INVALID_SIGNATURE"}; no sig 400; order PENDING | **PASS** |  |
@@ -68,9 +68,9 @@ run verifies it with rendered headings (LOCK-*, UNL-1, UNL-2, SEC-3).
 | UNL-1 | Verified payment unlocks report and findings for the organisation | gaps 200 + report body for admin and viewer; download = issued customer copy | alphaAdmin: gaps 200 body=true; alphaViewer: gaps 200 body=true; download 200 application/vnd.openxmlformats-officedoc sha matches customer copy=true | **PASS** |  |
 | UNL-2 | Other organisation cannot access the paid report | 404s; no report body | 404/404/404; body=false | **PASS** |  |
 | UNL-3 | Payment unlocks only its own assessment | other unpaid assessment of same org still 402 | 402 | **PASS** |  |
-| MAIL-1 | Customer receives the report email with attachment | 1 email to payer with .docx attached | 1 email(s): "Your DPDP compliance report STG-PAY-001 from Truth Labs International"; attachment TLI_DPDP_Report_FINAL_STG-PAY-001_2026-11-07.docx (24388 B); delivery SENT | **PASS** | Mailpit |
-| MAIL-2 | TLI assessor receives identical report copy | 1 email to TLI_ASSESSOR_EMAIL with same attachment, txn id, amount | 1 email(s): "[TLI] Paid report delivered: Alpha Staging Health Pvt Ltd STG-PAY-001"; attachment TLI_DPDP_Report_FINAL_STG-PAY-001_2026-11-07.docx (24388 B); mentions pay id=true amount=true | **PASS** | Mailpit |
-| MAIL-3 | Branding in emails | Truth Labs International, no CloudE5 | customer has TLI=true CloudE5=false | **PASS** |  |
+| MAIL-1 | Customer receives the report email with attachment | 1 email to payer with .docx attached | 1 email(s): "Your DPDP compliance report STG-PAY-001 from CloudE5"; attachment TLI_DPDP_Report_FINAL_STG-PAY-001_2026-11-07.docx (24388 B); delivery SENT | **PASS** | Mailpit |
+| MAIL-2 | CloudE5 assessor receives identical report copy | 1 email to TLI_ASSESSOR_EMAIL with same attachment, txn id, amount | 1 email(s): "[CloudE5] Paid report delivered: Alpha Staging Health Pvt Ltd STG-PAY-001"; attachment TLI_DPDP_Report_FINAL_STG-PAY-001_2026-11-07.docx (24388 B); mentions pay id=true amount=true | **PASS** | Mailpit |
+| MAIL-3 | Branding in emails | CloudE5, no CloudE5 | customer has CloudE5=true CloudE5=false | **PASS** |  |
 | DUP-1 | Duplicate webhook (same event id) ignored | 200 DUPLICATE_EVENT | 200 DUPLICATE_EVENT | **PASS** |  |
 | DUP-2 | Second event for the paid order causes no new unlock or email | ALREADY_PAID; 1 PAID order; 2 deliveries; no new emails | ALREADY_PAID; paid orders 1; deliveries 2; new emails 0; REPORT_PAYMENT_VERIFIED x1 | **PASS** |  |
 | MAIL-4 | Email provider outage: deliveries fail after automatic retries, payment unaffected | both FAILED after 3 attempts; order PAID; customer has access | ASSESSOR FAILED attempts=3 "SMTP_ERROR"; CLIENT FAILED attempts=3 "SMTP_ERROR"; order PAID; gaps 200 | **PASS** | Mailpit container stopped |
@@ -84,9 +84,9 @@ run verifies it with rendered headings (LOCK-*, UNL-1, UNL-2, SEC-3).
 | BR-2 | App loads Razorpay Checkout in a real browser under its CSP | checkout.js loads, Razorpay iframe opens, no CSP violations, no page errors | requests https://checkout.razorpay.com/v1/checkout.js, https://api.razorpay.com/v1/checkout/public, https://lumberjack.razorpay.com/v1/track, https://checkout-static-next.razorpay.com/build/57804717575cfbaa28f42f7afcb17d2967384cf2/v2-entry.modern.js; iframe=true; frames 1; CSP violations 0; page errors 0 | **PASS** | shot-2-checkout.png; console: none |
 | BR-2b | Razorpay Checkout modal renders the payment form | visible payment form | iframe visible=false; Razorpay /checkout/public answered 401 for the placeholder key | **BLOCKED** | Razorpay renders the form only for a valid Test Mode key |
 | BR-3 | Abandoned checkout (modal closed) leaves report locked | 'Payment was not completed' notice; report locked | notice x0; report body x0 | **BLOCKED** | Could not close the Razorpay modal opened with placeholder key; server-side abandoned/retry verified in unit tests |
-| BR-4 | TLI Payments dashboard shows payment and email delivery history | price, statuses, txn ids, both deliveries Sent incl. attempt counts, awaiting list, resend controls | price=true testBadge=true refunded=true paid=true txn=true sent=true attempts=true awaiting=true resendButtons=true | **PASS** | shot-4-payments-dashboard.png |
+| BR-4 | CloudE5 Payments dashboard shows payment and email delivery history | price, statuses, txn ids, both deliveries Sent incl. attempt counts, awaiting list, resend controls | price=true testBadge=true refunded=true paid=true txn=true sent=true attempts=true awaiting=true resendButtons=true | **PASS** | shot-4-payments-dashboard.png |
 | BR-5 | Payments dashboard status filter | REFUNDED filter shows only the refunded order | rows 1; PAID order shown x0 | **PASS** |  |
-| BR-6 | Customer cannot open the TLI Payments dashboard | redirected away | landed on /dashboard/assessments/9c39a2f8-b257-4f38-83a4-62556929203b/questionnaire | **PASS** |  |
+| BR-6 | Customer cannot open the CloudE5 Payments dashboard | redirected away | landed on /dashboard/assessments/9c39a2f8-b257-4f38-83a4-62556929203b/questionnaire | **PASS** |  |
 | E2E-1..6 | Playwright suite (registration, email verification via Mailpit, onboarding, questionnaire, findings lock, 2FA, phone/tablet layouts) | 6 passed | 6 passed (desktop, mobile, tablet) on the final staging build | **PASS** (6) | `E2E_BASE_URL=http://localhost:3300 npm run test:e2e` |
 | BLK-1 | Checkout popups and bank 3-D Secure pages | Bank page opens and completes | Not runnable: needs a real Test Mode order and Razorpay test card | **BLOCKED** | Requires real `rzp_test_` keys |
 
@@ -107,7 +107,7 @@ run verifies it with rendered headings (LOCK-*, UNL-1, UNL-2, SEC-3).
 | 11 | Payment unlocks the correct report and findings | PASS (UNL-1, UNL-3) |
 | 12 | Other organisation blocked | PASS (UNL-2) |
 | 13 | Full refund re-locks | PASS (REF-1, simulated refund webhook) |
-| 14 | Email to customer and TLI assessor | PASS (MAIL-1..3, Mailpit; real inbox delivery not tested) |
+| 14 | Email to customer and CloudE5 assessor | PASS (MAIL-1..3, Mailpit; real inbox delivery not tested) |
 | 15 | Email provider failure and retry | PASS after fix (MAIL-4..7) |
 | 16 | Playwright with Docker + Mailpit | PASS 6/6 |
 | 17 | Payments dashboard history | PASS (BR-4, BR-5, BR-6) |

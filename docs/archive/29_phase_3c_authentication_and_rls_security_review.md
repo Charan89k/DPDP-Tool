@@ -1,6 +1,6 @@
 # 29. Phase 3C.1 — Authentication, Session, RBAC & RLS Security Gate Review
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Milestone:** Phase 3C.1 Security Gate & Remediation  
 **Author:** Principal Application Security Architect & Senior Backend Engineer  
 **Date:** October 2026  
@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Review Scope
 
-This milestone conducted a rigorous, evidence-based application security audit of the **Phase 3C** implementation in the **TLI DPDP Compliance Gap Analysis Tool** (`/home/charan/Documents/DPDP Tool`).
+This milestone conducted a rigorous, evidence-based application security audit of the **Phase 3C** implementation in the **CloudE5 DPDP Compliance Gap Analysis Tool** (`/home/charan/Documents/DPDP Tool`).
 
 The audit reviewed frontend components, server-side authentication flows, session encryption, RBAC matrix definitions, API route guards, and live PostgreSQL Row-Level Security (RLS) execution pipelines. Every security assumption was subjected to automated verification, adversarial testing, and static analysis.
 
@@ -85,7 +85,7 @@ The following security-critical files and boundaries were inspected in detail:
      - Verifies user exists and belongs to the specified tenant.
      - Verifies `is_active = true` and `tenant_status = 'ACTIVE'`.
      - Verifies user's database role matches `context.role`.
-     - Verifies `TLI_SUPER_ADMIN` belongs strictly to a `TLI` advisory tenant.
+     - Verifies `TLI_SUPER_ADMIN` belongs strictly to a `CloudE5` advisory tenant.
      - Only after database verification does it bind `app.current_user_role`.
   4. **Fail-Closed Cleanup**: In `finally`, executes `RESET ALL; RESET ROLE; DISCARD TEMP;`. If cleanup encounters any error, `client.release(err)` is invoked to force `pg` to destroy and purge the contaminated connection from the pool.
 - **Regression Test**: Added automated tests verifying that forged roles, forged tenant IDs, deactivated users, and exception paths fail closed and leave zero leaked context on reused pool connections.
@@ -123,7 +123,7 @@ Ran 24 automated tests across 3 test suites:
 
 ▶ Phase 3C: RBAC Matrix & Role Permissions
   ✔ should verify 7 defined application roles (0.30ms)
-  ✔ should enforce TLI consultant review permissions (0.12ms)
+  ✔ should enforce CloudE5 consultant review permissions (0.12ms)
   ✔ should enforce finalization authority (DEC-01) (0.10ms)
   ✔ should block CLIENT_VIEWER from uploading evidence (0.10ms)
   ✔ should allow cross-tenant inspection only to TLI_SUPER_ADMIN (0.09ms)

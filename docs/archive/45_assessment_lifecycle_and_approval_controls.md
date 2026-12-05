@@ -1,4 +1,4 @@
-# Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool
+# CloudE5 DPDP Compliance Gap Analysis Tool
 ## Phase 3D.5 Implementation Report: Assessment Lifecycle and Approval Controls
 
 **Document Reference:** `docs/archive/45_assessment_lifecycle_and_approval_controls.md`  
@@ -23,7 +23,7 @@
 
 ### Executive Summary
 
-In accordance with Phase 3D.5 requirements, this milestone implements the authoritative end-to-end **Assessment Lifecycle and Approval Control Architecture** for the Truth Labs International (TLI) Digital Personal Data Protection (DPDP) Compliance Gap Analysis Platform.
+In accordance with Phase 3D.5 requirements, this milestone implements the authoritative end-to-end **Assessment Lifecycle and Approval Control Architecture** for the CloudE5 Digital Personal Data Protection (DPDP) Compliance Gap Analysis Platform.
 
 The implementation strictly operationalizes the **canonical 14-state machine** defined in `docs/reference/09_unresolved_decisions_and_tl_assumptions.md`, `docs/reference/03_assessment_workflow_and_state_machine.md`, and `docs/archive/31_phase_3d_assessment_workflow_implementation_plan.md`. Every lifecycle state transition is explicitly authorized by Role-Based Access Control (RBAC), validated by deterministic precondition guards, recorded to an append-only forensic audit trail, and enforced at the PostgreSQL database kernel level via Row-Level Security (RLS) policies and tamper-resistance triggers.
 
@@ -46,7 +46,7 @@ In adherence to system specifications, the platform uses exactly 14 canonical st
 │ SCOPE_LOCKED  │ Scope Confirmed         │ Engagement scope finalized and locked by Lead.    │
 │ DATA_GATHERING│ Data Gathering Active   │ Client completing 60 questions & uploading proof.  │
 │ SUBMITTED_FOR_REVIEW │ Submitted for Review│ Client locked questionnaire; awaiting evaluation. │
-│ UNDER_REVIEW  │ Under Assessor Review   │ TLI Assessors evaluating responses and evidence.   │
+│ UNDER_REVIEW  │ Under Assessor Review   │ CloudE5 Assessors evaluating responses and evidence.   │
 │ CLARIFICATION_PENDING │ Clarification Requested│ Questions returned to client with queries. │
 │ REVIEW_COMPLETED │ Assessor Review Done │ All 60 controls evaluated and exclusions verified. │
 │ DRAFT_REPORT_GENERATED │ Draft Report Ready │ System draft gap report and scoring compiled.   │
@@ -154,7 +154,7 @@ Validation rules are evaluated by `validateTransitionGuards()` in `lib/lifecycle
 #### Guard 2: Submission Withdrawal Gate (`SUBMITTED_FOR_REVIEW` $\rightarrow$ `DATA_GATHERING`)
 - A Client Admin is allowed to withdraw a submitted assessment back to `DATA_GATHERING` only if no assessor has started evaluating it.
 - If any record exists in `questionnaire_assessor_reviews` with a recorded decision or review comment, withdrawal is blocked with:
-  > *"Cannot withdraw submission: Assessor review has already commenced. Please coordinate with your TLI Lead Consultant."*
+  > *"Cannot withdraw submission: Assessor review has already commenced. Please coordinate with your CloudE5 Lead Consultant."*
 
 #### Guard 3: Clarification Thread Gating
 - Transitioning to `REVIEW_COMPLETED` is rejected if there are open clarification threads (`status = 'OPEN'`) in `evidence_clarification_threads`. All threads must be marked `RESOLVED` or `CLOSED`.
@@ -261,7 +261,7 @@ The lifecycle management interface is provided by `components/lifecycle/Assessme
    - Interactive audit history drawer displaying the immutable timeline of state transitions.
 2. **Client Assessment Summary View** (`components/questionnaire/AssessmentSummaryView.tsx`):
    - Real-time status indicator.
-   - Client submission buttons (`Submit for TLI Review`, `Withdraw Submission`).
+   - Client submission buttons (`Submit for CloudE5 Review`, `Withdraw Submission`).
    - Clear guidance on prerequisite completion (answered questions, justification for exclusions).
 
 ---

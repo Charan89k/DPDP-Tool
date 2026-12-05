@@ -71,7 +71,7 @@ To satisfy Section 16 of the DPDPA 2023 and protect sensitive client compliance 
 | Cloud Provider | Target Regions | Supported Services | Assessment & Trade-offs |
 |---|---|---|---|
 | **Amazon Web Services (AWS)** | `ap-south-1` (Mumbai)<br/>`ap-south-2` (Hyderabad) | RDS PostgreSQL, S3, KMS, WAF, SES | **Recommended Default**: Mature sovereign compliance features, native S3 Object Lock for WORM compliance, multi-AZ failover between Mumbai and Hyderabad. |
-| **Microsoft Azure** | Central India (Pune)<br/>South India (Chennai) | Azure Database for PostgreSQL, Azure Blob Storage (S3 API), Key Vault | **Viable Alternative**: Excellent enterprise Active Directory integration; suitable if TLI or major clients have an existing Azure Enterprise Agreement. |
+| **Microsoft Azure** | Central India (Pune)<br/>South India (Chennai) | Azure Database for PostgreSQL, Azure Blob Storage (S3 API), Key Vault | **Viable Alternative**: Excellent enterprise Active Directory integration; suitable if CloudE5 or major clients have an existing Azure Enterprise Agreement. |
 | **Google Cloud (GCP)** | `asia-south1` (Mumbai)<br/>`asia-south2` (Delhi) | Cloud SQL PostgreSQL, Cloud Storage, KMS | **Viable Alternative**: Strong data analytics tooling. |
 | **Indian Sovereign Clouds (Yotta, CtrlS, E2E)** | Pan-India Data Centers (Navi Mumbai, Noida) | Managed Kubernetes, Hosted PostgreSQL, S3-compatible Ceph/MinIO | **High-Sovereignty Option**: 100% Indian ownership. Slightly higher self-management overhead for managed database and object storage services. |
 

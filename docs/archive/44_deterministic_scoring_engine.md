@@ -1,4 +1,4 @@
-# Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool
+# CloudE5 DPDP Compliance Gap Analysis Tool
 ## Phase 3D.4 Implementation Report: Deterministic Scoring Engine
 
 **Document Reference:** `docs/archive/44_deterministic_scoring_engine.md`  
@@ -19,10 +19,10 @@
 
 ### Executive Summary
 
-In accordance with Phase 3D.4 requirements for the Truth Labs International (TLI) Digital Personal Data Protection (DPDP) Compliance Gap Analysis Platform, this milestone delivers a pure, deterministic, and cryptographically verifiable **Scoring Engine** for the 60-question canonical assessment.
+In accordance with Phase 3D.4 requirements for the CloudE5 Digital Personal Data Protection (DPDP) Compliance Gap Analysis Platform, this milestone delivers a pure, deterministic, and cryptographically verifiable **Scoring Engine** for the 60-question canonical assessment.
 
 The engine strictly implements the **non-compensatory dual-metric governance model** established in decisions `DEC-01`, `DEC-08`, `DEC-09`, and `DEC-10`:
-1. Technical calculations are decoupled from official compliance determinations. Numeric scores are labeled as **provisional engineering diagnostic measures** (`methodologyStatus: 'PROVISIONAL_PENDING_APPROVAL'`, `isOfficialScore: false`) pending formal methodology ratification by TLI Executive Leadership.
+1. Technical calculations are decoupled from official compliance determinations. Numeric scores are labeled as **provisional engineering diagnostic measures** (`methodologyStatus: 'PROVISIONAL_PENDING_APPROVAL'`, `isOfficialScore: false`) pending formal methodology ratification by CloudE5 Executive Leadership.
 2. Four measures are reported as strictly independent metrics: **Assessment Completeness**, **Response Coverage**, **Evidence Coverage**, and **Indicative Readiness Score**.
 3. Exception states (`Unknown / not verified`, unapproved exclusions, and unmapped questions) are handled with explicit governance rules rather than silent mathematical assumptions.
 4. An overall percentage readiness score never obscures individual statutory deficits or Section 33 penalty exposures.
@@ -33,7 +33,7 @@ The engine strictly implements the **non-compensatory dual-metric governance mod
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        TLI DPDP METHODOLOGY GOVERNANCE BOUNDARY                        │
+│                        CloudE5 DPDP METHODOLOGY GOVERNANCE BOUNDARY                        │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │  STATUS: PROVISIONAL_PENDING_APPROVAL (DEC-08, DEC-09)                                 │
 │  OFFICIAL SCORE STATUS: FALSE                                                          │
@@ -57,7 +57,7 @@ In adherence to the decision register (`docs/reference/09_unresolved_decisions_a
 - `methodologyStatus: "PROVISIONAL_PENDING_APPROVAL"`
 - `isOfficialScore: false`
 - The mandatory statutory legal disclaimer:
-  > *"IMPORTANT LEGAL NOTICE AND DISCLAIMER: This evaluation represents an independent professional advisory gap analysis conducted by Truth Labs International (TLI) based strictly upon questionnaire representations and supporting evidence provided. This document does NOT constitute a legal certification of statutory compliance, an immunity certificate, nor an endorsement by the Data Protection Board of India (DPBI) or the Central Government. Under the Digital Personal Data Protection Act, 2023, compliance is a continuous, non-compensatory legal duty of the Data Fiduciary. In accordance with TLI governance decisions DEC-01, DEC-08, and DEC-10, numeric scores are indicative engineering diagnostic measures under provisional model SCORING-V1-PROVISIONAL pending formal methodology ratification."*
+  > *"IMPORTANT LEGAL NOTICE AND DISCLAIMER: This evaluation represents an independent professional advisory gap analysis conducted by CloudE5 based strictly upon questionnaire representations and supporting evidence provided. This document does NOT constitute a legal certification of statutory compliance, an immunity certificate, nor an endorsement by the Data Protection Board of India (DPBI) or the Central Government. Under the Digital Personal Data Protection Act, 2023, compliance is a continuous, non-compensatory legal duty of the Data Fiduciary. In accordance with CloudE5 governance decisions DEC-01, DEC-08, and DEC-10, numeric scores are indicative engineering diagnostic measures under provisional model SCORING-V1-PROVISIONAL pending formal methodology ratification."*
 - Section 28(2) statutory mitigating factor reminders emphasizing that statutory penalty figures represent maximum ceiling thresholds, not automatic fines.
 
 #### 2. The Four Strictly Independent Measures
@@ -118,7 +118,7 @@ To eliminate misleading aggregations where progress, evidence, or responses are 
 #### 2. Dual-Gate Exclusion Mechanism for 'Not applicable'
 In accordance with kernel constraints in `migrations/008_assessment_questionnaire_responses.sql`, `Not applicable` choices must satisfy both conditions:
 1. **Respondent Justification Gate:** Must contain non-empty written justification (`commentsAndJustification.length > 0`).
-2. **Assessor Verification Gate:** Must be verified and approved by an authorized TLI assessor (`questionnaire_assessor_reviews.review_status == 'EXCLUSION_VERIFIED'` or `isExclusionApproved == true`).
+2. **Assessor Verification Gate:** Must be verified and approved by an authorized CloudE5 assessor (`questionnaire_assessor_reviews.review_status == 'EXCLUSION_VERIFIED'` or `isExclusionApproved == true`).
 
 **Outcomes:**
 - **Approved Exclusion (`EXCLUDED_APPROVED`):** The question is excluded from scorable scope. The applicable denominator decreases (`totalApplicable = 60 - approvedExcluded`). Scored questions retain their true percentage.

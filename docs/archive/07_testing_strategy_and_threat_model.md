@@ -2,7 +2,7 @@
 
 ## 1. Security Threat Model (STRIDE Framework)
 
-The TLI DPDP Compliance Gap Analysis Tool stores sensitive corporate privacy deficits, cybersecurity weaknesses, and statutory liabilities across multiple commercial enterprises. If compromised, an attacker would gain an actionable vulnerability roadmap across all client organizations.
+The CloudE5 DPDP Compliance Gap Analysis Tool stores sensitive corporate privacy deficits, cybersecurity weaknesses, and statutory liabilities across multiple commercial enterprises. If compromised, an attacker would gain an actionable vulnerability roadmap across all client organizations.
 
 ```mermaid
 graph TD
@@ -39,7 +39,7 @@ graph TD
 | Threat Category | Specific Attack Vector | Potential Impact | Severity | Engineered Mitigation & Verification |
 |---|---|---|---|---|
 | **Spoofing** | JWT token theft, session hijacking, or credential stuffing. | Unauthorized access to client assessment data. | **High** | Password hashing via Argon2id (memory-hard, resistant to GPU attacks). Session cookies enforce `HttpOnly`, `Secure`, `SameSite=Strict`. Server-side token invalidation upon password reset or role change. Optional TOTP MFA. |
-| **Tampering** | Malicious client injecting modified reviewer scores or altering statutory deficit counts. | Falsified compliance posture; compromised audit integrity. | **Critical** | Database column isolation: client mutation endpoints reject reviewer fields. PostgreSQL RLS policies restrict update of reviewer columns to authorized TLI roles. Report issuance locks dataset and computes a cryptographic SHA-256 hash. |
+| **Tampering** | Malicious client injecting modified reviewer scores or altering statutory deficit counts. | Falsified compliance posture; compromised audit integrity. | **Critical** | Database column isolation: client mutation endpoints reject reviewer fields. PostgreSQL RLS policies restrict update of reviewer columns to authorized CloudE5 roles. Report issuance locks dataset and computes a cryptographic SHA-256 hash. |
 | **Tampering** | Polyglot file upload (executable script masked as a valid PDF). | Arbitrary code execution on reviewer workstation or server. | **High** | Multi-tier file inspection: MIME type allowlisting, file extension matching, and file header magic bytes verification (`%PDF-`, `PK\x03\x04`). S3 bucket enforces `Content-Disposition: attachment` to prevent inline browser execution. |
 | **Repudiation** | Consultant or client denying they approved a control exclusion, changed a score, or issued a report. | Inability to establish legal accountability in regulatory disputes. | **High** | Append-only `audit_logs` table records every state transition, user ID, tenant ID, action code, client IP address, user agent, and previous/new state JSON diffs. Application runtime has zero `DELETE` or `UPDATE` permissions on audit records. |
 | **Information Disclosure** | Cross-tenant data bleed via Insecure Direct Object References (IDOR) on assessment or evidence URLs. | Catastrophic leak of client vulnerability data across tenants. | **Critical** | Dual-layer isolation: Application-layer route guards verify tenant context before query dispatch. Database kernel enforces PostgreSQL Row-Level Security (RLS) on all tenant tables using transaction-local parameters (`set_config(..., true)`). |

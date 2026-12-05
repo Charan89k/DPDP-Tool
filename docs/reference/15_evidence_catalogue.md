@@ -1,6 +1,6 @@
 # 15. Evidence Catalogue and Verification Standards
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Framework Version:** `DPDPA-2023-V1.0`  
 **Deliverable Ref:** Phase 2 Evidence Catalogue & Verification Standards  
 **Status:** Canonical Standard — Version 1.0.0
@@ -592,7 +592,7 @@ To ensure forensic defensibility, the platform enforces strict evidentiary princ
 - **Description**: Executive-level risk exposure register quantifying organizational financial liability across the five Schedule penalty brackets based on identified compliance gaps.
 - **Linked Controls**: `TLI-DPDP-PEN-01`
 - **Purpose**: Establishes executive visibility over statutory monetary penalty exposure under Section 33 and the DPDPA Schedule (up to ₹250 Crore per breach).
-- **Acceptable Evidence Examples**: Enterprise risk register privacy addendum, Board Audit Committee compliance presentation, executive gap analysis exposure dashboard, or TLI Gap Analysis Report executive briefing.
+- **Acceptable Evidence Examples**: Enterprise risk register privacy addendum, Board Audit Committee compliance presentation, executive gap analysis exposure dashboard, or CloudE5 Gap Analysis Report executive briefing.
 - **Status**: Mandatory for all organisations.
 - **Acceptable Alternative Evidence**: Chief Risk Officer (CRO) quarterly regulatory liability assessment memo.
 - **Freshness Guidance**: Bi-annual executive review.
@@ -604,20 +604,20 @@ To ensure forensic defensibility, the platform enforces strict evidentiary princ
 - **Confidentiality Classification**: TIER-2 (Corporate Risk).
 - **Masking & Redaction Requirements**: Redact unapproved future budget allocations. Retain risk scores and exposure figures.
 - **Retention Considerations**: Retain for 3 years.
-- **Reviewer Guidance**: Cross-reference the exposure model with the output of the TLI Provisional Scoring and Risk Engine.
+- **Reviewer Guidance**: Cross-reference the exposure model with the output of the CloudE5 Provisional Scoring and Risk Engine.
 
 ---
 
 ## 4. Evidence Handling, Masking Standards & Review Protocols
 
 ### 4.1 Strict Masking & Safe Upload Protocols
-To satisfy TLI evidentiary integrity while preventing privacy violations, client organisations must follow strict pre-upload hygiene:
+To satisfy CloudE5 evidentiary integrity while preventing privacy violations, client organisations must follow strict pre-upload hygiene:
 1. **Zero Raw Sensitive Personal Identifiers**: Live government identity numbers (Aadhaar, PAN, Passport, Driving License) must **never** be uploaded. Where operational UI proof is required, synthetic test identifiers (`XXXX-XXXX-1234`, `TEST-PAN-001`) must be used.
 2. **Zero Production Credentials**: Database connection strings, API tokens, JWT secrets, TLS private keys, and passwords must be purged prior to submission.
 3. **Anonymized Operational Samples**: Where real operational tickets (DSARs, breach notifications) are submitted, Data Principal names, email addresses, and phone numbers must be redacted using permanent masking tools (blackout redaction, not transparent overlay).
 
-### 4.2 TLI Reviewer Evidence Sufficiency Checklist
-For every evidence submission, the TLI consultant must verify:
+### 4.2 CloudE5 Reviewer Evidence Sufficiency Checklist
+For every evidence submission, the CloudE5 consultant must verify:
 - [ ] **Authenticity**: Originates from an authorized corporate system, signed executive, or verifiable live environment.
 - [ ] **Current Relevance**: Satisfies the prescribed freshness guidance and reflects current operations.
 - [ ] **Direct Nexus**: Directly addresses the specific compliance question and statutory requirement of the linked control.

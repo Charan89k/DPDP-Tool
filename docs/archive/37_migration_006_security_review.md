@@ -86,7 +86,7 @@ Following Migration 007:
 ### Finding 4: Consultant Scoping strictly Gated by `assessment_assignments`
 - **Severity**: **NO FINDING (CLEAN)**
 - **Evidence**:
-  - A TLI Reviewer assigned to Alpha Healthcare but unassigned to Beta Express received 1 Alpha assessment and 0 Beta assessments.
+  - A CloudE5 Reviewer assigned to Alpha Healthcare but unassigned to Beta Express received 1 Alpha assessment and 0 Beta assessments.
   - Deleting an assignment record in `assessment_assignments` immediately revoked assessment, tenant, and user visibility (0 rows returned under live RLS).
   - Unauthenticated connections or unset session GUCs fail closed (0 rows returned).
 

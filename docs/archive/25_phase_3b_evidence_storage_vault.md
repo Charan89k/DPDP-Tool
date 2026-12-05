@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Milestone Objectives
 
-Phase 3B establishes the provider-neutral, S3-compatible **Evidence Storage Vault** for the Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool. Building on the PostgreSQL relational foundation completed in Phase 3A/3A.1, this milestone implements the secure storage tier required to handle sensitive client compliance artifacts (such as privacy notices, encryption architectures, consent flowcharts, and operational KYC samples).
+Phase 3B establishes the provider-neutral, S3-compatible **Evidence Storage Vault** for the CloudE5 DPDP Compliance Gap Analysis Tool. Building on the PostgreSQL relational foundation completed in Phase 3A/3A.1, this milestone implements the secure storage tier required to handle sensitive client compliance artifacts (such as privacy notices, encryption architectures, consent flowcharts, and operational KYC samples).
 
 ### Core Architectural Guarantees Delivered:
 1. **Provider-Neutral S3 Compatibility**: Interacts exclusively through an internal `StorageAdapter` interface, implemented via the official AWS Boto3 SDK using AWS Signature Version 4 (SigV4). Fully compatible with AWS S3, MinIO, Ceph, Cloudflare R2, and local test servers (Moto) without manual cryptographic signing.
@@ -225,7 +225,7 @@ Verification was performed using an automated test runner ([`scripts/test_eviden
 
 ```text
 ============================================================================
-  TLI DPDP Compliance Gap Analysis Tool — Phase 3B Test Suite
+  CloudE5 DPDP Compliance Gap Analysis Tool — Phase 3B Test Suite
   Evidence Storage Vault & Presigned S3 Infrastructure Verification
 ============================================================================
 PostgreSQL target: postgresql://postgres@127.0.0.1:54329/dpdp_test
@@ -354,12 +354,12 @@ python3 scripts/validate_phase2_data.py
 
 ## 9. Governance, Decisions & Production Readiness
 
-The following stakeholder governance items from canonical `docs/reference/09_unresolved_decisions_and_tl_assumptions.md` directly interface with the Evidence Storage Vault and remain documented pending formal TLI leadership sign-off:
+The following stakeholder governance items from canonical `docs/reference/09_unresolved_decisions_and_tl_assumptions.md` directly interface with the Evidence Storage Vault and remain documented pending formal CloudE5 leadership sign-off:
 
 1. **DEC-03 — Hosting Provider & Data Location**:
    - *Status*: Open stakeholder decision.
    - *Architecture Compliance*: Implementation is strictly provider-neutral (S3 API). The default region is configured to `ap-south-1` (Mumbai) as an architectural recommendation to satisfy Indian data residency obligations under Section 16 of the DPDP Act. Alternative sovereign Indian cloud targets (e.g., Yotta, CtrlS) or Azure Central India can be targeted without code changes.
-   - *Encryption Key Management*: S3 adapter supports SSE-KMS (`x-amz-server-side-encryption: aws:kms`). If TLI mandates Customer Managed Keys (CMK), the KMS key ID is passed via configuration. In the local test suite, Moto simulates server-side encryption.
+   - *Encryption Key Management*: S3 adapter supports SSE-KMS (`x-amz-server-side-encryption: aws:kms`). If CloudE5 mandates Customer Managed Keys (CMK), the KMS key ID is passed via configuration. In the local test suite, Moto simulates server-side encryption.
 
 2. **DEC-05 — Evidence Handling & PII Masking Policy**:
    - *Status*: Open stakeholder decision (Requires approval before production client onboarding).
@@ -371,7 +371,7 @@ The following stakeholder governance items from canonical `docs/reference/09_unr
 
 4. **DEC-07 — Data Retention & Historical Snapshot Immutability**:
    - *Status*: Open stakeholder decision.
-   - *Architecture Compliance*: The relational schema supports lifecycle states (`DELETION_PENDING`, `DELETED`), and `idx_evidence_pending_upload_expiry` enables automated GC of abandoned uploads. Production S3 bucket requires enabling WORM Object Lock in Compliance Mode for 5 years once TLI legal ratifies the retention schedule.
+   - *Architecture Compliance*: The relational schema supports lifecycle states (`DELETION_PENDING`, `DELETED`), and `idx_evidence_pending_upload_expiry` enables automated GC of abandoned uploads. Production S3 bucket requires enabling WORM Object Lock in Compliance Mode for 5 years once CloudE5 legal ratifies the retention schedule.
 
 ### Development Emulator vs. Production Reality Notice
 > [!NOTE]

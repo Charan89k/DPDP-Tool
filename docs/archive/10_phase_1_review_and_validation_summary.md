@@ -1,7 +1,7 @@
 # 10. Phase 1 Review, Architecture Validation and Requirements Refinement Summary
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
-**Client / Institution:** Truth Labs International (TLI)  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
+**Client / Institution:** CloudE5  
 **Deliverable Ref:** Phase 1 Review & Architecture Validation Report  
 **Date:** October 2026
 
@@ -74,8 +74,8 @@ All Phase 1 architectural documents in the repository have been inspected in ful
 ### Unverified Legal & Technical Assumptions (Requiring Stakeholder Sign-Off)
 1. **DPDP Rules Notification Details**: The operational details (breach notification timelines, parental consent mechanisms, DPBI filing forms) are governed by pending/draft DPDP Rules. *Assumption*: The control library will launch with the statutory Act foundation (`DPDPA-2023-V1.0`) and modularly ingest rules (`DPDPA-RULES-2025-V1.0`) once formally gazetted.
 2. **SDF Candidacy Criteria**: Central Government notification of Significant Data Fiduciaries is pending. *Assumption*: The tool provides consultative SDF candidacy tracking based on statutory indicators.
-3. **Cloud Infrastructure Choice**: *Assumption*: Targeting AWS `ap-south-1` (Mumbai) satisfies domestic data sovereignty under Section 16, subject to final TLI IT confirmation.
-4. **SaaS vs. Advisory Engagement Model**: *Assumption*: Assessments are consultant-led by TLI, with standalone client self-assessments deferred pending commercial confirmation.
+3. **Cloud Infrastructure Choice**: *Assumption*: Targeting AWS `ap-south-1` (Mumbai) satisfies domestic data sovereignty under Section 16, subject to final CloudE5 IT confirmation.
+4. **SaaS vs. Advisory Engagement Model**: *Assumption*: Assessments are consultant-led by CloudE5, with standalone client self-assessments deferred pending commercial confirmation.
 
 ---
 
@@ -151,22 +151,22 @@ Validated against real-world compliance advisory operations across 7 discrete ro
 
 ```mermaid
 stateDiagram-v2
-    [*] --> DRAFT : Created by TLI Lead
+    [*] --> DRAFT : Created by CloudE5 Lead
     DRAFT --> SCOPING : Scoping Initiated
-    SCOPING --> SCOPE_LOCKED : Exclusions Approved by TLI Lead
+    SCOPING --> SCOPE_LOCKED : Exclusions Approved by CloudE5 Lead
     SCOPE_LOCKED --> DATA_GATHERING : Dispatched to Client
     
     DATA_GATHERING --> SUBMITTED_FOR_REVIEW : Client Admin Submits (Full or Approved Partial)
     SUBMITTED_FOR_REVIEW --> DATA_GATHERING : Client Withdraws Submission (Pre-Audit)
-    SUBMITTED_FOR_REVIEW --> UNDER_REVIEW : TLI Reviewer Commences Audit
+    SUBMITTED_FOR_REVIEW --> UNDER_REVIEW : CloudE5 Reviewer Commences Audit
     
     UNDER_REVIEW --> CLARIFICATION_PENDING : Reviewer Flags Specific Controls
     CLARIFICATION_PENDING --> UNDER_REVIEW : Client Answers & Re-attaches Proof
-    UNDER_REVIEW --> DATA_GATHERING : TLI Lead Returns for Major Rework
+    UNDER_REVIEW --> DATA_GATHERING : CloudE5 Lead Returns for Major Rework
     
     UNDER_REVIEW --> REVIEW_COMPLETED : Applicable Controls Scored & Gaps Formulated
     REVIEW_COMPLETED --> DRAFT_REPORT_GENERATED : Automated Synthesis
-    DRAFT_REPORT_GENERATED --> LEAD_APPROVED : TLI Lead Consultant Peer Sign-off
+    DRAFT_REPORT_GENERATED --> LEAD_APPROVED : CloudE5 Lead Consultant Peer Sign-off
     DRAFT_REPORT_GENERATED --> UNDER_REVIEW : Returned for Finding Revisions
     
     LEAD_APPROVED --> FINAL_ISSUED : Frozen Dataset & SHA-256 Hash Generated
@@ -194,13 +194,13 @@ stateDiagram-v2
 | Decision Ref | Topic | Recommended Default | Blocker Status |
 |---|---|---|:---:|
 | **DEC-01** | Engagement Model | Consultant-Led Engagement Model (TLI-assisted). | No (Blocks Phase 3) |
-| **DEC-02** | Report Branding | TLI Forensic Branding Only (Client as Assessed Subject). | No (Blocks Phase 5) |
+| **DEC-02** | Report Branding | CloudE5 Forensic Branding Only (Client as Assessed Subject). | No (Blocks Phase 5) |
 | **DEC-03** | Cloud Hosting | AWS ap-south-1 (Mumbai) with Indian data sovereignty. | No (Blocks Phase 6) |
 | **DEC-04** | Authentication | Email/password (Argon2id) + TOTP MFA; SSO in Phase 3/4. | No |
 | **DEC-05** | Evidence Policy | Risk-based classification with mandatory masking standards. | **Yes** (Blocks Phase 2) |
 | **DEC-06** | Malware Scanning | AWS GuardDuty S3 Malware Protection for cloud production. | No (Blocks Phase 3) |
 | **DEC-07** | Data Retention | 5-Year retention with S3 Object Lock (WORM compliance). | No (Blocks Phase 5) |
-| **DEC-08** | Legal Ownership | TLI Legal Counsel formally signs off on seeded control library. | **Yes** (Blocks Phase 2) |
+| **DEC-08** | Legal Ownership | CloudE5 Legal Counsel formally signs off on seeded control library. | **Yes** (Blocks Phase 2) |
 | **DEC-09** | MVP Scope | Complete 6-phase canonical product roadmap. | **Yes** (Blocks Phase 2) |
 | **DEC-10** | Legal Disclaimer | Standard non-compensatory advisory disclaimer embedded on reports. | No (Blocks Phase 5) |
 

@@ -1,6 +1,6 @@
 # 13. Control-Library Data Dictionary and Schema
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Deliverable Ref:** Phase 2 Control-Library Data Dictionary & Schema Specification  
 **Status:** Canonical Standard — Version 1.0.0
 
@@ -9,7 +9,7 @@
 ## 1. Architectural Intent & Design Principles
 
 The Control Library schema is engineered to guarantee:
-1. **Source Traceability**: Every control maps to an explicit statutory section and rule without conflating statutory text with TLI advisory methodology.
+1. **Source Traceability**: Every control maps to an explicit statutory section and rule without conflating statutory text with CloudE5 advisory methodology.
 2. **Immutability & Stability**: `control_id` remains constant across versions (e.g., `TLI-DPDP-NOT-01`), while `control_version` tracks substantive revisions using Semantic Versioning (`MAJOR.MINOR.PATCH`).
 3. **Machine Readability**: Strict field types, defined enums, and JSON Schema definitions ensure interoperability between documentation, database seeding scripts, and automated test runners.
 
@@ -37,12 +37,12 @@ The Control Library schema is engineered to guarantee:
 | `implementation_expectations` | String | No | Markdown text | Concrete operational, procedural, or technical measures expected. |
 | `acceptable_evidence` | Array[String]| No | Array of `evidence_type_id`<br>Pattern: `^EVID-[A-Z]{3,4}-\d{2}$` | References to compatible items in the Evidence Catalogue. |
 | `evidence_limitations`| String | No | Markdown text | Common weaknesses, invalid forms of proof, and evidentiary boundary limitations. |
-| `assessment_guidance` | String | No | Markdown text | Guidance for TLI consultants evaluating responses and evidence. |
+| `assessment_guidance` | String | No | Markdown text | Guidance for CloudE5 consultants evaluating responses and evidence. |
 | `risk_guidance` | String | No | Markdown text | Statutory exposure, penalty bracket, and business risk if control is absent. |
 | `suggested_remediation` | String | No | Markdown text | Corrective and preventive actions (CAPA) recommended for gap closure. |
 | `related_control_ids` | Array[String]| Yes | Array of `control_id` | Cross-references to interdependent controls within the library. |
 | `legal_review_status`| Enum | No | `LEGAL_VERIFICATION_REQUIRED`, `PROVISIONAL_RESEARCH_COMPLETE`, `PENDING_TLI_LEGAL_COUNSEL_SIGN_OFF`, `APPROVED_BY_TLI_LEGAL` | Status of formal legal counsel review. |
-| `methodology_review_status` | Enum | No | `DRAFT`, `METHODOLOGY_REVIEW_PENDING`, `APPROVED_BY_TLI_METHODOLOGY_LEAD` | Status of forensic methodology review by TLI Advisory Lead. |
+| `methodology_review_status` | Enum | No | `DRAFT`, `METHODOLOGY_REVIEW_PENDING`, `APPROVED_BY_TLI_METHODOLOGY_LEAD` | Status of forensic methodology review by CloudE5 Advisory Lead. |
 | `review_notes` | String | Yes | Text | Comments from legal or methodology reviewers. |
 | `created_at` | Timestamp | No | ISO 8601 string | Timestamp of initial authoring. |
 | `updated_at` | Timestamp | No | ISO 8601 string | Timestamp of latest revision. |
@@ -57,7 +57,7 @@ The Control Library schema is engineered to guarantee:
 - `OFFICIAL_ORDER`: Official executive order (e.g., Removal of Difficulties Order 2026).
 - `OFFICIAL_GUIDANCE`: Official circular, advisory, or FAQ issued by MeitY or DPBI.
 - `DRAFT_CONSULTATION`: Unnotified draft proposals or public consultation papers.
-- `TLI_METHODOLOGY`: Advisory best practices originated by Truth Labs International.
+- `TLI_METHODOLOGY`: Advisory best practices originated by CloudE5.
 - `SECTORAL_REGULATION`: Binding sectoral directives preserved under Section 16(2) or Section 38(2) of DPDPA 2023 (e.g., RBI payment system data directive, CERT-In cybersecurity directions).
 
 ### 3.2 `commencement_status`
@@ -75,8 +75,8 @@ The Control Library schema is engineered to guarantee:
 ### 3.4 `legal_review_status`
 - `LEGAL_VERIFICATION_REQUIRED`: Initial research flag indicating legal ambiguity requiring counsel check.
 - `PROVISIONAL_RESEARCH_COMPLETE`: Engineering and privacy research complete; awaiting formal counsel review.
-- `PENDING_TLI_LEGAL_COUNSEL_SIGN_OFF`: Submitted to TLI legal reviewer queue.
-- `APPROVED_BY_TLI_LEGAL`: Formally approved and signed off by authorized TLI Legal Counsel.
+- `PENDING_TLI_LEGAL_COUNSEL_SIGN_OFF`: Submitted to CloudE5 legal reviewer queue.
+- `APPROVED_BY_TLI_LEGAL`: Formally approved and signed off by authorized CloudE5 Legal Counsel.
 
 ---
 
@@ -174,7 +174,7 @@ The Control Library schema is engineered to guarantee:
 ## 5. Architectural Decision: Framework-Level Response Options
 
 ### 5.1 Evaluation & Design Alternatives
-In designing the evaluation response model for the TLI tool, two architectural patterns were evaluated:
+In designing the evaluation response model for the CloudE5 tool, two architectural patterns were evaluated:
 1. **Alternative A (Embedded Per-Control Options)**: Duplicating a `response_options` array within each of the 30 individual control records in `data/dpdp_controls.json`.
 2. **Alternative B (Global Framework-Level Definition — ADOPTED)**: Defining standard response states globally at the framework level (`DPDPA-2023-V1.0`), documented in `docs/reference/16_assessment_and_review_guidance.md` Section 2 and enforced via database enum `assessment_response_state`.
 

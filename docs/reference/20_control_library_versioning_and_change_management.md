@@ -1,6 +1,6 @@
 # 20. Control-Library Versioning and Change Management Procedure
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Framework Version:** `DPDPA-2023-V1.0`  
 **Deliverable Ref:** Phase 2 Control-Library Versioning & Change Management  
 **Status:** Canonical Standard — Version 1.0.0
@@ -11,12 +11,12 @@
 
 The legal framework and operational standards governing data protection evolve through legislative amendments, central rules notifications, judicial precedents, and regulatory advisories. 
 
-To maintain forensic reproducibility and defensibility, the TLI platform enforces three versioning principles:
+To maintain forensic reproducibility and defensibility, the CloudE5 platform enforces three versioning principles:
 1. **Historical Immutability**: Once an assessment is issued or initiated under a specific control library version, **that assessment is permanently bound to that version**. Updates to the global library do not retroactively alter the questions, weights, or scoring rules of past assessments.
 2. **Stable Identifiers, Versioned Definitions**:
    - `control_id` is permanent and invariant (e.g., `TLI-DPDP-NOT-01`).
    - `control_version` tracks substantive edits using Semantic Versioning (`MAJOR.MINOR.PATCH`).
-3. **Controlled Version Transitions**: Active in-flight assessments can migrate to a newly published library version **only through an explicit, auditable migration workflow** approved by the assigned TLI Lead Consultant.
+3. **Controlled Version Transitions**: Active in-flight assessments can migrate to a newly published library version **only through an explicit, auditable migration workflow** approved by the assigned CloudE5 Lead Consultant.
 
 ---
 
@@ -28,7 +28,7 @@ Each control definition in the library progresses through an auditable lifecycle
 stateDiagram-v2
     [*] --> DRAFT : Authored by Privacy Analyst
     DRAFT --> UNDER_REVIEW : Submitted for Legal Review
-    UNDER_REVIEW --> APPROVED : Signed off by TLI Legal Counsel
+    UNDER_REVIEW --> APPROVED : Signed off by CloudE5 Legal Counsel
     UNDER_REVIEW --> DRAFT : Returned for Legal Revision
     
     APPROVED --> DEPRECATED : Flagged for Phased Retirement
@@ -39,7 +39,7 @@ stateDiagram-v2
 
 ### State Definitions
 1. `DRAFT`: Newly authored or revised control definition in development. Cannot be bound to client assessments.
-2. `UNDER_REVIEW`: Locked definition undergoing formal statutory review by TLI Legal Counsel and Methodology Leads.
+2. `UNDER_REVIEW`: Locked definition undergoing formal statutory review by CloudE5 Legal Counsel and Methodology Leads.
 3. `APPROVED`: Officially approved, immutable control version published in an active framework release (`framework_versions`). Available for client engagements.
 4. `DEPRECATED`: Active in existing engagements but flagged for retirement in future assessments due to legal amendments.
 5. `SUPERSEDED`: Formally replaced by a newer version (e.g., `v1.0.0` superseded by `v2.0.0`). Retained in the database for historical assessment reproducibility.

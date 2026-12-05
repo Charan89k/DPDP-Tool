@@ -1,6 +1,6 @@
 # 23. Phase 3A — Database Foundation, Migrations, and Synthetic Seed Data Implementation Report
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Milestone:** Phase 3A Technical Deliverable  
 **Author:** Principal Software Architect, Senior Backend Engineer & Database Security Engineer  
 **Date:** October 2026  
@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Architectural Scope
 
-Phase 3A establishes the production-grade PostgreSQL database foundation, version-controlled migrations, database-enforced multi-tenant isolation policies, canonical legal control catalog ingestion, and synthetic development fixtures for the Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool.
+Phase 3A establishes the production-grade PostgreSQL database foundation, version-controlled migrations, database-enforced multi-tenant isolation policies, canonical legal control catalog ingestion, and synthetic development fixtures for the CloudE5 DPDP Compliance Gap Analysis Tool.
 
 This milestone translates the refined architectural blueprints from Phase 1 (`docs/04`, `docs/05`, `docs/06`) and the verified Phase 2 legal assets (`data/legal_sources.json`, `data/dpdp_controls.json`, `data/evidence_catalogue.json`) into an executable, hardened database schema.
 
@@ -20,7 +20,7 @@ This milestone translates the refined architectural blueprints from Phase 1 (`do
 3. **Transaction-Scoped Fail-Closed Isolation**: Session context functions (`app_current_tenant_id()`, `app_current_user_id()`, `app_current_user_role()`) safely catch unset, null, or malformed parameters, guaranteeing strict fail-closed security (zero rows returned).
 4. **Forensic Immutability Triggers**: Kernel-level PL/pgSQL triggers block `UPDATE` and `DELETE` operations on append-only audit and history tables (`audit_logs`, `control_response_history`, `report_snapshots`).
 5. **Deterministic Canonical Seed Migration**: Ingests all 7 primary legal sources, 13 control domains, 30 DPDP controls, and 27 evidence definitions with 100% referential integrity and idempotency.
-6. **Multi-Tenant Synthetic Fixtures**: Fictional, realistic development dataset establishing 3 distinct tenants (TLI Advisory, Alpha Healthcare SDF, Beta Express Non-SDF), 9 users across all 7 RBAC roles, RoPA activities, active assessments, response revisions, evidence metadata, and remediation tasks.
+6. **Multi-Tenant Synthetic Fixtures**: Fictional, realistic development dataset establishing 3 distinct tenants (CloudE5 Advisory, Alpha Healthcare SDF, Beta Express Non-SDF), 9 users across all 7 RBAC roles, RoPA activities, active assessments, response revisions, evidence metadata, and remediation tasks.
 7. **Automated Validation & Test Runner**: Automated test suite (`scripts/test_database_rls.py`) executing 9 static validation checks (100% pass) and providing an automated runner for live PostgreSQL RLS boundary tests.
 
 ---
@@ -170,7 +170,7 @@ migrations/
 ├── 001_initial_schema.sql         # Core DDL, types, UUIDv7, tables, foreign keys, triggers
 ├── 002_rls_and_security.sql       # Roles, least-privilege grants, fail-closed helpers, RLS policies
 ├── 003_seed_canonical_library.sql # Framework v1.0, scoring model, 7 sources, 13 domains, 30 controls, 27 evidence types
-└── 004_seed_synthetic_data.sql    # Multi-tenant test fixtures (TLI, Alpha Healthcare, Beta Express)
+└── 004_seed_synthetic_data.sql    # Multi-tenant test fixtures (CloudE5, Alpha Healthcare, Beta Express)
 ```
 
 ### 4.1 Migration Tracking & Checksum Validation
@@ -192,8 +192,8 @@ On each run, `scripts/migrate.py` verifies the SHA-256 hash of each file on disk
 `migrations/004_seed_synthetic_data.sql` populates safe, realistic synthetic fixtures for local development and integration testing. All organizations, personas, and artifacts are entirely fictional.
 
 ### 5.1 Seed Tenants
-1. **Truth Labs International Advisory** (`slug = truth-labs-advisory`):
-   - Tenant Type: `TLI`
+1. **CloudE5 Advisory** (`slug = truth-labs-advisory`):
+   - Tenant Type: `CloudE5`
    - Purpose: Primary advisory organization hosting lead auditors and review consultants.
 2. **Alpha Healthcare Technologies Pvt Ltd** (`slug = alpha-healthcare`):
    - Tenant Type: `CLIENT`
@@ -207,9 +207,9 @@ On each run, `scripts/migrate.py` verifies the SHA-256 hash of each file on disk
 ### 5.2 Synthetic Users & Personas
 | Email | Organization | Role | Purpose |
 |---|---|---|---|
-| `admin@truthlabs.in` | TLI Advisory | `TLI_SUPER_ADMIN` | Platform administration & tenant provisioning |
-| `lead.consultant@truthlabs.in` | TLI Advisory | `TLI_LEAD_CONSULTANT` | Assessment lead & engagement approval |
-| `reviewer.privacy@truthlabs.in` | TLI Advisory | `TLI_REVIEWER` | Evidence verification & clarification reviewer |
+| `admin@truthlabs.in` | CloudE5 Advisory | `TLI_SUPER_ADMIN` | Platform administration & tenant provisioning |
+| `lead.consultant@truthlabs.in` | CloudE5 Advisory | `TLI_LEAD_CONSULTANT` | Assessment lead & engagement approval |
+| `reviewer.privacy@truthlabs.in` | CloudE5 Advisory | `TLI_REVIEWER` | Evidence verification & clarification reviewer |
 | `admin@alphahealth.example.com` | Alpha Healthcare | `CLIENT_ADMIN` | Tenant administration & user management |
 | `clinical.lead@alphahealth.example.com` | Alpha Healthcare | `CLIENT_BU_LEAD` | Engagement coordination & scoping approval |
 | `eng.contributor@alphahealth.example.com` | Alpha Healthcare | `CLIENT_CONTRIBUTOR` | Response drafting & evidence uploads |
@@ -239,7 +239,7 @@ The automated test runner (`scripts/test_database_rls.py`) executed static analy
 
 ```text
 ============================================================================
-  TLI DPDP Compliance Gap Analysis Tool — Phase 3A Test Suite
+  CloudE5 DPDP Compliance Gap Analysis Tool — Phase 3A Test Suite
 ============================================================================
 
 [Phase 3A Static Schema & Policy Validation]
@@ -251,7 +251,7 @@ The automated test runner (`scripts/test_database_rls.py`) executed static analy
   [PASS] Fail-Closed Helper Functions             : Safe context extractors defined with exception handlers
   [PASS] App User Role Privilege Restriction      : dpdp_app_user created with NOSUPERUSER and NOBYPASSRLS
   [PASS] Canonical Library Seed Integrity         : 7 sources, 13 domains, 30 controls, 27 evidence types seeded
-  [PASS] Synthetic Seed Multi-Tenant Fixtures     : Configured TLI advisory tenant + Alpha Healthcare + Beta Express
+  [PASS] Synthetic Seed Multi-Tenant Fixtures     : Configured CloudE5 advisory tenant + Alpha Healthcare + Beta Express
 
 Static Validation Summary: 9/9 checks passed (100%).
 ```
@@ -294,7 +294,7 @@ python3 scripts/test_database_rls.py --database-url=postgresql://dpdp_migration_
 
 ### 8.1 Status of Pending Decisions
 - **DEC-05 (SDF Designation Criteria)**: Schema supports Significant Data Fiduciary classification via `tenants.is_sdf BOOLEAN` and control filtering via `controls.is_sdf_only BOOLEAN`. Provisional assumption remains active pending MeitY SDF notification.
-- **DEC-08 (Provisional Legal Review)**: All 30 controls record `legal_review_status = 'PROVISIONAL_RESEARCH_COMPLETE'` and `review_notes = 'Awaiting final TLI legal review under DEC-08'`. No claim of certified legal compliance is made.
+- **DEC-08 (Provisional Legal Review)**: All 30 controls record `legal_review_status = 'PROVISIONAL_RESEARCH_COMPLETE'` and `review_notes = 'Awaiting final CloudE5 legal review under DEC-08'`. No claim of certified legal compliance is made.
 - **DEC-09 (Evidence Storage Vault Hosting)**: Schema records S3 bucket, key, and SHA-256 hash metadata without hardcoding proprietary vendor APIs. Ready for Phase 3B presigned URL integration.
 
 ### 8.2 Phase 3A Sign-Off Recommendation
