@@ -199,7 +199,10 @@ export function ReportPaymentPanel({ assessmentId, engagementCode, view }: Repor
             <div className="text-2xl font-bold text-slate-900">{view.pricePaise ? formatInr(view.pricePaise) : "Price not set"}</div>
           </div>
           {view.canPay && view.paymentLink ? (
-            pendingLink ? (
+            // No price yet: do not send the customer to pay an amount the platform cannot match.
+            !view.pricePaise ? (
+              <p className="text-sm text-amber-800">Payment opens once CloudE5 has set the report price. Please contact CloudE5.</p>
+            ) : pendingLink ? (
               <p className="text-sm text-slate-700">
                 Payment <span className="font-mono">{pendingLink.razorpayPaymentId}</span> is awaiting confirmation by CloudE5. The report unlocks and is emailed to you once it is confirmed.
               </p>
