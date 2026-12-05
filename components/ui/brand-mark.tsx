@@ -14,9 +14,9 @@ const SIZES = {
 };
 
 /**
- * CloudE5 brand mark: the company logo's cloud outline with a cube in front of it, and the
- * CloudE5 wordmark. `variant` selects colours for dark (navy) or light backgrounds.
- * The same emblem is the browser icon (app/icon.svg).
+ * CloudE5 brand mark: the company logo's cloud-and-cube emblem (public/cloude5-emblem.png) and the
+ * CloudE5 wordmark. On dark (navy) backgrounds the emblem sits on a white tile so the grey cloud stays
+ * visible. The same emblem is the browser icon (app/icon.png).
  */
 export function BrandMark({
   variant = "light",
@@ -29,18 +29,13 @@ export function BrandMark({
 
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <svg viewBox="2 4 44 36" className={`${s.mark} flex-shrink-0`} aria-hidden="true">
-        <path
-          d="M13 30.5a6.5 6.5 0 0 1-.9-12.94A9.8 9.8 0 0 1 30.6 13a7.6 7.6 0 0 1 8.9 6.3A5.7 5.7 0 0 1 36.5 30.5Z"
-          fill="none"
-          stroke={isDark ? "#CBD5E1" : "#334155"}
-          strokeWidth="2.6"
-          strokeLinejoin="round"
-        />
-        <path d="M24 17.2 33.4 22.6v10.8L24 38.8l-9.4-5.4V22.6Z" fill="#3B7DD8" />
-        <path d="M24 21.2 30 24.6v6.8L24 34.8l-6-3.4v-6.8Z" fill="#FFFFFF" />
-        <path d="M18 24.6 24 28l6-3.4M24 28v6.8" fill="none" stroke="#3B7DD8" strokeWidth="1.7" strokeLinejoin="round" />
-      </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element -- small static logo, no optimisation needed */}
+      <img
+        src="/cloude5-emblem.png"
+        alt=""
+        aria-hidden="true"
+        className={`${s.mark} flex-shrink-0 object-contain ${isDark ? "rounded-lg bg-white p-1" : ""}`}
+      />
       <span className="flex flex-col leading-none">
         <span
           className={`${s.word} font-bold tracking-tight ${isDark ? "text-white" : "text-[#0B192C]"}`}
