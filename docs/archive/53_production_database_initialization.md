@@ -1,4 +1,4 @@
-# TLI DPDP Platform — Phase 9: Production Database Initialization & Deployment Readiness
+# CloudE5 DPDP Platform — Phase 9: Production Database Initialization & Deployment Readiness
 
 **Document Reference:** `docs/archive/53_production_database_initialization.md`  
 **Classification:** Operational Security & Database Initialization Plan  
@@ -102,7 +102,7 @@ All 14 migrations execute in strict alphanumeric order. Each migration builds on
 | **001** | `001_initial_schema.sql` | `pgcrypto` extension, `generate_uuid_v7()`, 23 core tables, custom enums (`tenant_type`, `user_role`, `assessment_status`), immutability triggers on audit/history tables. | Baseline |
 | **002** | `002_rls_and_security.sql` | `dpdp_app_user` least-privilege role, RLS enabled & forced on all tenant tables, context resolution helper functions (`app_current_tenant_id()`, `app_current_user_id()`, `app_current_user_role()`). | `001` |
 | **003** | `003_seed_canonical_library.sql` | Seeds 7 legal sources, framework version 1.0.0, 13 control domains, 30 canonical controls, 27 evidence types, and default scoring model. | `001`, `002` |
-| **004** | `004_seed_synthetic_data.sql` | Seeds synthetic multi-tenant test fixtures: TLI Advisory tenant (`000000000001`), Alpha Healthcare (SDF), Beta Express (Non-SDF), synthetic users (with `SYNTHETIC_SEED_HASH`), and demo assessments. | `001`, `002`, `003` |
+| **004** | `004_seed_synthetic_data.sql` | Seeds synthetic multi-tenant test fixtures: CloudE5 Advisory tenant (`000000000001`), Alpha Healthcare (SDF), Beta Express (Non-SDF), synthetic users (with `SYNTHETIC_SEED_HASH`), and demo assessments. | `001`, `002`, `003` |
 | **005** | `005_evidence_vault_lifecycle.sql` | Expands evidence vault with `storage_key`, `sha256_hash`, `scan_status`, and quarantine state flags. | `001`, `002` |
 | **006** | `006_consultant_tenant_rls_policy.sql` | Scopes consultant tenant access policies for multi-tenant assessment reviews. | `001`, `002` |
 | **007** | `007_remediate_consultant_write_boundary.sql` | Hardens consultant policies to prevent unauthorized writes to client tenant records. | `006` |
@@ -181,7 +181,7 @@ npm run provision:accounts -- --target=production --database-url="$TARGET_DATABA
 *Execution Details:*
 - Validates that `tenants`, `users`, and `schema_migrations` exist.
 - Upgrades `admin@truthlabs.in` with a fresh 28-character cryptographically secure bcrypt password (`TLI_SUPER_ADMIN`).
-- Provisions `TLI Demo Customer` and `demo.admin@tlidemo.example` (`CLIENT_ADMIN`).
+- Provisions `CloudE5 Demo Customer` and `demo.admin@tlidemo.example` (`CLIENT_ADMIN`).
 - Instantiates demo assessment `ENG-TLI-DEMO-2026-001`.
 - Delivers credentials to local file `.credentials_provisioned.txt` (mode `0600`).
 

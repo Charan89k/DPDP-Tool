@@ -1,9 +1,9 @@
 # 12. Source-to-Control Coverage Matrix
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Legal Authorities:** Digital Personal Data Protection Act, 2023 & DPDP Rules, 2025  
 **Deliverable Ref:** Phase 2 Source-to-Control Coverage Matrix  
-**Status:** Mapped & Verified — Marked for TLI Legal Counsel Review
+**Status:** Mapped & Verified — Marked for CloudE5 Legal Counsel Review
 
 ---
 

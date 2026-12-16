@@ -1,6 +1,6 @@
 # 33. Phase 3D — Canonical Governance Reconciliation and Foundation Gate
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Milestone Ref:** Phase 3D.0.2 Governance Reconciliation & Foundation Readiness Gate  
 **Author:** Principal Software Architect, Application Security Architect & Lead Backend Engineer  
 **Date:** October 2026  
@@ -38,9 +38,9 @@ In strict adherence to the project directive:
 ### 2.1 Git History & Evidence Audit of `docs/09`
 A Git log inspection of [`docs/reference/09_unresolved_decisions_and_tl_assumptions.md`](file:///home/charan/Documents/DPDP%20Tool/docs/09_unresolved_decisions_and_tl_assumptions.md) confirms:
 - Commit `dc15d91`: Initial creation of `docs/09` during Phase 1 design.
-- **Zero subsequent commits**: No commits exist in the Git log recording formal stakeholder sign-off from Truth Labs International executive leadership for any of the 10 decisions.
+- **Zero subsequent commits**: No commits exist in the Git log recording formal stakeholder sign-off from CloudE5 executive leadership for any of the 10 decisions.
 - In `docs/09`, Section 3 is explicitly titled:
-  > *"The table below outlines the core decisions requiring formal sign-off from Truth Labs International leadership before or during development:"*
+  > *"The table below outlines the core decisions requiring formal sign-off from CloudE5 leadership before or during development:"*
 
 ### 2.2 Correction of Premature Approval Claims
 In the initial draft of Document 31 and Document 32, Decisions `DEC-01`, `DEC-02`, `DEC-03`, `DEC-04`, and `DEC-07` were characterized as "Approved Decisions".
@@ -52,16 +52,16 @@ $$\mathbf{UNRESOLVED\ STAKEHOLDER\ DECISION\ (ACTIVE\ ENGINEERING\ DEFAULT)}$$
 
 | Ref | Canonical Decision Topic | Authoritative Recommended Default | Alternatives Considered & Consequences | Authoritative Repository Status | Implementation Impact |
 |---|---|---|---|:---:|---|
-| **DEC-01** | **Consultant-Led vs. Standalone Client Self-Assessments** | **Consultant-Led Engagement Model**: Assessments can only be scoped, peer-reviewed, and finalized by assigned TLI consultants. Client users can only author draft responses and submit evidence. | *Pure Self-Service SaaS*: Risk of clients misinterpreting statute; dilutes TLI brand. | **UNRESOLVED (ACTIVE DEFAULT)** | Enforced in code: client roles barred from approving exclusions, finalizing assessments, or issuing reports. |
-| **DEC-02** | **Report Branding & Co-Branding Authority** | **TLI Forensic Audit Branding Only**: Issued final reports feature official TLI branding, methodology badges, and lead consultant signature. Client logo appears only as "Assessed Subject". | *Full White-Label / Co-Branding*: Requires dynamic tenant logo upload engine. | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 5 report templates. Does not block Phase 3D. |
+| **DEC-01** | **Consultant-Led vs. Standalone Client Self-Assessments** | **Consultant-Led Engagement Model**: Assessments can only be scoped, peer-reviewed, and finalized by assigned CloudE5 consultants. Client users can only author draft responses and submit evidence. | *Pure Self-Service SaaS*: Risk of clients misinterpreting statute; dilutes CloudE5 brand. | **UNRESOLVED (ACTIVE DEFAULT)** | Enforced in code: client roles barred from approving exclusions, finalizing assessments, or issuing reports. |
+| **DEC-02** | **Report Branding & Co-Branding Authority** | **CloudE5 Forensic Audit Branding Only**: Issued final reports feature official CloudE5 branding, methodology badges, and lead consultant signature. Client logo appears only as "Assessed Subject". | *Full White-Label / Co-Branding*: Requires dynamic tenant logo upload engine. | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 5 report templates. Does not block Phase 3D. |
 | **DEC-03** | **Hosting Provider & Data Location** | **AWS ap-south-1 (Mumbai)**: Primary production database and S3 evidence vault hosted in AWS Mumbai, with optional cross-region backup to Hyderabad (`ap-south-2`). | *Azure Central India, GCP Mumbai, Yotta*: All satisfy DPDPA Section 16 data residency. | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 6 production cloud deployment. Local Docker/PostgreSQL stack is cloud-agnostic. |
 | **DEC-04** | **Authentication & Enterprise SSO Federation** | **Phased Authentication**: Launch MVP with email/password (Argon2id/bcrypt) and TOTP MFA; introduce enterprise SAML 2.0 / OIDC in Phase 3/4. | *Mandatory SAML 2.0 Day 1*: Scope expansion; requires mock IdP setup. | **UNRESOLVED (ACTIVE DEFAULT)** | Implemented in Phase 3C application core. Does not block Phase 3D. |
 | **DEC-05** | **Evidence Handling & PII Masking Policy** | **Risk-Based Evidence Classification**: Prohibit unmasked live customer PII (full 12-digit Aadhaar, unmasked PAN, biometrics); permit blank templates, synthetic records, and masked samples (`XXXX-XXXX-1234`). | *Blanket Ban on Aadhaar/PAN*: Prevents submitting KYC consent notices, crippling auditability. | **UNRESOLVED (BLOCKER)** | Marked `Implementation Blocker = Yes`. Technical checkbox built; formal sign-off pending. |
 | **DEC-06** | **Evidence Antivirus & Malware Scanning Solution** | **AWS GuardDuty S3 Malware Protection** for production cloud; lightweight containerized ClamAV daemon for staging/local dev. | *Synchronous In-Process Scanning*: Web process CPU starvation on 50 MB uploads. | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 3 production scan pipeline. Storage vault interfaces built. |
 | **DEC-07** | **Data Retention & Historical Snapshot Immutability** | **5-Year Retention with WORM Object Lock**: Issued assessment reports and evidence snapshots locked for 5 years in compliance mode. Deletion requires dual-custody authorization. | *Indefinite Archive or Client Deletion*: Client deletion destroys regulatory defense records. | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 5 snapshot locking. Does not block Phase 3D. |
-| **DEC-08** | **Legal Review Ownership & DPDP Rules 2025 Integration** | **TLI Legal Advisory Sign-off**: TLI legal counsel reviews seeded control library (`DPDPA-2023-V1.0`). As central rules are gazetted by MeitY, new modular versions are seeded without mutating active assessments. | *Engineering-curated library without legal sign-off*: Severe legal liability if guidance misinterprets statute. | **UNRESOLVED (BLOCKER)** | Marked `Implementation Blocker = Yes`. Must be formally owned before Phase 2 completion. |
+| **DEC-08** | **Legal Review Ownership & DPDP Rules 2025 Integration** | **CloudE5 Legal Advisory Sign-off**: CloudE5 legal counsel reviews seeded control library (`DPDPA-2023-V1.0`). As central rules are gazetted by MeitY, new modular versions are seeded without mutating active assessments. | *Engineering-curated library without legal sign-off*: Severe legal liability if guidance misinterprets statute. | **UNRESOLVED (BLOCKER)** | Marked `Implementation Blocker = Yes`. Must be formally owned before Phase 2 completion. |
 | **DEC-09** | **Approved MVP Scope & Acceptance Criteria** | **Six-Phase Canonical MVP**: Complete Phases 1 through 5, delivering working assessment interfaces, deterministic scoring, PDF reports, and remediation tracking. Closed pilot in Phase 6. | *Truncated MVP (Questionnaire only)*: Fails to deliver core business value. | **UNRESOLVED (BLOCKER)** | Marked `Implementation Blocker = Yes`. Governs roadmap commitment. |
-| **DEC-10** | **Statutory Legal Disclaimer Language** | **Approved Standard Advisory Disclaimer**: Embed explicit legal disclaimer on all executive reports clarifying that assessment is independent advisory gap analysis, not a legal immunity certificate from the DPBI. | *No disclaimer*: Exposes TLI to third-party liability if client suffers a breach. | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 5 report generation. Recommended text drafted in `docs/09`. |
+| **DEC-10** | **Statutory Legal Disclaimer Language** | **Approved Standard Advisory Disclaimer**: Embed explicit legal disclaimer on all executive reports clarifying that assessment is independent advisory gap analysis, not a legal immunity certificate from the DPBI. | *No disclaimer*: Exposes CloudE5 to third-party liability if client suffers a breach. | **UNRESOLVED (ACTIVE DEFAULT)** | Blocks Phase 5 report generation. Recommended text drafted in `docs/09`. |
 
 ---
 
@@ -152,7 +152,7 @@ CREATE TYPE assessment_status AS ENUM (
 
 > [!WARNING]
 > **GOVERNANCE NOTICE ON SCORING**:
-> The scoring formulas and models below carry status **`PROPOSED — NOT APPROVED`** until formal methodology sign-off by TLI Leadership under Decisions DEC-08 and DEC-09. Implementation of Submilestone 3D.4 (Scoring Engine) remains deferred until this approval is recorded.
+> The scoring formulas and models below carry status **`PROPOSED — NOT APPROVED`** until formal methodology sign-off by CloudE5 Leadership under Decisions DEC-08 and DEC-09. Implementation of Submilestone 3D.4 (Scoring Engine) remains deferred until this approval is recorded.
 
 ### 5.1 Definitive Clarification of Response & Verification States
 To eliminate ambiguity:
@@ -167,7 +167,7 @@ To eliminate ambiguity:
 If unassessed controls are assigned $M_c = 0.0$ in maturity calculations while simultaneously being excluded from the coverage numerator ($N_{\text{evaluated}}$):
 1. **Maturity Impact**: The overall maturity score $S_{\text{Overall}}$ is depressed as if the unassessed controls were tested and confirmed non-compliant.
 2. **Coverage Impact**: The coverage percentage $Cov$ drops below 100%, triggering a mandatory Scope Limitation Notice.
-3. **Governance Resolution**: This represents a conservative dual penalty designed to prevent organizations from hiding deficits behind selective submissions. It is formally itemized as an engineering proposal awaiting TLI Methodology Board sign-off under DEC-08/DEC-09.
+3. **Governance Resolution**: This represents a conservative dual penalty designed to prevent organizations from hiding deficits behind selective submissions. It is formally itemized as an engineering proposal awaiting CloudE5 Methodology Board sign-off under DEC-08/DEC-09.
 
 ### 5.3 Three Illustrative Calculations (Provisional)
 
@@ -263,7 +263,7 @@ To maintain clean Git history and preserve the separation between technical appl
 Before commencing implementation of Submilestone 3D.1, the following conditions must be met:
 1. **Commit Working Tree**: Commit Phase 3C.2 technical security fixes (Commit 1) and Phase 3D planning documentation (Commit 2).
 2. **Preserve Consultant-Led Boundary (DEC-01)**: Enforce that client roles can never approve exclusions or finalize assessments.
-3. **Isolate Scoring Gate**: Keep Submilestone 3D.4 (Scoring Engine) explicitly gated behind formal TLI Methodology sign-off on DEC-08/DEC-09.
+3. **Isolate Scoring Gate**: Keep Submilestone 3D.4 (Scoring Engine) explicitly gated behind formal CloudE5 Methodology sign-off on DEC-08/DEC-09.
 4. **Zero DDL Changes for Foundation**: Build Submilestone 3D.1 and 3D.2 strictly on top of existing Migration 001–005 tables.
 
 ---

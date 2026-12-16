@@ -1,4 +1,4 @@
-# Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool
+# CloudE5 DPDP Compliance Gap Analysis Tool
 ## Phase 3D.2 Implementation Report: Assessor Review Workspace & Clarifications Engine
 
 **Document Reference:** `docs/archive/42_assessor_review_workspace.md`  
@@ -12,9 +12,9 @@
 
 ### Executive Summary
 
-In accordance with Phase 3D.2 requirements for the Truth Labs International (TLI) Digital Personal Data Protection (DPDP) Compliance Gap Analysis Platform, this milestone implements the dedicated **Assessor Review Workspace** (`/dashboard/assessments/[id]/review`), API endpoints, and database infrastructure.
+In accordance with Phase 3D.2 requirements for the CloudE5 Digital Personal Data Protection (DPDP) Compliance Gap Analysis Platform, this milestone implements the dedicated **Assessor Review Workspace** (`/dashboard/assessments/[id]/review`), API endpoints, and database infrastructure.
 
-The Assessor Review Workspace empowers authorized Truth Labs International personnel (`TLI_LEAD_CONSULTANT`, `TLI_REVIEWER`, `TLI_SUPER_ADMIN`) to evaluate client questionnaire submissions across all **60 canonical questions** in their authoritative 8 statutory sections, inspect uploaded evidence documents, record independent audit findings, flag items requiring onsite validation, and manage bidirectional clarification threads with client personnel under strict PostgreSQL Row-Level Security (RLS).
+The Assessor Review Workspace empowers authorized CloudE5 personnel (`TLI_LEAD_CONSULTANT`, `TLI_REVIEWER`, `TLI_SUPER_ADMIN`) to evaluate client questionnaire submissions across all **60 canonical questions** in their authoritative 8 statutory sections, inspect uploaded evidence documents, record independent audit findings, flag items requiring onsite validation, and manage bidirectional clarification threads with client personnel under strict PostgreSQL Row-Level Security (RLS).
 
 ---
 
@@ -25,7 +25,7 @@ The Assessor Review Workspace empowers authorized Truth Labs International perso
 │                        ASSESSMENT ENGAGEMENT                           │
 ├──────────────────────────────────┬─────────────────────────────────────┤
 │      CLIENT SUBMISSION DOMAIN     │       ASSESSOR EVALUATION DOMAIN     │
-│   (Immutable to Consultants)     │    (Restricted to TLI Personnel)    │
+│   (Immutable to Consultants)     │    (Restricted to CloudE5 Personnel)    │
 ├──────────────────────────────────┼─────────────────────────────────────┤
 │ • assessment_questionnaire_responses│ • questionnaire_assessor_reviews    │
 │   - Selected Option (5 canonical)│   - Review Status (7 valid states)  │
@@ -115,7 +115,7 @@ Migration file: [`migrations/009_assessor_review_workspace.sql`](file:///home/ch
   - Queries `evidence_items` matching either direct `question_code` or mapped `control_code`.
   - Queries `clarification_threads` and nested messages.
   - Computes real-time progress metrics (Total 60, Client Completed, Assessor Reviewed, Pending Queue, Clarifications Requested, Deficits Identified, Requires Validation).
-- **Access Control**: Transparent read access for client tenant members; full interactive review permissions for TLI advisory roles (`isTliRole`).
+- **Access Control**: Transparent read access for client tenant members; full interactive review permissions for CloudE5 advisory roles (`isTliRole`).
 
 #### 2. Review Persistence Endpoint: `PUT /api/assessments/[id]/reviews`
 - **RBAC Gate**: Strictly restricts execution to `canReviewAssessment(role)` (`TLI_SUPER_ADMIN`, `TLI_LEAD_CONSULTANT`, `TLI_REVIEWER`). Client roles are rejected with HTTP 403 Forbidden.

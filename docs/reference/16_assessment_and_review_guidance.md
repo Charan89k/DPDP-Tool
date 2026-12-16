@@ -1,6 +1,6 @@
 # 16. Assessment Response and Evidence-Review Guidance
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Framework Version:** `DPDPA-2023-V1.0`  
 **Deliverable Ref:** Phase 2 Assessment Response & Evidence-Review Guidance  
 **Status:** Canonical Standard — Version 1.0.0
@@ -9,7 +9,7 @@
 
 ## 1. Core Principles of Forensic Evaluation
 
-Truth Labs International assessments operate under rigorous forensic principles. When evaluating corporate alignment with India's DPDPA 2023 and DPDP Rules 2025, consultants and client respondents must adhere to four cardinal rules:
+CloudE5 assessments operate under rigorous forensic principles. When evaluating corporate alignment with India's DPDPA 2023 and DPDP Rules 2025, consultants and client respondents must adhere to four cardinal rules:
 
 1. **Objectivity Over Policy Statements**: A written policy document is a statement of intent, not proof of operational execution. Technical configuration, audit logs, and verified samples are required to confirm operational implementation.
 2. **Strict Independence of Assessment Dimensions**:
@@ -41,7 +41,7 @@ graph TD
 | **`IMPLEMENTED`** | The control objective is fully achieved across all relevant systems, business units, and data flows. Technical safeguards and procedural measures are actively enforced, monitored, and documented. | Approved policy/SOP **plus** verifiable technical proof (live configuration screenshot, automated test log, or verified sample record). | Full Points (1.0 weight) | Reviewer verifies that documentary proof directly substantiates the live implementation and that no obvious bypasses exist. |
 | **`PARTIALLY_IMPLEMENTED`** | The organisation has drafted policies, initiated governance, or implemented partial technical measures, but execution is incomplete, inconsistent across business units, or lacks automated enforcement. | Draft or approved policy/SOP, but technical configuration is missing, incomplete, or covers only a subset of corporate systems. | Partial Points (0.25 to 0.50 weight) | Reviewer documents the specific operational deficits, identifies which business units are non-compliant, and formulates remediation actions. |
 | **`NOT_IMPLEMENTED`** | The control measure is absent. The organisation maintains no formal policy, operational workflow, or technical safeguards addressing the statutory mandate. | None, or only irrelevant documentation. | Zero Points (0.0 weight) | Reviewer classifies the gap severity, calculates statutory penalty tier exposure, and logs an entry in the Statutory Deficit Register. |
-| **`NOT_APPLICABLE`** | The control does not apply to the organisation due to objective factual and statutory exemptions (e.g. Section 9 for pure B2B entities with zero child data, or Section 10 for non-SDFs). | Written statutory justification citing legal grounds and operational proof confirming absence of triggering activity. | Excluded from denominator | Reviewer evaluates justification. **Requires digital sign-off from TLI Lead Consultant** before exclusion is accepted. |
+| **`NOT_APPLICABLE`** | The control does not apply to the organisation due to objective factual and statutory exemptions (e.g. Section 9 for pure B2B entities with zero child data, or Section 10 for non-SDFs). | Written statutory justification citing legal grounds and operational proof confirming absence of triggering activity. | Excluded from denominator | Reviewer evaluates justification. **Requires digital sign-off from CloudE5 Lead Consultant** before exclusion is accepted. |
 | **`UNABLE_TO_DETERMINE`** | The client has provided contradictory statements, ambiguous documentation, or declined to furnish required proof due to confidentiality or operational constraints. | Incomplete, corrupted, or unverified documents. | Zero Points (Treated as Gap) | Reviewer raises a formal clarification query. If unresolved, treated as an unassessed risk with documented scope limitation. |
 
 ---
@@ -117,7 +117,7 @@ graph LR
 
 ## 5. Reviewer Objectivity & Common Evidentiary Pitfalls
 
-When reviewing client submissions, TLI consultants must actively guard against common evidentiary fallacies:
+When reviewing client submissions, CloudE5 consultants must actively guard against common evidentiary fallacies:
 
 | Common Evidentiary Pitfall | Client Claim | Forensic Reality & Correct Reviewer Determination |
 |---|---|---|

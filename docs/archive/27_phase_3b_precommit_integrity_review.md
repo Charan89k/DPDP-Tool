@@ -12,7 +12,7 @@
 
 Under milestone **Phase 3B.2**, a comprehensive, evidence-based pre-commit verification of Phase 3B (*Evidence Storage Vault & Presigned S3 Infrastructure*) and Phase 3B.1 (*Security Review, Remediation & Governance Alignment*) was performed. 
 
-The objective was to independently audit the actual repository codebase, live test outputs, database schema migrations, and documentation artifacts to ensure complete coherence with TLI's architecture, security standards, and stakeholder governance register before proceeding to Phase 3C (*Next.js Application Core, Authentication & API Scaffolding*).
+The objective was to independently audit the actual repository codebase, live test outputs, database schema migrations, and documentation artifacts to ensure complete coherence with CloudE5's architecture, security standards, and stakeholder governance register before proceeding to Phase 3C (*Next.js Application Core, Authentication & API Scaffolding*).
 
 ### Inspected Files & Architecture Boundaries:
 - **Canonical Governance**: [`docs/reference/09_unresolved_decisions_and_tl_assumptions.md`](../reference/09_unresolved_decisions_and_tl_assumptions.md) (DEC-01 through DEC-10).
@@ -82,7 +82,7 @@ The objective was to independently audit the actual repository codebase, live te
 - **Canonical Decision Fidelity**:
   - `DEC-01`: Consultant-Led Engagement Model — Supported.
   - `DEC-02`: Report Branding Authority — Reserved for Phase 5.
-  - `DEC-03`: Hosting Provider & Data Location — S3 adapter is cloud-neutral. Default `ap-south-1` is an engineering recommendation subject to TLI decision.
+  - `DEC-03`: Hosting Provider & Data Location — S3 adapter is cloud-neutral. Default `ap-south-1` is an engineering recommendation subject to CloudE5 decision.
   - `DEC-04`: Authentication & Enterprise SSO — Reserved for Phase 3C/4.
   - `DEC-05`: Evidence Handling & PII Masking — Enforced pre-upload certification (`redaction_certified=True`) and opaque keys.
   - `DEC-06`: Antivirus & Malware Scanning — Abstracted behind `MalwareScannerInterface`.
@@ -103,7 +103,7 @@ python3 scripts/migrate.py verify --database-url="postgresql://postgres@127.0.0.
 **Output**:
 ```text
 ======================================================================
-  TLI DPDP Migration Checksum Verification
+  CloudE5 DPDP Migration Checksum Verification
 ======================================================================
 [VERIFIED]  001_initial_schema.sql (SHA-256 match)
 [VERIFIED]  002_rls_and_security.sql (SHA-256 match)
@@ -121,7 +121,7 @@ python3 scripts/validate_phase2_data.py
 **Output**:
 ```text
 ========================================================================
-  TLI DPDP Compliance Gap Analysis Tool — Phase 2 Data Integrity Audit  
+  CloudE5 DPDP Compliance Gap Analysis Tool — Phase 2 Data Integrity Audit  
 ========================================================================
 >>> SUCCESS: 100% VALIDATION AUDIT PASSED <<<
   - Legal Sources: 7/7 valid records (JSON & CSV)
@@ -178,7 +178,7 @@ During the pre-commit audit, one minor configuration comment defect was identifi
 The following architectural limitations and governance items are intentionally maintained as open pending production rollout:
 1. **Local Emulator vs Production Cloud**: Testing executes against local Moto S3 (`127.0.0.1:54331`) and PostgreSQL 18.6 (`127.0.0.1:54329`). Cloud-native features (AWS KMS CMK hardware security, Amazon EventBridge GuardDuty rules, S3 Object Lock in Compliance Mode) require live AWS provisioning in Phase 6.
 2. **Presigned GET URL Window**: As noted in Section 2.3, soft-deleted evidence remains accessible via already-issued presigned URLs until the 15-minute token expires.
-3. **Open TLI Stakeholder Approvals**:
+3. **Open CloudE5 Stakeholder Approvals**:
    - `DEC-03`: Hosting Provider & Cloud Region (AWS Mumbai `ap-south-1` vs Sovereign Clouds).
    - `DEC-06`: Antivirus Scanner Solution (AWS GuardDuty vs ClamAV daemon).
    - `DEC-07`: Data Retention & WORM Object Lock schedule.

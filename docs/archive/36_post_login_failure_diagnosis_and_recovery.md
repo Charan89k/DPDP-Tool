@@ -8,7 +8,7 @@ An empirical investigation identified two distinct root causes:
 1. **Schema Mismatch in Server Component Queries**: Queries executed within React Server Components directly selected non-existent columns (`target_framework`, `start_date`, `assessment_type`, `lead_consultant_name`, `dpo_contact_name`) from the `assessments` table, resulting in immediate fatal PostgreSQL exceptions (`ERROR: column "target_framework" does not exist`).
 2. **PostgreSQL Row-Level Security (RLS) Visibility Gap & Missing Engagement Assignments**:
    - `consultant.demo@tli.local` was seeded into the `users` table but was not mapped to any assessment in `assessment_assignments`. Under canonical RLS policy `rls_assessments_policy`, consultants are granted access to assessments strictly when `is_user_assigned_to_assessment(id, user_id)` returns true.
-   - Under `rls_tenants_policy` (from Migration 002), users could only view tenant records where `id = app_current_tenant_id()`. Because TLI consultants belong to the TLI Advisory tenant (`018f3a5b-7c8d-7e90-8000-000000000001`), inner joins on `tenants` for client assessments (e.g. Alpha Healthcare) filtered out all client rows.
+   - Under `rls_tenants_policy` (from Migration 002), users could only view tenant records where `id = app_current_tenant_id()`. Because CloudE5 consultants belong to the CloudE5 Advisory tenant (`018f3a5b-7c8d-7e90-8000-000000000001`), inner joins on `tenants` for client assessments (e.g. Alpha Healthcare) filtered out all client rows.
 
 Both root causes have been resolved without redesigning the application or weakening security boundaries:
 - **Migration 006** (`006_consultant_tenant_rls_policy.sql`) scopes tenant and user metadata visibility to assigned consultants strictly for engagements they are legally assigned to evaluate.
@@ -163,7 +163,7 @@ Both demo accounts can now authenticate and navigate the application workspace w
 
 | Persona | Email | Password | Tenant | Authorized Scope |
 |---|---|---|---|---|
-| **TLI Lead Consultant** | `consultant.demo@tli.local` | `SyntheticTestPassword123!` | Truth Labs International | Both Alpha Healthcare & Beta Express engagements; full advisory scoping & report review |
+| **CloudE5 Lead Consultant** | `consultant.demo@tli.local` | `SyntheticTestPassword123!` | CloudE5 | Both Alpha Healthcare & Beta Express engagements; full advisory scoping & report review |
 | **Client Administrator** | `customer.demo@tli.local` | `SyntheticTestPassword123!` | Alpha Healthcare Solutions Ltd | Strictly Alpha Healthcare scope (SDF); questionnaire & evidence management |
 
 ### Steps to Test Locally:

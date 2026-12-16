@@ -14,7 +14,7 @@ Following the implementation of Phase 3B (*Evidence Storage Vault & Presigned S3
 
 While Phase 3B established a working S3 adapter and presigned upload/download mechanics, a critical code and architecture review identified several security vulnerabilities, architectural gaps, and governance discrepancies between the initial implementation and canonical design documents (`docs/archive/05_tenant_isolation_and_evidence_security.md`, `docs/reference/09_unresolved_decisions_and_tl_assumptions.md`).
 
-This document provides a complete audit trail of the findings, root causes, remediations implemented across `storage/validation.py`, `storage/service.py`, and `scripts/test_evidence_vault.py`, verified automated test results, unverified real-cloud behaviors, and formal alignment with TLI's canonical stakeholder decisions (`DEC-01` through `DEC-10`).
+This document provides a complete audit trail of the findings, root causes, remediations implemented across `storage/validation.py`, `storage/service.py`, and `scripts/test_evidence_vault.py`, verified automated test results, unverified real-cloud behaviors, and formal alignment with CloudE5's canonical stakeholder decisions (`DEC-01` through `DEC-10`).
 
 ---
 
@@ -99,7 +99,7 @@ The automated test runner ([`scripts/test_evidence_vault.py`](../../scripts/test
 
 ```text
 ============================================================================
-  TLI DPDP Compliance Gap Analysis Tool — Phase 3B Test Suite
+  CloudE5 DPDP Compliance Gap Analysis Tool — Phase 3B Test Suite
   Evidence Storage Vault & Presigned S3 Infrastructure Verification
 ============================================================================
 PostgreSQL target: postgresql://postgres@127.0.0.1:54329/dpdp_test
@@ -210,7 +210,7 @@ The table below documents formal alignment between the Evidence Storage Vault an
 
 | Canonical Ref | Decision Title | Status | Vault Architecture Alignment |
 |---|---|:---:|---|
-| **DEC-01** | Consultant-Led vs. Standalone Client Assessments | Open Recommendation | Enforced in `storage/service.py`: Client users can upload evidence to draft assessments; only assigned TLI consultants can review, score, and certify closure. Unassigned consultants are blocked by scoping gates. |
+| **DEC-01** | Consultant-Led vs. Standalone Client Assessments | Open Recommendation | Enforced in `storage/service.py`: Client users can upload evidence to draft assessments; only assigned CloudE5 consultants can review, score, and certify closure. Unassigned consultants are blocked by scoping gates. |
 | **DEC-02** | Report Branding & Co-Branding Authority | Open Recommendation | Does not impact storage tier; reserved for Phase 5 reporting engine. |
 | **DEC-03** | Hosting Provider & Data Location | Open Recommendation | Implementation is strictly S3-compatible and cloud-neutral. Default configuration targets AWS Mumbai (`ap-south-1`) to comply with Section 16 of the DPDP Act. Alternative sovereign Indian clouds (CtrlS, Yotta) or Azure Central India can be targeted without code refactoring. |
 | **DEC-04** | Authentication & Enterprise SSO Federation | Open Recommendation | Does not impact storage tier; authentication context is passed via `AuthContext` dataclass. |

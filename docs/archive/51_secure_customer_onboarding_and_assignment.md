@@ -1,19 +1,19 @@
-# TLI DPDP Platform — Secure Customer Onboarding, User Invitations & Assessment Assignment
+# CloudE5 DPDP Platform — Secure Customer Onboarding, User Invitations & Assessment Assignment
 
 **Document Reference**: `TLI-DPDP-DOC-51`  
 **Phase**: Phase 7 — Secure Customer Onboarding & Assessment Assignment  
 **Status**: APPROVED / VERIFIED  
 **Version**: 1.0.0  
 **Target Release**: DPDP Enterprise Gap Analysis Tool v1.0  
-**Author**: Truth Labs International — Architecture & Security Advisory  
+**Author**: CloudE5 — Architecture & Security Advisory  
 
 ---
 
 ## 1. Executive Summary
 
-Phase 7 implements an end-to-end, secure customer onboarding workflow for the **Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool**. Prior to Phase 7, the platform relied on synthetic database seed fixtures (`Alpha Healthcare` and `Beta Express`) created during initial schema migrations. This precluded demonstrating authentic organizational onboarding to stakeholders or conducting multi-tenant client pilots without manual database intervention.
+Phase 7 implements an end-to-end, secure customer onboarding workflow for the **CloudE5 DPDP Compliance Gap Analysis Tool**. Prior to Phase 7, the platform relied on synthetic database seed fixtures (`Alpha Healthcare` and `Beta Express`) created during initial schema migrations. This precluded demonstrating authentic organizational onboarding to stakeholders or conducting multi-tenant client pilots without manual database intervention.
 
-The objective of Phase 7 is to enable an authorized TLI administrator (`TLI_SUPER_ADMIN`) to:
+The objective of Phase 7 is to enable an authorized CloudE5 administrator (`TLI_SUPER_ADMIN`) to:
 1. **Onboard a new Customer Organization** (`tenants` table) under PostgreSQL Row-Level Security (RLS).
 2. **Provision or invite organization users** (`users` and `user_invitations` tables) with strict client-role boundaries.
 3. **Generate cryptographic, single-use invitation tokens** stored strictly as SHA-256 hashes, with explicit fail-closed notices when SMTP is unconfigured.
@@ -28,14 +28,14 @@ All 155 automated tests across 18 suites pass cleanly, verifying 100% security b
 
 ### 2.1 Role-Based Access Control (RBAC) Hierarchy
 
-The platform enforces strict administrative separation between TLI advisory personnel and client tenant users:
+The platform enforces strict administrative separation between CloudE5 advisory personnel and client tenant users:
 
 ```mermaid
 flowchart TD
-    subgraph TLI Advisory
-        SA[TLI Super Admin] -->|Can Onboard| Tenant[New Client Tenant]
-        SA -->|Can Assign| Lead[TLI Lead Consultant]
-        SA -->|Can Assign| Reviewer[TLI Reviewer]
+    subgraph CloudE5 Advisory
+        SA[CloudE5 Super Admin] -->|Can Onboard| Tenant[New Client Tenant]
+        SA -->|Can Assign| Lead[CloudE5 Lead Consultant]
+        SA -->|Can Assign| Reviewer[CloudE5 Reviewer]
     end
 
     subgraph Client Tenant Boundary
@@ -120,7 +120,7 @@ CREATE POLICY rls_user_invitations_admin_policy ON user_invitations
         OR (app_current_tenant_id() IS NOT NULL AND tenant_id = app_current_tenant_id() AND app_current_user_role() = 'CLIENT_ADMIN')
     );
 
--- TLI Consultants assigned to active assessments can inspect invitations for context
+-- CloudE5 Consultants assigned to active assessments can inspect invitations for context
 CREATE POLICY rls_user_invitations_consultant_select ON user_invitations
     FOR SELECT
     TO dpdp_app_user
@@ -142,7 +142,7 @@ CREATE POLICY rls_user_invitations_consultant_select ON user_invitations
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Admin as TLI Super Admin / Client Admin
+    actor Admin as CloudE5 Super Admin / Client Admin
     participant API as /api/customers/[id]/invitations
     participant DB as PostgreSQL (user_invitations)
     participant Audit as audit_logs
@@ -231,7 +231,7 @@ This guarantees that a rogue or misconfigured request cannot assign a user from 
 
 This step-by-step walkthrough demonstrates onboarding without relying on pre-seeded accounts:
 
-### Step 1: Log in as TLI Super Admin
+### Step 1: Log in as CloudE5 Super Admin
 - Navigate to `/login`.
 - Authenticate with `admin.super@truthlabs.in` / `SyntheticTestPassword123!` (or active production credentials).
 - The dashboard displays the global enterprise view.
@@ -269,7 +269,7 @@ This step-by-step walkthrough demonstrates onboarding without relying on pre-see
 - The platform validates the token hash, marks the invitation `ACCEPTED`, provisions the active user, and redirects to `/login`.
 
 ### Step 6: Initialize Assessment & Assign Coordinators
-- Returning as TLI Administrator, navigate to **Assessments -> New Assessment** (`/dashboard/assessments/new`).
+- Returning as CloudE5 Administrator, navigate to **Assessments -> New Assessment** (`/dashboard/assessments/new`).
 - In the **Customer Organization** dropdown, select `Tata Digital Consumer Health Pvt Ltd`.
 - Notice the DPO contact name (`Sunil K. Nambiar`) and provisioned users (`Ananya Rao`, `Karthik Menon`) dynamically populate.
 - Enter Title: `Tata Digital DPDP Comprehensive Readiness Assessment 2026`
@@ -335,7 +335,7 @@ This step-by-step walkthrough demonstrates onboarding without relying on pre-see
 | **Domain Service** | `lib/onboarding/index.ts` | New | Module exports for onboarding domain service. |
 | **Session Core** | `lib/auth/session.ts` | Modified | Enhanced `getCurrentSession(req?)` to inspect direct `Bearer` or `Cookie` headers in test environments. |
 | **RBAC Matrix** | `lib/auth/rbac.ts` | Modified | Added `canCreateCustomer` permission rule restricted to `TLI_SUPER_ADMIN`. |
-| **API Endpoint** | `app/api/customers/route.ts` | New | `GET` customer list under RLS; `POST` create customer organization (TLI Super Admin only). |
+| **API Endpoint** | `app/api/customers/route.ts` | New | `GET` customer list under RLS; `POST` create customer organization (CloudE5 Super Admin only). |
 | **API Endpoint** | `app/api/customers/[id]/route.ts` | New | `GET` customer organization details, users, invitations, and assessments. |
 | **API Endpoint** | `app/api/customers/[id]/users/route.ts` | New | `POST` directly provision client user with role boundary validation. |
 | **API Endpoint** | `app/api/customers/[id]/invitations/route.ts` | New | `POST` issue cryptographic single-use invitation with unconfigured SMTP indicator. |

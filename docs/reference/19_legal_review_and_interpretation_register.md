@@ -1,15 +1,15 @@
 # 19. Legal-Review and Interpretation Register
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Framework Version:** `DPDPA-2023-V1.0`  
 **Deliverable Ref:** Phase 2 Legal-Review & Interpretation Register  
-**Status:** Canonical Register for TLI Legal Counsel Sign-off (Decision DEC-08)
+**Status:** Canonical Register for CloudE5 Legal Counsel Sign-off (Decision DEC-08)
 
 ---
 
 ## 1. Objectives & Governance
 
-In compliance with project directives, **engineering teams must never invent, infer, or silently hard-code statutory obligations**. Where statutory text or subordinate rules leave operational ambiguities, this register records the specific legal question, documents the provisional assumption adopted in the draft control library, and defines the exact review required from Truth Labs International's authorized legal counsel.
+In compliance with project directives, **engineering teams must never invent, infer, or silently hard-code statutory obligations**. Where statutory text or subordinate rules leave operational ambiguities, this register records the specific legal question, documents the provisional assumption adopted in the draft control library, and defines the exact review required from CloudE5's authorized legal counsel.
 
 All items in this register carry the status **`LEGAL_VERIFICATION_REQUIRED`**.
 
@@ -17,7 +17,7 @@ All items in this register carry the status **`LEGAL_VERIFICATION_REQUIRED`**.
 
 ## 2. Itemized Legal Interpretation Register
 
-| Item ID | Statutory / Rule Reference | Legal Ambiguity & Practical Question | Provisional Interpretation in Library v1.0 | Specific Question for TLI Legal Counsel | Blocker Status |
+| Item ID | Statutory / Rule Reference | Legal Ambiguity & Practical Question | Provisional Interpretation in Library v1.0 | Specific Question for CloudE5 Legal Counsel | Blocker Status |
 |---|---|---|---|---|:---:|
 | **LEG-INT-01** | **Section 5(3) r/w Rule 5**<br>Multilingual Notice Option | Does Section 5(3) require an organisation to pre-translate and publish notices in all 22 Eighth Schedule languages upfront, or does it require an accessible mechanism (e.g. language selector or on-demand translation) to provide the notice upon request? | Control `TLI-DPDP-NOT-03` requires an operational multilingual option mechanism (UI toggle / certified translation repository) rather than demanding static translation across all 22 languages for purely internal B2B workflows. | *Confirm whether maintaining English + major regional operating languages with a verified mechanism to provide any of the 22 languages on request satisfies Section 5(3).* | **Phase 2 Blocker** |
 | **LEG-INT-02** | **Section 6(7)-(9) r/w Rule 4**<br>Consent Manager Interoperability | If a registered Consent Manager fails or transmits inaccurate consent instructions, does the Data Fiduciary remain strictly liable before the DPBI for processing in reliance on the Consent Manager's dispatch? | Control `TLI-DPDP-CON-03` treats Consent Manager integration as a technical interoperability duty commencing 13 Nov 2026, requiring immutable logging of received consent artifacts. | *Clarify legal apportionment of statutory liability between Data Fiduciary and registered Consent Manager under Section 6(8) and 6(9).* | Non-blocking |
@@ -32,11 +32,11 @@ All items in this register carry the status **`LEGAL_VERIFICATION_REQUIRED`**.
 
 ---
 
-## 3. Formal Sign-Off Workflow for TLI Legal Counsel
+## 3. Formal Sign-Off Workflow for CloudE5 Legal Counsel
 
 To transition any item in this register from `LEGAL_VERIFICATION_REQUIRED` to `APPROVED_BY_TLI_LEGAL`, the following review steps must be completed:
 
-1. **Counsel Assignment**: TLI General Counsel assigns the specific item to a designated privacy legal counsel.
+1. **Counsel Assignment**: CloudE5 General Counsel assigns the specific item to a designated privacy legal counsel.
 2. **Statutory Cross-Examination**: Legal counsel cross-examines the proposed control against the official Gazette text, MeitY notifications, and high court precedents.
 3. **Written Advisory Memorandum**: Legal counsel submits a written opinion endorsing the control text, recommending adjustments, or adding specific qualification notes.
 4. **Digital Cryptographic Stamp**: Upon approval, the control record's `legal_review_status` is updated to `APPROVED_BY_TLI_LEGAL` with counsel user ID and timestamp recorded in the immutable audit log.

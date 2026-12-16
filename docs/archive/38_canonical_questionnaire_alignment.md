@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary
 
-This milestone establishes **100% exact, verified alignment** between the TLI DPDP compliance assessment application and the authoritative source questionnaire document:
+This milestone establishes **100% exact, verified alignment** between the CloudE5 DPDP compliance assessment application and the authoritative source questionnaire document:
 `Truth_Labs_DPDP_60_Question_MS_Forms_Quick_Import_v1.docx`.
 
 ### Core Principle
@@ -63,7 +63,7 @@ Every question in the source contains the identical follow-up instruction:
 
 ### 2.5 Exact Respondent Instructions
 The preamble instructions for respondents are preserved verbatim in the UI banner:
-> `"Select the response that best describes the current state. Do not select “Not applicable” without providing a justification in the follow-up field. Evidence will be collected and validated separately by the Truth Labs assessor."`
+> `"Select the response that best describes the current state. Do not select “Not applicable” without providing a justification in the follow-up field. Evidence will be collected and validated separately by the CloudE5 assessor."`
 
 ### 2.6 Segregation of Assessor-Only Notes
 Following question `APP-007`, the source document contains restricted assessor notes:
@@ -181,7 +181,7 @@ A forward-only migration was implemented to support 60-question response persist
 2. **Excel Build Sheet Ingestion:**
    Formal binding for the 4 unmapped questions (`GOV-005`, `GOV-006`, `GOV-008`, `APP-006`) awaits receipt of the separate Excel build sheet referenced in the Word document notes.
 3. **Legal Verification Register:**
-   Statutory interpretations flagged in `docs/reference/19_legal_review_and_interpretation_register.md` remain marked `LEGAL_VERIFICATION_REQUIRED` pending TLI legal counsel review.
+   Statutory interpretations flagged in `docs/reference/19_legal_review_and_interpretation_register.md` remain marked `LEGAL_VERIFICATION_REQUIRED` pending CloudE5 legal counsel review.
 
 ---
 

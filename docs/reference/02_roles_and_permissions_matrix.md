@@ -5,7 +5,7 @@
 The platform implements a multi-tenant Role-Based Access Control (RBAC) model founded on three core security principles:
 1. **Least Privilege**: Users are granted only the minimum permissions necessary to execute their designated organizational function.
 2. **Strict Separation of Duties**: Operational respondents (clients) are prohibited from validating their own compliance claims, approving their own statutory exclusions, or self-closing audit findings.
-3. **Engagement-Scoped Authorization**: Advisory personnel (TLI consultants) do not possess universal client data access. Access is granted explicitly on a per-assessment basis via an `assessment_assignments` mapping table.
+3. **Engagement-Scoped Authorization**: Advisory personnel (CloudE5 consultants) do not possess universal client data access. Access is granted explicitly on a per-assessment basis via an `assessment_assignments` mapping table.
 
 ---
 
@@ -29,7 +29,7 @@ graph TD
     end
 ```
 
-### 2.1 Advisory Roles (Truth Labs International)
+### 2.1 Advisory Roles (CloudE5)
 | Role Code | Role Name | Organizational Boundary | Justification & Workflow Need |
 |---|---|---|---|
 | `TLI_SUPER_ADMIN` | Platform Super Administrator | Global across all tenants | Manages system configuration, provisions client tenants, maintains global DPDP control libraries, oversees security and audit logs. Has zero participation in day-to-day client assessment workflows. |
@@ -51,7 +51,7 @@ graph TD
 The table below defines granular operation permissions across the complete application lifecycle.
 - **C**: Create, **R**: Read / View, **U**: Update / Edit, **D**: Delete, **S**: Submit, **REV**: Review, **APP**: Approve, **ISS**: Formally Issue, **EXP**: Export, **REO**: Reopen, **-**: No Access.
 
-| Functional Module & Operation | TLI Super Admin | TLI Lead Consultant | TLI Reviewer | Client Admin | Client BU Lead | Client Contributor | Client Viewer |
+| Functional Module & Operation | CloudE5 Super Admin | CloudE5 Lead Consultant | CloudE5 Reviewer | Client Admin | Client BU Lead | Client Contributor | Client Viewer |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Tenant Provisioning & Deactivation** | CRUD | - | - | - | - | - | - |
 | **Business Unit Hierarchy** | R | R | R | CRUD | R (Own BU) | R (Own BU) | R |
@@ -89,7 +89,7 @@ The table below defines granular operation permissions across the complete appli
 - Rejected exclusions return to `UNANSWERED` with reviewer rationale and become mandatory.
 
 ### Rule 2: Engagement Assignment Enforcement
-- TLI personnel do **not** have universal access to all client assessments.
+- CloudE5 personnel do **not** have universal access to all client assessments.
 - When an assessment is created, the system records explicit memberships in `assessment_assignments`:
   - Exactly one `TLI_LEAD_CONSULTANT` is designated as Engagement Lead.
   - One or more `TLI_REVIEWER` accounts are explicitly attached.
@@ -97,10 +97,10 @@ The table below defines granular operation permissions across the complete appli
 
 ### Rule 3: Client Self-Assessment vs. Reviewer Working Papers
 - Client users input narratives and self-scores into client fields (`client_response_narrative`, `client_self_maturity_score`).
-- TLI auditors record independent findings into reviewer fields (`reviewer_verified_maturity_score`, `reviewer_eval_notes`, `gap_findings`, `gap_severity`).
+- CloudE5 auditors record independent findings into reviewer fields (`reviewer_verified_maturity_score`, `reviewer_eval_notes`, `gap_findings`, `gap_severity`).
 - While an assessment is `UNDER_REVIEW`, reviewer notes and scores are treated as internal working papers. They become visible to client users only upon publication of clarifications, draft reports, or final issuance.
 
 ### Rule 4: Remediation Closure Independence
 - Client personnel can update remediation progress, enter CAPA narratives, and upload remediation evidence files.
 - The transition from `SUBMITTED_FOR_CLOSURE` to `VALIDATED_CLOSED` requires an independent validation sign-off by a `TLI_REVIEWER` or `TLI_LEAD_CONSULTANT`.
-- Client self-closure of statutory findings is blocked by default, unless TLI executive leadership explicitly approves a self-governance policy for specific non-critical findings.
+- Client self-closure of statutory findings is blocked by default, unless CloudE5 executive leadership explicitly approves a self-governance policy for specific non-critical findings.

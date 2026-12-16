@@ -1,8 +1,8 @@
 # Document 35: UI Refinement, Demo Authentication & Compliance Reports Specification
 
-**Project**: TLI DPDP Compliance Gap Analysis Tool  
+**Project**: CloudE5 DPDP Compliance Gap Analysis Tool  
 **Phase**: Phase 3D.UI Refinement & Demo Access  
-**Author**: Truth Labs International Implementation Team  
+**Author**: CloudE5 Implementation Team  
 **Status**: Completed & Verified  
 **Date**: October 11, 2026  
 
@@ -26,7 +26,7 @@ All design, security, and tenant isolation constraints have been verified agains
 
 | Account | Target Persona | Role | Tenant Scope | Purpose |
 |---|---|---|---|---|
-| `consultant.demo@tli.local` | TLI Advisory Lead Consultant | `TLI_LEAD_CONSULTANT` | Truth Labs International (Advisory) | Cross-tenant evaluation, gap scoring, exclusion review under DEC-01. |
+| `consultant.demo@tli.local` | CloudE5 Advisory Lead Consultant | `TLI_LEAD_CONSULTANT` | CloudE5 (Advisory) | Cross-tenant evaluation, gap scoring, exclusion review under DEC-01. |
 | `customer.demo@tli.local` | Alpha Healthcare Client Admin | `CLIENT_ADMIN` | Alpha Healthcare Technologies (SDF Client) | Tenant assessment management, questionnaire completion, evidence submission. |
 
 ### 2.2 Local Setup Command & Password Configuration

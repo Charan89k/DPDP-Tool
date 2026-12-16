@@ -86,10 +86,10 @@ CREATE POLICY assessment_tenant_isolation ON assessments
     FOR ALL
     TO app_runtime_user
     USING (
-        -- TLI Super Admins can view all tenants
+        -- CloudE5 Super Admins can view all tenants
         current_setting('app.current_user_role', true) = 'TLI_SUPER_ADMIN'
         OR
-        -- TLI Consultants can view only assessments they are assigned to
+        -- CloudE5 Consultants can view only assessments they are assigned to
         (current_setting('app.current_user_role', true) IN ('TLI_LEAD_CONSULTANT', 'TLI_REVIEWER')
          AND id IN (
              SELECT assessment_id FROM assessment_assignments 
@@ -203,7 +203,7 @@ graph TD
      - **Permitted**: Blank template forms, synthetic test account data, or masked records where personal identifiers are redacted (e.g., Aadhaar masked to last 4 digits `XXXX-XXXX-1234`, customer names obscured).
 4. **Client Affirmative Pre-Upload Certification**:
    Before initiating an evidence upload, the user must check an affirmative confirmation:
-   > *"I certify that this evidence document contains no unmasked direct personal identifiers (such as full Aadhaar, PAN, voter ID, passport, or medical records) and no production credentials. All operational samples have been sanitized or masked in accordance with TLI Evidence Standards."*
+   > *"I certify that this evidence document contains no unmasked direct personal identifiers (such as full Aadhaar, PAN, voter ID, passport, or medical records) and no production credentials. All operational samples have been sanitized or masked in accordance with CloudE5 Evidence Standards."*
 
 ---
 
@@ -217,7 +217,7 @@ graph TD
    - New uploads enter `status = 'PENDING_SCAN'`.
    - Event-driven antivirus scanner (AWS GuardDuty S3 Malware Protection or containerized ClamAV worker) inspects the binary payload.
    - If clean: transitions to `status = 'ACTIVE'`.
-   - If infected: quarantined immediately, status set to `REJECTED`, and security alert dispatched to TLI Super Admin.
+   - If infected: quarantined immediately, status set to `REJECTED`, and security alert dispatched to CloudE5 Super Admin.
 3. **Backup & Retention Lifecycle**:
    - S3 Object Versioning enabled with MFA Delete to prevent accidental or malicious destruction of evidence.
    - Cross-region replication to a secondary sovereign Indian cloud region (e.g., Mumbai to Hyderabad) ensuring disaster recovery while maintaining domestic data residency.

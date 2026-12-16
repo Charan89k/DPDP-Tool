@@ -1,8 +1,8 @@
-# TLI DPDP Platform — Phase 6: End-to-End Acceptance Report
+# CloudE5 DPDP Platform — Phase 6: End-to-End Acceptance Report
 
 ## 1. Executive Summary
 
-This document presents the comprehensive end-to-end acceptance testing results for the **Truth Labs International (TLI) DPDP Compliance Gap Assessment Platform** across all six product phases.
+This document presents the comprehensive end-to-end acceptance testing results for the **CloudE5 DPDP Compliance Gap Assessment Platform** across all six product phases.
 
 Testing was executed in an isolated, multi-tenant environment running against live PostgreSQL Row-Level Security (RLS) kernels, local filesystem evidence vaults, the deterministic scoring engine, the OpenXML Word report generator, and the Corrective and Preventive Action (CAPA) remediation tracking engine.
 
@@ -18,7 +18,7 @@ Testing was executed in an isolated, multi-tenant environment running against li
 
 ## 2. Complete 12-Stage Acceptance Workflow Matrix
 
-The platform workflow was verified end-to-end using synthetic tenants (`Truth Labs Advisory`, `Alpha Healthcare Technologies`, `Beta Express Supply Chain`, and dedicated pilot test tenant `Gamma Health Test Systems`):
+The platform workflow was verified end-to-end using synthetic tenants (`CloudE5 Advisory`, `Alpha Healthcare Technologies`, `Beta Express Supply Chain`, and dedicated pilot test tenant `Gamma Health Test Systems`):
 
 | Stage | Operational Requirement | Persona Tested | Acceptance Criteria & Behavior | Status |
 |:---:|---|---|---|:---:|
@@ -31,7 +31,7 @@ The platform workflow was verified end-to-end using synthetic tenants (`Truth La
 | **7** | **Deterministic Scoring Engine** | Domain Engine (`lib/scoring/`, `lib/gaps/`) | Pure, deterministic calculation of 4 independent metrics: Assessment Completeness %, Response Coverage %, Evidence Coverage %, Provisional Readiness %. Scoring status explicitly labeled `PROVISIONAL_PENDING_APPROVAL`. The 4 unmapped questions (`GOV-005`, `GOV-006`, `GOV-008`, `APP-006`) strictly isolated. | **PASS** |
 | **8** | **Draft Report Generation** | `TLI_LEAD_CONSULTANT` | Generates valid ISO/IEC 29500 OpenXML Word document (`.docx`). Verified OpenXML ZIP headers (`PK\x03\x04`), prominent draft watermark banner (`[DRAFT COPY]`), 4-metric summary, Section 33(1) penalty tiers, 13-domain matrix, and 60-question findings ledger. | **PASS** |
 | **9** | **Authorized Approval & Final Issuance** | `CLIENT_ADMIN`, `TLI_LEAD_CONSULTANT` | Client user attempt to issue report is strictly blocked (`403`). Assessment transitions through `REVIEW_COMPLETED` → `LEAD_APPROVED` → `FINAL_ISSUED`. Lead Consultant issues report: creates immutable record in `report_snapshots`, stores binary in vault, records dataset SHA-256 fingerprint, and updates `issued_at`. | **PASS** |
-| **10** | **CAPA Remediation Tracking** | `CLIENT_ADMIN`, `TLI_LEAD_CONSULTANT` | Remediation task created with priority (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`). Client logs progress and submits for closure (`SUBMITTED_FOR_CLOSURE`). Client attempt to self-validate closure blocked (`403`). Authorized TLI consultant validates closure (`VALIDATED_CLOSED`) with verification notes and audit logging. | **PASS** |
+| **10** | **CAPA Remediation Tracking** | `CLIENT_ADMIN`, `TLI_LEAD_CONSULTANT` | Remediation task created with priority (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`). Client logs progress and submits for closure (`SUBMITTED_FOR_CLOSURE`). Client attempt to self-validate closure blocked (`403`). Authorized CloudE5 consultant validates closure (`VALIDATED_CLOSED`) with verification notes and audit logging. | **PASS** |
 | **11** | **Forensic Immutability & Non-Compensatory Independence** | PostgreSQL Engine | Database triggers `trg_report_snapshots_immutable` and `trg_audit_logs_immutable` reject any `UPDATE` or `DELETE` on issued snapshots and logs. Validating remediation does **not** mutate historical questionnaire responses. | **PASS** |
 | **12** | **PostgreSQL RLS Tenant Isolation** | `ALPHA_ADMIN`, `BETA_ADMIN` | Cross-tenant queries under live PostgreSQL RLS return 0 rows. Client Alpha cannot read or modify Client Beta records. Reviewer assigned to Alpha cannot see unassigned Beta engagements. | **PASS** |
 

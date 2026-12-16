@@ -1,6 +1,6 @@
 # 24. Phase 3A.1 — Live PostgreSQL Security Verification Report
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Milestone:** Phase 3A.1 Live Database Security & RLS Verification  
 **Author:** Principal Software Architect, Application Security Engineer & Database Architect  
 **Date:** October 2026  
@@ -15,7 +15,7 @@ Following the completion of Phase 3A static migrations and schema definitions, t
 ### Verification Outcome Summary
 - **Target Database Engine**: PostgreSQL 18.6 (x86_64, conda-forge gcc 15.3.0-7).
 - **Target Database Environment**: Dedicated, isolated local user-space cluster (`/tmp/dpdp_test_cluster`, port 54329, database `dpdp_test`).
-- **Target Verification**: 100% disposable test database; zero production or shared TLI systems were touched.
+- **Target Verification**: 100% disposable test database; zero production or shared CloudE5 systems were touched.
 - **Migration Execution**: 4/4 migrations applied cleanly, verified against SHA-256 checksums, and proven idempotent.
 - **Live Security Tests Executed**: 17 distinct automated test scenarios executed under the unprivileged runtime role `dpdp_app_user`.
 - **Live Security Test Results**: **17/17 PASSED (100% Success Rate)**.
@@ -52,7 +52,7 @@ Before and during execution against the real PostgreSQL kernel, the SQL was revi
 - **Root Cause Remediation**: Added `SET search_path = pg_catalog, public` to all `SECURITY DEFINER` functions in [`migrations/002_rls_and_security.sql`](file:///home/charan/Documents/DPDP%20Tool/migrations/002_rls_and_security.sql).
 
 ### 3.2 Issue 2: Foreign Key Mismatch in Assessment Assignments Seed
-- **Defect Identified**: In [`migrations/004_seed_synthetic_data.sql`](file:///home/charan/Documents/DPDP%20Tool/migrations/004_seed_synthetic_data.sql), line 174 accidentally referenced the TLI platform tenant UUID (`018f3a5b-7c8d-7e90-8000-000000000001`) instead of the Alpha Healthcare assessment UUID (`018f3a5b-7c8d-7e90-8000-000000000201`), triggering `assessment_assignments_assessment_id_fkey` foreign key violation.
+- **Defect Identified**: In [`migrations/004_seed_synthetic_data.sql`](file:///home/charan/Documents/DPDP%20Tool/migrations/004_seed_synthetic_data.sql), line 174 accidentally referenced the CloudE5 platform tenant UUID (`018f3a5b-7c8d-7e90-8000-000000000001`) instead of the Alpha Healthcare assessment UUID (`018f3a5b-7c8d-7e90-8000-000000000201`), triggering `assessment_assignments_assessment_id_fkey` foreign key violation.
 - **Root Cause Remediation**: Corrected the tuple to reference the valid assessment ID `018f3a5b-7c8d-7e90-8000-000000000201`.
 
 ### 3.3 Issue 3: Infinite Recursion in Mutual RLS Policies
@@ -82,7 +82,7 @@ python3 scripts/migrate.py up --database-url=postgresql://postgres@127.0.0.1:543
 Actual Output:
 ```text
 ======================================================================
-  TLI DPDP Applying Migrations
+  CloudE5 DPDP Applying Migrations
 ======================================================================
 Applying migration: 001_initial_schema.sql ... OK
 Applying migration: 002_rls_and_security.sql ... OK
@@ -99,7 +99,7 @@ python3 scripts/migrate.py verify --database-url=postgresql://postgres@127.0.0.1
 Actual Output:
 ```text
 ======================================================================
-  TLI DPDP Migration Checksum Verification
+  CloudE5 DPDP Migration Checksum Verification
 ======================================================================
 [VERIFIED]  001_initial_schema.sql (SHA-256 match)
 [VERIFIED]  002_rls_and_security.sql (SHA-256 match)
@@ -142,12 +142,12 @@ The automated security test suite ([`scripts/test_database_rls.py`](file:///home
 | **L14** | Business Units Tenant Isolation | `dpdp_app_user` (Alpha) | Alpha user sees strictly Alpha business units | Returned `['BU-CLINICAL', 'BU-CORP', 'BU-ENG']` | **PASS** |
 | **L15** | Processing Activities (RoPA) Isolation | `dpdp_app_user` (Alpha) | Alpha user sees strictly Alpha RoPA processing activities | Returned `['CONSENT_SECTION_6', 'EMPLOYMENT_SECTION_7_G']` | **PASS** |
 | **L16** | Evidence Vault Tenant Isolation | `dpdp_app_user` (Alpha) | Alpha user sees strictly Alpha uploaded evidence files | Returned 2 Alpha evidence files | **PASS** |
-| **L17** | TLI Super Admin Global Visibility | `dpdp_app_user` (Super Admin) | Super Admin sees all engagements across all tenants | Returned `['ENG-ALPHA-2026-Q4', 'ENG-BETA-2026-BASELINE']` | **PASS** |
+| **L17** | CloudE5 Super Admin Global Visibility | `dpdp_app_user` (Super Admin) | Super Admin sees all engagements across all tenants | Returned `['ENG-ALPHA-2026-Q4', 'ENG-BETA-2026-BASELINE']` | **PASS** |
 
 ### 5.2 Test Execution Output Log
 ```text
 ============================================================================
-  TLI DPDP Compliance Gap Analysis Tool — Phase 3A Test Suite
+  CloudE5 DPDP Compliance Gap Analysis Tool — Phase 3A Test Suite
 ============================================================================
 
 [Phase 3A Static Schema & Policy Validation]
@@ -159,7 +159,7 @@ The automated security test suite ([`scripts/test_database_rls.py`](file:///home
   [PASS] Fail-Closed Helper Functions             : Safe context extractors defined with exception handlers
   [PASS] App User Role Privilege Restriction      : dpdp_app_user created with NOSUPERUSER and NOBYPASSRLS
   [PASS] Canonical Library Seed Integrity         : 7 sources, 13 domains, 30 controls, 27 evidence types seeded
-  [PASS] Synthetic Seed Multi-Tenant Fixtures     : Configured TLI advisory tenant + Alpha Healthcare + Beta Express
+  [PASS] Synthetic Seed Multi-Tenant Fixtures     : Configured CloudE5 advisory tenant + Alpha Healthcare + Beta Express
 
 Static Validation Summary: 9/9 checks passed.
 
@@ -184,7 +184,7 @@ Connected to target PostgreSQL database: postgresql://postgres@127.0.0.1:54329/d
   [PASS] Business Units Tenant Isolation          : Alpha sees strictly own business units: ['BU-CLINICAL', 'BU-CORP', 'BU-ENG']
   [PASS] Processing Activities (RoPA) Tenant Isolation : Alpha sees strictly own RoPA activities: ['CONSENT_SECTION_6', 'EMPLOYMENT_SECTION_7_G']
   [PASS] Evidence Vault Tenant Isolation          : Alpha sees strictly own evidence records: 2 items
-  [PASS] TLI Super Admin Global Visibility        : Super Admin sees all engagements across tenants: 2 items
+  [PASS] CloudE5 Super Admin Global Visibility        : Super Admin sees all engagements across tenants: 2 items
 
 Live Security Test Summary: 17/17 tests passed.
 
@@ -237,7 +237,7 @@ python3 scripts/test_database_rls.py --database-url=postgresql://postgres@127.0.
 
 1. **Local Server Lifecycle**: The test database is a local disposable cluster (`/tmp/dpdp_test_cluster`). When moving to CI/CD, the pipeline should provision an ephemeral PostgreSQL container (e.g., GitHub Actions `services: postgres:16`).
 2. **DEC-05 (SDF Rules Notification)**: The schema supports Significant Data Fiduciary scoping (`tenants.is_sdf`, `controls.is_sdf_only`), but formal statutory thresholds remain pending MeitY notification.
-3. **DEC-08 (Provisional Legal Review)**: All 30 controls remain in `PROVISIONAL_RESEARCH_COMPLETE` status pending final sign-off by TLI Legal Counsel.
+3. **DEC-08 (Provisional Legal Review)**: All 30 controls remain in `PROVISIONAL_RESEARCH_COMPLETE` status pending final sign-off by CloudE5 Legal Counsel.
 4. **DEC-09 (Private Object Storage Vault)**: Database evidence metadata tables (`evidence_items`, `remediation_evidence_items`) are verified; live S3 presigned URL generation and magic-byte header verification will be implemented in Phase 3B.
 
 ---

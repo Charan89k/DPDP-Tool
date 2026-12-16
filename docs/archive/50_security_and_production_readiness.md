@@ -1,8 +1,8 @@
-# TLI DPDP Platform — Phase 6: Security Audit & Production Readiness Assessment
+# CloudE5 DPDP Platform — Phase 6: Security Audit & Production Readiness Assessment
 
 ## 1. Executive Summary & Release Recommendation
 
-This assessment provides an independent technical and operational evaluation of the **Truth Labs International (TLI) DPDP Compliance Gap Assessment Platform**.
+This assessment provides an independent technical and operational evaluation of the **CloudE5 DPDP Compliance Gap Assessment Platform**.
 
 ### Formal Release Recommendation
 > **VERDICT: READY FOR PILOT**  
@@ -125,19 +125,19 @@ The following items from the Stakeholder Decision Register ([`docs/09`](../refer
 
 | Ref | Topic | Implemented Default | Formal Decision Required | Approver / Owner |
 |:---:|---|---|---|:---:|
-| **DEC-01** | **Consultant-Led Engagement Model** | Consultant-led: only TLI consultants can scope, review, and issue reports. | Formally confirm whether standalone client self-service evaluations will ever be offered. | TLI Leadership |
-| **DEC-02** | **Report Branding** | TLI Forensic Audit branding only; client appears as assessed subject. | Approve official Word/PDF document branding and co-branding policies. | TLI Advisory Board |
-| **DEC-03** | **Hosting & Storage Location** | Cloud-agnostic design; AWS `ap-south-1` (Mumbai) recommended. | Approve cloud infrastructure provider and dedicated tenant hosting tiers. | TLI Security & IT |
-| **DEC-04** | **Authentication & Enterprise SSO** | Email/Password with bcrypt; session cookies. | Determine timeline for enterprise SAML 2.0 / Azure AD SSO federation. | TLI Product Lead |
-| **DEC-05** | **Evidence Handling & PII Masking** | Prohibit unmasked live PII; accept masked samples (`XXXX-1234`). | Formally approve client evidence sanitization and masking policy. | TLI Legal Counsel |
-| **DEC-06** | **Malware Scanning Solution** | Local mock scanner; architecture supports GuardDuty / ClamAV. | Approve production antivirus solution (AWS GuardDuty vs. ClamAV). | TLI Security Lead |
-| **DEC-07** | **Data Retention & Snapshot Locking** | PostgreSQL kernel trigger immutability; 5-year retention baseline. | Formally approve 5-year WORM compliance retention policy. | TLI Compliance Lead |
-| **DEC-08** | **Legal Review Ownership** | Versioned `DPDPA-2023-V1.0` control library. | Formal sign-off by TLI Legal Counsel on 30 controls and 10 interpretations. | TLI General Counsel |
-| **DEC-09** | **Approved Scoring Methodology** | Dual-metric `SCORING-V1-PROVISIONAL` with explicit methodology disclosures. | Formally adopt or adjust provisional mathematical weights and maturity scores. | TLI Advisory Board |
-| **DEC-10** | **Statutory Legal Disclaimer Language** | Embedded standard advisory disclaimer on all generated reports. | Formally approve the standard legal disclaimer text. | TLI Legal Counsel |
+| **DEC-01** | **Consultant-Led Engagement Model** | Consultant-led: only CloudE5 consultants can scope, review, and issue reports. | Formally confirm whether standalone client self-service evaluations will ever be offered. | CloudE5 Leadership |
+| **DEC-02** | **Report Branding** | CloudE5 Forensic Audit branding only; client appears as assessed subject. | Approve official Word/PDF document branding and co-branding policies. | CloudE5 Advisory Board |
+| **DEC-03** | **Hosting & Storage Location** | Cloud-agnostic design; AWS `ap-south-1` (Mumbai) recommended. | Approve cloud infrastructure provider and dedicated tenant hosting tiers. | CloudE5 Security & IT |
+| **DEC-04** | **Authentication & Enterprise SSO** | Email/Password with bcrypt; session cookies. | Determine timeline for enterprise SAML 2.0 / Azure AD SSO federation. | CloudE5 Product Lead |
+| **DEC-05** | **Evidence Handling & PII Masking** | Prohibit unmasked live PII; accept masked samples (`XXXX-1234`). | Formally approve client evidence sanitization and masking policy. | CloudE5 Legal Counsel |
+| **DEC-06** | **Malware Scanning Solution** | Local mock scanner; architecture supports GuardDuty / ClamAV. | Approve production antivirus solution (AWS GuardDuty vs. ClamAV). | CloudE5 Security Lead |
+| **DEC-07** | **Data Retention & Snapshot Locking** | PostgreSQL kernel trigger immutability; 5-year retention baseline. | Formally approve 5-year WORM compliance retention policy. | CloudE5 Compliance Lead |
+| **DEC-08** | **Legal Review Ownership** | Versioned `DPDPA-2023-V1.0` control library. | Formal sign-off by CloudE5 Legal Counsel on 30 controls and 10 interpretations. | CloudE5 General Counsel |
+| **DEC-09** | **Approved Scoring Methodology** | Dual-metric `SCORING-V1-PROVISIONAL` with explicit methodology disclosures. | Formally adopt or adjust provisional mathematical weights and maturity scores. | CloudE5 Advisory Board |
+| **DEC-10** | **Statutory Legal Disclaimer Language** | Embedded standard advisory disclaimer on all generated reports. | Formally approve the standard legal disclaimer text. | CloudE5 Legal Counsel |
 
 ### 4.2 Legal Interpretation Register (`LEG-INT-01` to `LEG-INT-10`)
-All 10 legal interpretation records in `docs/reference/19_legal_review_and_interpretation_register.md` carry the status **`LEGAL_VERIFICATION_REQUIRED`** awaiting review by TLI Legal Counsel:
+All 10 legal interpretation records in `docs/reference/19_legal_review_and_interpretation_register.md` carry the status **`LEGAL_VERIFICATION_REQUIRED`** awaiting review by CloudE5 Legal Counsel:
 - `LEG-INT-01`: Section 5(3) Multilingual Notice Option (Phase 2 Blocker).
 - `LEG-INT-02`: Section 6(7)-(9) Consent Manager Interoperability.
 - `LEG-INT-03`: Section 7(g) Employment Legitimate Uses (workplace surveillance).

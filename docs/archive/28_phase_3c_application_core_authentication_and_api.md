@@ -1,6 +1,6 @@
 # 28. Phase 3C — Next.js Application Core, Authentication & API Scaffolding
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Milestone:** Phase 3C Technical Deliverable  
 **Author:** Principal Software Architect, Senior Full-Stack Engineer & Application Security Architect  
 **Date:** October 2026  
@@ -10,14 +10,14 @@
 
 ## 1. Executive Summary & Architectural Scope
 
-Phase 3C establishes the production-grade frontend and server-side application core, authentication architecture, 7-role multi-tenant RBAC engine, PostgreSQL Row-Level Security (RLS) connection pool binding, and API scaffolding for the **Truth Labs International (TLI) DPDP Compliance Gap Analysis Tool**.
+Phase 3C establishes the production-grade frontend and server-side application core, authentication architecture, 7-role multi-tenant RBAC engine, PostgreSQL Row-Level Security (RLS) connection pool binding, and API scaffolding for the **CloudE5 DPDP Compliance Gap Analysis Tool**.
 
-This milestone bridges the hardened database foundation (Phase 3A/3A.1) and private evidence storage vault (Phase 3B/3B.1) into a real, runnable full-stack Next.js application, providing the foundational user experience for TLI consultants and client organisations.
+This milestone bridges the hardened database foundation (Phase 3A/3A.1) and private evidence storage vault (Phase 3B/3B.1) into a real, runnable full-stack Next.js application, providing the foundational user experience for CloudE5 consultants and client organisations.
 
 ### Key Technical Achievements
 
 1. **Modern Next.js 15 App Router Foundation**: Configured Next.js 15.5.27, React 19, TypeScript (strict mode), and Tailwind CSS with zero compile-time or type errors (`npm run build` generates all static and dynamic routes cleanly).
-2. **Professional TLI Branding & Design System**: Implemented an enterprise UI component library (`Button`, `Card`, `Input`, `Badge`, `Alert`) with accessible focus states, responsive layouts, and distinct status indicators.
+2. **Professional CloudE5 Branding & Design System**: Implemented an enterprise UI component library (`Button`, `Card`, `Input`, `Badge`, `Alert`) with accessible focus states, responsive layouts, and distinct status indicators.
 3. **Enterprise Authentication & Session Security**:
    - Cryptographically signed HTTP-only session cookies via `jose` (HS256 JWT, 8-hour TTL, `SameSite=Lax`, `Secure` in production).
    - Server-side password verification using `bcryptjs` with timing-safe comparisons and uniform error responses preventing user enumeration.
@@ -65,7 +65,7 @@ The Phase 3C implementation introduces the following modular codebase structure:
 │   ├── globals.css               # Tailwind directives & accessible focus rings
 │   ├── layout.tsx                # Root layout with Inter font and HTML document shell
 │   ├── login/
-│   │   └── page.tsx              # Enterprise TLI login portal with developer quick-login
+│   │   └── page.tsx              # Enterprise CloudE5 login portal with developer quick-login
 │   ├── page.tsx                  # Root redirector (/ -> /dashboard or /login)
 │   └── unauthorized/
 │       └── page.tsx              # Dedicated access-denied view with safe navigation
@@ -102,26 +102,26 @@ The Phase 3C implementation introduces the following modular codebase structure:
 A modular design system was built with Tailwind CSS, emphasizing high contrast, crisp typography, and accessibility:
 - **`components/ui/button.tsx`**: Supports `primary`, `secondary`, `destructive`, `outline`, and `ghost` variants, with full keyboard focus rings (`focus-visible:ring-2 focus-visible:ring-offset-2`).
 - **`components/ui/card.tsx`**: Clean border-based container system matching enterprise compliance tools.
-- **`components/ui/badge.tsx`**: Semantic color coding for roles (TLI Super Admin: Purple, TLI Lead Consultant: Blue, TLI Reviewer: Cyan, Client Admin: Indigo, Client BU Lead: Amber, Client Contributor: Emerald, Client Viewer: Slate).
+- **`components/ui/badge.tsx`**: Semantic color coding for roles (CloudE5 Super Admin: Purple, CloudE5 Lead Consultant: Blue, CloudE5 Reviewer: Cyan, Client Admin: Indigo, Client BU Lead: Amber, Client Contributor: Emerald, Client Viewer: Slate).
 - **`components/ui/alert.tsx`**: Accessible status containers with SVG icons and semantic border colors.
 
 ### 3.2 Authenticated Shell Layout
 The authenticated shell (`app/dashboard/layout.tsx`) wraps all authenticated routes with server-side validation:
 - **Server Guard**: Calls `getCurrentSession()`. If no valid session exists, immediately redirects to `/login?redirect=...`.
 - **Sidebar (`components/layout/sidebar.tsx`)**: Renders role-tailored navigation items:
-  - TLI Consultants see: Engagements Overview, Assessments, Client Tenants, Evidence Vault, Audit Logs, Settings.
+  - CloudE5 Consultants see: Engagements Overview, Assessments, Client Tenants, Evidence Vault, Audit Logs, Settings.
   - Client Users see: Dashboard, Assessments, Evidence Submissions, Business Units, Team Management (Client Admin only), Settings.
   - Shows current tenant name, user email, and role badge in the sidebar footer.
 - **Topbar (`components/layout/topbar.tsx`)**: Displays active tenant breadcrumb, user identity, role badge, and a secure `Sign Out` button calling `POST /api/auth/logout`.
 
 ### 3.3 Application Pages
 1. **Login Portal (`app/login/page.tsx`)**:
-   - Professional dual-tone presentation showcasing TLI's branding and statutory DPDP compliance mandate.
+   - Professional dual-tone presentation showcasing CloudE5's branding and statutory DPDP compliance mandate.
    - Form features: email input, password input with show/hide toggle, accessible error alerts, and submission loading indicator.
    - **Developer Persona Switcher**: In non-production environments, a collapsible quick-login panel allows instant testing across all synthetic seed personas (`superadmin@truthlabs.in`, `lead.consultant@truthlabs.in`, `admin@alphahealth.in`, `viewer@betaexpress.in`, etc.).
 2. **Workspace Overview (`app/dashboard/page.tsx`)**:
    - Queries PostgreSQL under RLS to compute genuine engagement statistics (Total Engagements, Active Controls, In-Progress Reviews, Remediations).
-   - Dynamically tailors next-step actions based on whether the logged-in user is a TLI Consultant or Client personnel.
+   - Dynamically tailors next-step actions based on whether the logged-in user is a CloudE5 Consultant or Client personnel.
 3. **Assessments View (`app/dashboard/assessments/page.tsx`)**:
    - Displays all assessments accessible to the current tenant and user under PostgreSQL RLS.
    - Shows engagement title, framework version (`DPDPA 2023 v1.0`), assessment type (`INITIAL_BENCHMARK`, `REPRESENTATIVE_PILOT`), status (`IN_PROGRESS`), and designated Lead Consultant.
@@ -161,9 +161,9 @@ Login redirect targets (`?redirect=/target`) are sanitized before issuance:
 - Fails closed to `/dashboard` if any suspicious pattern is detected.
 
 ### 4.4 Alignment with Unresolved Governance Decision `DEC-04`
-`DEC-04` (Authentication & Enterprise SSO Federation) remains an active assumption awaiting TLI stakeholder determination.
+`DEC-04` (Authentication & Enterprise SSO Federation) remains an active assumption awaiting CloudE5 stakeholder determination.
 - **Architectural Boundary**: The authentication layer is decoupled from the user session and authorization model.
-- **Future Readiness**: When TLI or enterprise clients require SAML 2.0 / OIDC federation (Azure AD, Okta, Google Workspace), the SSO callback handler will simply verify the external assertion, map the enterprise directory claims to an internal `users` record, and invoke `createSessionToken()`.
+- **Future Readiness**: When CloudE5 or enterprise clients require SAML 2.0 / OIDC federation (Azure AD, Okta, Google Workspace), the SSO callback handler will simply verify the external assertion, map the enterprise directory claims to an internal `users` record, and invoke `createSessionToken()`.
 - **Zero RLS Refactoring**: The downstream PostgreSQL RLS policies, RBAC permission checks, and application shell require zero modification when SSO is introduced.
 
 ---
@@ -257,7 +257,7 @@ Executed via Node.js test runner (`node --experimental-strip-types --test tests/
 
 ▶ Phase 3C: RBAC Matrix & Role Permissions
   ✔ should verify 7 defined application roles (0.25ms)
-  ✔ should enforce TLI consultant review permissions (0.17ms)
+  ✔ should enforce CloudE5 consultant review permissions (0.17ms)
   ✔ should enforce finalization authority (DEC-01) (0.17ms)
   ✔ should block CLIENT_VIEWER from uploading evidence (0.18ms)
   ✔ should allow cross-tenant inspection only to TLI_SUPER_ADMIN (0.13ms)

@@ -45,7 +45,7 @@ graph LR
 - **Acceptance Criteria**: 100% of statutory sections (Sections 4 through 16, SDF obligations, and Schedule penalties) represented without invented legal requirements.
 - **Automated Tests**: Data integrity tests verifying foreign keys, domain weights, and unique control codes.
 - **Security Verification**: Verification that control library tables are read-only for client tenants.
-- **Outstanding Decisions**: Approval of draft DPDP Rules ingestion timeline by TLI legal counsel.
+- **Outstanding Decisions**: Approval of draft DPDP Rules ingestion timeline by CloudE5 legal counsel.
 
 ---
 
@@ -56,11 +56,11 @@ graph LR
 - **Deliverables**: Tenant management views, BU management views, RoPA registry views, and user role assignment views.
 - **Acceptance Criteria**: Client Admin can create BUs and log processing activities; BU scoping prevents cross-department data tampering.
 - **Automated Tests**: CRUD integration tests with RLS validation across tenants.
-- **Security Verification**: Verification that Client Admins cannot create TLI advisory accounts or access other client tenants.
+- **Security Verification**: Verification that Client Admins cannot create CloudE5 advisory accounts or access other client tenants.
 - **Outstanding Decisions**: Client user self-registration vs. invite-only provisioning.
 
 #### Milestone 3.2: Assessment Initiation, Scoping & Questionnaire Interface
-- **Scope**: Assessment creation, documented exclusion workflow with TLI Lead approval gate, dynamic questionnaire UI, and response draft auto-save.
+- **Scope**: Assessment creation, documented exclusion workflow with CloudE5 Lead approval gate, dynamic questionnaire UI, and response draft auto-save.
 - **Dependencies**: Milestone 3.1.
 - **Deliverables**: Assessment setup wizard, scoping exclusion interface, responsive questionnaire grouped by domain and business unit, and `control_response_history` versioning.
 - **Acceptance Criteria**: Client can submit draft answers; proposed exclusions require written justification and cannot be self-approved by client; state machine transitions adhere to status guards.
@@ -108,12 +108,12 @@ graph LR
 - **Acceptance Criteria**: Pixel-perfect PDF formatting; embedded statutory disclaimers; immutable snapshot records in `report_snapshots`.
 - **Automated Tests**: PDF generation speed and memory profiling tests; verification of embedded SHA-256 hash.
 - **Security Verification**: S3 Object Lock compliance; download gated by tenant authorization.
-- **Outstanding Decisions**: TLI executive approval on mandatory report legal disclaimer language and co-branding guidelines.
+- **Outstanding Decisions**: CloudE5 executive approval on mandatory report legal disclaimer language and co-branding guidelines.
 
 #### Milestone 5.2: Remediation Management (CAPA) & Independent Closure Gate
 - **Scope**: Automatic conversion of verified gaps into actionable remediation tasks, CAPA progress tracking, remediation evidence attachment, and consultant closure validation.
 - **Dependencies**: Milestone 5.1.
-- **Deliverables**: Remediation Kanban/list board, task assignment and deadline tracking, `remediation_evidence_items` linking, and TLI Consultant validation queue (`VALIDATED_CLOSED` / `REJECTED_REOPENED`).
+- **Deliverables**: Remediation Kanban/list board, task assignment and deadline tracking, `remediation_evidence_items` linking, and CloudE5 Consultant validation queue (`VALIDATED_CLOSED` / `REJECTED_REOPENED`).
 - **Acceptance Criteria**: Gaps from issued assessments seed remediation tasks; client cannot self-close findings without consultant validation; audit logs capture closure rationale.
 - **Automated Tests**: Lifecycle state machine tests for remediation transitions.
 - **Security Verification**: Independent closure verification enforced at API and database layers.

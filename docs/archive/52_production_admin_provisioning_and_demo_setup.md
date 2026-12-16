@@ -1,4 +1,4 @@
-# TLI DPDP Platform — Phase 8: Secure Production Admin Provisioning & Demo Customer Setup
+# CloudE5 DPDP Platform — Phase 8: Secure Production Admin Provisioning & Demo Customer Setup
 
 **Document Reference:** `docs/archive/52_production_admin_provisioning_and_demo_setup.md`  
 **Classification:** Internal Advisory / Operations Runbook  
@@ -12,8 +12,8 @@
 ## 1. Executive Summary & Objective
 
 Phase 8 establishes secure, production-grade authentication credentials and workspaces for two critical platform personas:
-1. **TLI Super Administrator** (`admin@truthlabs.in`): Root administrative authority with cross-tenant visibility, consultant assignment, customer organization onboarding, and platform governance.
-2. **Demo Customer Administrator** (`demo.admin@tlidemo.example`): Customer-scoped administrative authority bound strictly to the synthetic customer workspace **TLI Demo Customer**, enabling safe management demonstrations without cross-tenant exposure.
+1. **CloudE5 Super Administrator** (`admin@truthlabs.in`): Root administrative authority with cross-tenant visibility, consultant assignment, customer organization onboarding, and platform governance.
+2. **Demo Customer Administrator** (`demo.admin@tlidemo.example`): Customer-scoped administrative authority bound strictly to the synthetic customer workspace **CloudE5 Demo Customer**, enabling safe management demonstrations without cross-tenant exposure.
 
 All credentials are generated using cryptographically secure high-entropy random sequences, hashed with `bcrypt` (work factor 12), and delivered exclusively through a local, Git-ignored credentials file with restrictive permissions (`0600`). Zero plaintext credentials, database secrets, or session keys are stored in version control, logs, or public API endpoints.
 
@@ -69,10 +69,10 @@ npm run provision:accounts -- --target=production --database-url=URL
 
 ## 4. Account Specifications & Workspace Configuration
 
-### 4.1 Account 1: TLI Super Administrator
+### 4.1 Account 1: CloudE5 Super Administrator
 - **Email:** `admin@truthlabs.in`
 - **Role:** `TLI_SUPER_ADMIN`
-- **Tenant:** `Truth Labs International Compliance Advisory` (`slug: truth-labs-advisory`, `type: TLI`)
+- **Tenant:** `CloudE5 Compliance Advisory` (`slug: truth-labs-advisory`, `type: CloudE5`)
 - **Status:** `ACTIVE` (`is_active = TRUE`)
 - **Permissions:**
   - `canAccessAllTenants: true` (Cross-tenant global visibility under PostgreSQL RLS)
@@ -84,7 +84,7 @@ npm run provision:accounts -- --target=production --database-url=URL
 ### 4.2 Account 2: Demo Customer Administrator
 - **Email:** `demo.admin@tlidemo.example`
 - **Role:** `CLIENT_ADMIN`
-- **Tenant Organization:** `TLI Demo Customer` (`slug: tli-demo-customer`, `type: CLIENT`)
+- **Tenant Organization:** `CloudE5 Demo Customer` (`slug: tli-demo-customer`, `type: CLIENT`)
   - Industry: `Demonstration & Evaluation`
   - Significant Data Fiduciary (SDF): `FALSE`
   - DPO Contact: `dpo@tlidemo.example`
@@ -97,7 +97,7 @@ npm run provision:accounts -- --target=production --database-url=URL
   - `canUploadEvidence: true`
 - **Synthetic Demo Workspace:**
   - Assessment Engagement Code: `ENG-TLI-DEMO-2026-001`
-  - Title: `TLI Demo Customer — DPDP Compliance Gap Assessment`
+  - Title: `CloudE5 Demo Customer — DPDP Compliance Gap Assessment`
   - Status: `DATA_GATHERING`
   - Lead Consultant Assignment: `admin@truthlabs.in` (`ENGAGEMENT_LEAD`)
   - Client Assignment: `demo.admin@tlidemo.example` (`CLIENT_COORDINATOR`)
@@ -133,7 +133,7 @@ npm run provision:accounts -- --target=production --database-url="<PRODUCTION_DA
 *Expected Terminal Output:*
 ```
 =================================================================
-  TLI DPDP Platform — Production Account Provisioning
+  CloudE5 DPDP Platform — Production Account Provisioning
 =================================================================
 Target Environment : PRODUCTION
 Credentials File   : /home/charan/Documents/DPDP Tool/.credentials_provisioned.txt
@@ -141,9 +141,9 @@ Credentials File   : /home/charan/Documents/DPDP Tool/.credentials_provisioned.t
 ✔ Account provisioning completed successfully!
 
 Account Summary:
-  1. TLI Super Admin : admin@truthlabs.in [TLI_SUPER_ADMIN] -> PROVISIONED
+  1. CloudE5 Super Admin : admin@truthlabs.in [TLI_SUPER_ADMIN] -> PROVISIONED
   2. Demo Customer   : demo.admin@tlidemo.example [CLIENT_ADMIN] -> PROVISIONED
-  Tenant Organization: TLI Demo Customer (tli-demo-customer)
+  Tenant Organization: CloudE5 Demo Customer (tli-demo-customer)
   Latest Migration   : 013 (013_user_invitations_and_onboarding.sql)
 
 -----------------------------------------------------------------
@@ -173,12 +173,12 @@ rm .credentials_provisioned.txt
 
 Once the production database has been provisioned, sign in and verify the accounts on the deployed site:
 
-### Test Case 1: TLI Super Administrator Verification
+### Test Case 1: CloudE5 Super Administrator Verification
 1. Navigate to: `https://tl-assessment-tool.vercel.app/login`
 2. Enter email: `admin@truthlabs.in` and the provisioned initial password.
 3. **Verify:**
    - Redirects to `/dashboard`.
-   - Sidebar displays badge `TLI Super Admin`.
+   - Sidebar displays badge `CloudE5 Super Admin`.
    - User has access to `/dashboard/customers` with the "Onboard Customer" button.
    - User can view all assessments across all organizations.
 
@@ -187,7 +187,7 @@ Once the production database has been provisioned, sign in and verify the accoun
 2. Enter email: `demo.admin@tlidemo.example` and the provisioned initial password.
 3. **Verify:**
    - Redirects to `/dashboard`.
-   - Sidebar displays organization: `TLI Demo Customer` with badge `Client Admin`.
+   - Sidebar displays organization: `CloudE5 Demo Customer` with badge `Client Admin`.
    - Navigation does NOT show `/dashboard/customers` (customer management).
    - In `/dashboard/assessments`, the demo admin sees ONLY `ENG-TLI-DEMO-2026-001`.
    - Attempting to visit `/dashboard/customers` redirects to `/unauthorized`.
@@ -203,12 +203,12 @@ A dedicated 10-test suite validates all Phase 8 requirements against live Postgr
 ```
 ▶ Phase 8: Production Provisioning, Authentication & Isolation Verification
   ✔ 1. Strong Password Generation: produces high-entropy passwords with required character classes
-  ✔ 2. TLI Administrator Authentication: authenticates in production mode using provisioned password
-  ✔ 3. TLI Administrator RBAC: receives full administrative authority
+  ✔ 2. CloudE5 Administrator Authentication: authenticates in production mode using provisioned password
+  ✔ 3. CloudE5 Administrator RBAC: receives full administrative authority
   ✔ 4. Demo Customer Authentication: authenticates in production mode using provisioned password
-  ✔ 5. Demo Customer RBAC: strictly blocked from TLI administrative capabilities
+  ✔ 5. Demo Customer RBAC: strictly blocked from CloudE5 administrative capabilities
   ✔ 6. Live PostgreSQL RLS: Demo Customer cannot view or modify other tenants' records
-  ✔ 7. Live PostgreSQL RLS: TLI Super Admin retains global platform visibility
+  ✔ 7. Live PostgreSQL RLS: CloudE5 Super Admin retains global platform visibility
   ✔ 8. Password Hash Security: hashes use bcrypt cost factor 12 and are never stored in plaintext
   ✔ 9. Script Idempotency: re-running without force flags creates zero duplicates and preserves passwords
   ✔ 10. Credentials File Protection: file is created with 0600 permissions and is gitignored

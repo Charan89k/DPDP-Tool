@@ -1,10 +1,10 @@
 # 14. Versioned DPDP Control Library (Release v1.0.0)
 
-**Project:** TLI DPDP Compliance Gap Analysis Tool  
+**Project:** CloudE5 DPDP Compliance Gap Analysis Tool  
 **Framework Code:** `DPDPA-2023-V1.0`  
 **Release Version:** `1.0.0`  
 **Governing Authorities:** Digital Personal Data Protection Act, 2023 & DPDP Rules, 2025  
-**Review Status:** Provisional Research Draft — Pending TLI Legal Counsel Formal Sign-Off
+**Review Status:** Provisional Research Draft — Pending CloudE5 Legal Counsel Formal Sign-Off
 
 ---
 
